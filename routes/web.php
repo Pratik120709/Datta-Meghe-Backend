@@ -8,9 +8,21 @@ Route::get('/', function () {
 })->name('home');
 
 
-Route::view('dashboard', 'dashboard')
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+// Route::view('dashboard', 'dashboard')
+//     ->middleware(['auth', 'verified'])
+//     ->name('dashboard');
+
+Route::middleware(['auth', 'active', 'role:admin'])
+    ->get('/admin/dashboard', function () {
+        return view('admin.dashboard');
+    });
+
+Route::middleware(['auth', 'active', 'role:super_admin'])
+    ->get('/super-admin/dashboard', function () {
+        return view('super-admin.dashboard');
+    });
+
+
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
