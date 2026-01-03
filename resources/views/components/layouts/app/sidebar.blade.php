@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{{-- <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>
         @include('partials.head')
@@ -130,4 +130,173 @@
 
         @fluxScripts
     </body>
-</html>
+</html> --}}
+
+{{-- HEADER (theme header + CSS + JS) --}}
+@include('components.layouts.app.header')
+<!-- Left Sidebar Start -->
+
+<div class="app-sidebar-menu">
+    <div class="h-100" data-simplebar>
+
+        <!--- Sidemenu -->
+        <div id="sidebar-menu">
+
+            <div class="logo-box">
+                <a href="index.html" class="logo logo-light">
+                    <span class="logo-sm">
+                        <img src="{{ asset('assets/images/nav-logo-tran.png') }}" alt="" height="60">
+                    </span>
+                    <span class="logo-lg">
+                        <img src="{{ asset('assets/images/nav-logo-tran.png') }}" alt="" height="60">
+                    </span>
+                </a>
+            </div>
+
+            <ul id="side-navbar">
+
+                <li class="menu-title">Menu</li>
+
+                <li>
+                    <a href="#sidebarDashboards" data-bs-toggle="collapse">
+                        <span class="nav-icon">
+                            <iconify-icon icon="solar:widget-6-bold-duotone"></iconify-icon>
+                        </span>
+                        <span class="sidebar-text"> Dashboards </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarDashboards">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="index.html" class="tp-link"><i class="ti ti-point"></i>CRM</a>
+                            </li>
+                            <li>
+                                <a href="ecommerce.html" class="tp-link"><i class="ti ti-point"></i>E
+                                    Commerce</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="menu-title mt-2">Pages</li>
+
+                <li class="menu-title mt-2">General</li>
+
+                <li>
+                    <a href="#sidebarBaseui" data-bs-toggle="collapse">
+                        <span class="nav-icon">
+                            <iconify-icon icon="solar:leaf-bold-duotone"></iconify-icon>
+                        </span>
+                        <span class="sidebar-text"> Institute </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarBaseui">
+                        <ul class="nav-second-level">
+                            @if (auth()->user()->role === 'super_admin')
+                                <a href="{{ route('super.pages') }}" class="tp-link">
+                                    <i class="ti ti-point"></i> Pages
+                                </a>
+                            @elseif(auth()->user()->role === 'admin')
+                                <a href="{{ route('admin.pages') }}" class="tp-link">
+                                    <i class="ti ti-point"></i> Pages
+                                </a>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#sidebarIcons" data-bs-toggle="collapse">
+                        <span class="nav-icon">
+                            <iconify-icon icon="solar:fire-minimalistic-bold-duotone"></iconify-icon>
+                        </span>
+                        <span class="sidebar-text"> Icons </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarIcons">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="icons-feather.html" class="tp-link"><i class="ti ti-point"></i>Feather
+                                    Icons</a>
+                            </li>
+                            <li>
+                                <a href="icons-mdi.html" class="tp-link"><i class="ti ti-point"></i>Material
+                                    Icons</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#sidebarForms" data-bs-toggle="collapse">
+                        <span class="nav-icon">
+                            <iconify-icon icon="solar:planet-3-bold-duotone"></iconify-icon>
+                        </span>
+                        <span class="sidebar-text"> Forms </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarForms">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="forms-elements.html" class="tp-link"><i class="ti ti-point"></i>General
+                                    Elements</a>
+                            </li>
+                            <li>
+                                <a href="forms-validation.html" class="tp-link"><i
+                                        class="ti ti-point"></i>Validation</a>
+                            </li>
+                            <li>
+                                <a href="forms-quilljs.html" class="tp-link"><i class="ti ti-point"></i>Quilljs
+                                    Editor</a>
+                            </li>
+                            <li>
+                                <a href="forms-pickers.html" class="tp-link"><i class="ti ti-point"></i>Picker</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#sidebarTables" data-bs-toggle="collapse">
+                        <span class="nav-icon">
+                            <iconify-icon icon="solar:bedside-table-3-bold-duotone"></iconify-icon>
+                        </span>
+                        <span class="sidebar-text"> Tables </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarTables">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="tables-basic.html" class="tp-link"><i class="ti ti-point"></i>Basic
+                                    Tables</a>
+                            </li>
+                            <li>
+                                <a href="tables-datatables.html" class="tp-link"><i class="ti ti-point"></i>Data
+                                    Tables</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- End Sidebar -->
+
+        <div class="clearfix"></div>
+
+    </div>
+</div>
+
+<!-- Left Sidebar End -->
+<!-- -------------------------------------------------------------- -->
+<!-- Start Right Content Here -->
+<!-- -------------------------------------------------------------- -->
+<div class="content-page">
+    <div class="content">
+
+        <!-- Start Content-->
+        <div class="container-fluid">
+            <main class="content">
+                {{ $slot }}
+            </main>
+        </div>
+    </div>

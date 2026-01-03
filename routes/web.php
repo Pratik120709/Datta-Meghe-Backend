@@ -1,26 +1,47 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
+use Laravel\Fortify\Features;
+use App\Livewire\Pages\PagesCrud;
+use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('livewire.auth.login');
 })->name('home');
 
 
-// Route::view('dashboard', 'dashboard')
-//     ->middleware(['auth', 'verified'])
-//     ->name('dashboard');
 
-Route::middleware(['auth', 'active', 'role:admin'])
-    ->get('/admin/dashboard', function () {
+
+/*
+|------------------------
+| Admin Routes
+|------------------------
+*/
+Route::middleware(['auth', 'active', 'role:admin'])->group(function () {
+
+    Route::get('/admin/dashboard', function () {
         return view('admin.dashboard');
-    });
+    })->name('admin.dashboard');
 
-Route::middleware(['auth', 'active', 'role:super_admin'])
-    ->get('/super-admin/dashboard', function () {
+    Route::get('/admin/pages', PagesCrud::class)
+        ->name('admin.pages');
+});
+
+
+/*
+|------------------------
+| Super Admin Routes
+|------------------------
+*/
+Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
+
+    Route::get('/super-admin/dashboard', function () {
         return view('super-admin.dashboard');
-    });
+    })->name('super.dashboard');
+
+    Route::get('/super-admin/pages', PagesCrud::class)
+        ->name('super.pages');
+
+});
 
 
 
