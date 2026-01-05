@@ -4,6 +4,7 @@ use Livewire\Volt\Volt;
 use Laravel\Fortify\Features;
 use App\Livewire\Pages\PagesCrud;
 use Illuminate\Support\Facades\Route;
+use App\Livewire\Pages\PageSectionsCrud;
 Route::get('/', function () {
     return view('livewire.auth.login');
 })->name('home');
@@ -24,6 +25,9 @@ Route::middleware(['auth', 'active', 'role:admin'])->group(function () {
 
     Route::get('/admin/pages', PagesCrud::class)
         ->name('admin.pages');
+        
+    Route::get('/admin/pages/{page}/sections', PageSectionsCrud::class)
+        ->name('admin.page.sections');
 });
 
 
@@ -40,6 +44,9 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
 
     Route::get('/super-admin/pages', PagesCrud::class)
         ->name('super.pages');
+
+    Route::get('/super-admin/pages/{page}/sections', PageSectionsCrud::class)
+        ->name('super.page.sections');
 
 });
 

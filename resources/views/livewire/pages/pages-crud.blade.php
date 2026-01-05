@@ -35,6 +35,17 @@
                                     class="btn btn-sm btn-warning">Edit</button>
                                 <button wire:click="delete({{ $page->id }})"
                                     class="btn btn-sm btn-danger">Delete</button>
+                                @php
+                                    $route =
+                                        auth()->user()->role === 'super_admin'
+                                            ? 'super.page.sections'
+                                            : 'admin.page.sections';
+                                @endphp
+
+                                <a href="{{ route($route, $page->id) }}" class="btn btn-primary">
+                                    Add Sections
+                                </a>
+
                             </td>
                         </tr>
                     @endforeach

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class page extends Model
+class Page extends Model
 {
     protected $table = 'pages';
 
