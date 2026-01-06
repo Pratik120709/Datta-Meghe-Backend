@@ -1,0 +1,35 @@
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1040;
+}
+
+.right-drawer {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 450px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    transition: right 0.35s ease;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+}
+
+.right-drawer.open {
+    right: 0;
+}
+
+.drawer-header {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.drawer-body {
+    padding: 15px;
+    overflow-y: auto;
+    flex: 1;
+}

@@ -1,4 +1,5 @@
-<div class="content">
+<div class="content" 
+     x-data="{ open: @entangle('showForm') }">
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
@@ -33,46 +34,60 @@
                             <td>
                                 <button wire:click="edit({{ $page->id }})"
                                     class="btn btn-sm btn-warning">Edit</button>
+
                                 <button wire:click="delete({{ $page->id }})"
                                     class="btn btn-sm btn-danger">Delete</button>
-                                @php
-                                    $route =
-                                        auth()->user()->role === 'super_admin'
-                                            ? 'super.page.sections'
-                                            : 'admin.page.sections';
-                                @endphp
-
-                                <a href="{{ route($route, $page->id) }}" class="btn btn-primary">
-                                    Add Sections
-                                </a>
-
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
         </div>
+    </div>
 
+    <!-- ================= Overlay ================= -->
+    <div
+        x-show="open"
+        x-transition.opacity
+        class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
+        style="z-index:1040"
+        @click="open = false"
+    ></div>
 
+    <!-- ================= Right Drawer ================= -->
+    <div
+        x-show="open"
+        x-transition:enter="transition transform duration-300"
+        x-transition:enter-start="translate-x-full"
+        x-transition:enter-end="translate-x-0"
+        x-transition:leave="transition transform duration-300"
+        x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="translate-x-full"
+        class="position-fixed top-0 end-0 bg-white shadow"
+        style="width:420px; height:100vh; z-index:1050;"
+    >
 
-        {{-- Right Side Drawer --}}
+        <!-- Drawer Header -->
+        <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+            <h5 class="mb-0">
+                {{ $page_id ? 'Edit Institute' : 'Add Institute' }}
+            </h5>
 
-        <div class="drawer-header">
-            <h5>{{ $page_id ? 'Edit Institute' : 'Add Institute' }}</h5>
             <button wire:click="closeForm" class="btn-close"></button>
         </div>
 
-        <div class="drawer-body">
+        <!-- Drawer Body -->
+        <div class="p-3 overflow-auto" style="height: calc(100vh - 60px)">
             <form wire:submit.prevent="{{ $page_id ? 'update' : 'store' }}">
 
                 <div class="mb-3">
                     <label>Institute Name</label>
-                    <input type="text" class="form-control" wire:model="page_title">
+                    <input type="text" class="form-control" wire:model.defer="page_title">
                 </div>
 
                 <div class="mb-3">
                     <label>Type</label>
-                    <select class="form-control" wire:model="page_type">
+                    <select class="form-control" wire:model.defer="page_type">
                         <option value="">Select</option>
                         <option value="institute">Institute</option>
                         <option value="non_institute">Non Institute</option>
@@ -81,17 +96,17 @@
 
                 <div class="mb-3">
                     <label>Meta Title</label>
-                    <input type="text" class="form-control" wire:model="meta_title">
+                    <input type="text" class="form-control" wire:model.defer="meta_title">
                 </div>
 
                 <div class="mb-3">
                     <label>Meta Description</label>
-                    <textarea class="form-control" wire:model="meta_description"></textarea>
+                    <textarea class="form-control" wire:model.defer="meta_description"></textarea>
                 </div>
 
                 <div class="mb-3">
                     <label>Status</label>
-                    <select class="form-control" wire:model="status">
+                    <select class="form-control" wire:model.defer="status">
                         <option value="1">Active</option>
                         <option value="0">Inactive</option>
                     </select>
@@ -100,9 +115,9 @@
                 <button class="btn btn-success w-100">
                     {{ $page_id ? 'Update' : 'Save' }}
                 </button>
+
             </form>
         </div>
-
     </div>
 
 </div>

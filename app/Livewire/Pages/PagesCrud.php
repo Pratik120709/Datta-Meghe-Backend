@@ -68,6 +68,7 @@ class PagesCrud extends Component
         $this->meta_description = $page->meta_description;
         $this->meta_keywords = $page->meta_keywords;
         $this->status = $page->status;
+        $this->showForm = true;
     }
 
     public function update()
@@ -90,6 +91,19 @@ class PagesCrud extends Component
         $this->resetForm();
         $this->loadPages();
     }
+public $showForm = false;
+
+public function openForm()
+{
+    $this->resetForm();
+    $this->showForm = true;
+}
+
+public function closeForm()
+{
+    $this->showForm = false;
+}
+
 
     public function delete($id)
     {
