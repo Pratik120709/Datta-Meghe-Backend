@@ -5,6 +5,7 @@ use Laravel\Fortify\Features;
 use App\Livewire\Pages\PagesCrud;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Pages\PageSectionsCrud;
+use App\Http\Controllers\Api\PageApiController;
 Route::get('/', function () {
     return view('livewire.auth.login');
 })->name('home');
@@ -50,7 +51,7 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
 
 });
 
-
+Route::get('/pages/{slug}', [PageApiController::class, 'show']);
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
