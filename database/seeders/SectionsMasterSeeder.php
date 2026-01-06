@@ -18,6 +18,12 @@ class SectionsMasterSeeder extends Seeder
                     [
                         "group" => "topbar",
                         "fields" => [
+                            [
+                                "type"    => "toggle",
+                                "name"    => "enabled",
+                                "label"   => "Enable Top Bar",
+                                "default" => true
+                            ],
                             ["type"=>"toggle","name"=>"enabled","label"=>"Enable Top Bar"],
                             ["type"=>"text","name"=>"admissions_text","label"=>"Admissions Text"],
                             ["type"=>"text","name"=>"primary_cta_text","label"=>"CTA Text"],
@@ -77,7 +83,6 @@ class SectionsMasterSeeder extends Seeder
             ]
         );
 
-
         // why choose us 
         SectionMaster::updateOrCreate(
             ['section_key' => 'why_choose_jnmc'],
@@ -128,6 +133,48 @@ class SectionsMasterSeeder extends Seeder
                     ]
                 ]),
                 'view_file' => 'sections.why-choose',
+                'status' => 1
+            ]
+        );
+
+
+        SectionMaster::updateOrCreate(
+            ['section_key'  => 'deans_message_section'],
+            [
+                'section_name' => "Dean's Message",
+                'form_schema'  => json_encode([ 
+                [
+                    "group" => "main",
+                    "fields" => [
+                        ["type"=>"text","name"=>"heading","label"=>"Section Heading"],
+                        ["type"=>"text","name"=>"dean_name","label"=>"Dean Name"],
+                        ["type"=>"image","name"=>"img","label"=>"Dean Image URL"],
+                        ["type"=>"text","name"=>"email","label"=>"Email Address"]
+                    ]
+                ],
+                [
+                    "group" => "designation_lines",
+                    "repeatable" => true,
+                    "fields" => [
+                        ["type"=>"text","name"=>"value","label"=>"Designation Line"]
+                    ]
+                ],
+                [
+                    "group" => "paragraphs",
+                    "repeatable" => true,
+                    "fields" => [
+                        ["type"=>"textarea","name"=>"value","label"=>"Paragraph Text"]
+                    ]
+                ],
+                [
+                    "group" => "cta",
+                    "fields" => [
+                        ["type"=>"text","name"=>"cta_label","label"=>"CTA Button Label"],
+                        ["type"=>"text","name"=>"cta_url","label"=>"CTA Button URL"]
+                    ]
+                ]
+                ]),
+                'view_file' => 'sections.deans-message',
                 'status' => 1
             ]
         );

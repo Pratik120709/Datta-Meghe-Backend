@@ -91,18 +91,18 @@ class PagesCrud extends Component
         $this->resetForm();
         $this->loadPages();
     }
-public $showForm = false;
+    public $showForm = false;
 
-public function openForm()
-{
-    $this->resetForm();
-    $this->showForm = true;
-}
+    public function openForm()
+    {
+        $this->resetForm();
+        $this->showForm = true;
+    }
 
-public function closeForm()
-{
-    $this->showForm = false;
-}
+    public function closeForm()
+    {
+        $this->showForm = false;
+    }
 
 
     public function delete($id)

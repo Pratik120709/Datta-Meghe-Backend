@@ -1,4 +1,5 @@
 <div>
+
     <div class="card mb-3">
         <div class="card-body">
             <h4>
@@ -30,17 +31,26 @@
 
         </select>
     </div>
+    <livewire:pages.partials.sections-list :page="$page_id" />
+
+
+
+
 
     {{-- @if (!empty($schema))
     <pre>{{ print_r($schema, true) }}</pre>
-@endif --}}
+    @endif --}}
 
+    @if (is_array($schema) && count($schema))
 
-    @if ($schema)
         @foreach ($schema as $block)
-            <h5 class="mt-3">{{ ucfirst($block['group']) }}</h5>
+            @if (!is_array($block) || !isset($block['group'], $block['fields']))
+                @continue
+            @endif
 
-            {{-- ✅ REPEATABLE GROUP (slides, cards etc.) --}}
+            <h5 class="mt-4">{{ ucfirst($block['group']) }}</h5>
+
+            {{-- ================= REPEATABLE GROUP ================= --}}
             @if (!empty($block['repeatable']) && $block['repeatable'] === true)
                 @php
                     $rows = $content[$block['group']] ?? [[]];
@@ -52,26 +62,30 @@
                         <strong>Item {{ $index + 1 }}</strong>
 
                         @foreach ($block['fields'] as $field)
+                            @if (!isset($field['type'], $field['name']))
+                                @continue
+                            @endif
+
                             {{-- TEXT --}}
                             @if ($field['type'] === 'text')
                                 <input type="text" class="form-control mb-2"
                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
-                                    placeholder="{{ $field['label'] }}">
+                                    placeholder="{{ $field['label'] ?? '' }}">
                             @endif
 
                             {{-- TEXTAREA --}}
                             @if ($field['type'] === 'textarea')
                                 <textarea class="form-control mb-2"
                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
-                                    placeholder="{{ $field['label'] }}"></textarea>
+                                    placeholder="{{ $field['label'] ?? '' }}"></textarea>
                             @endif
 
-                            {{-- SELECT (textPosition) --}}
+                            {{-- SELECT --}}
                             @if ($field['type'] === 'select')
                                 <select class="form-control mb-2"
                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                     <option value="">-- Select --</option>
-                                    @foreach ($field['options'] as $option)
+                                    @foreach ($field['options'] ?? [] as $option)
                                         <option value="{{ $option }}">{{ ucfirst($option) }}</option>
                                     @endforeach
                                 </select>
@@ -87,47 +101,64 @@
                     </div>
                 @endforeach
 
-                {{-- ➕ Add new item --}}
-                {{-- <button class="btn btn-sm btn-outline-primary"
-                    wire:click="$set(
-                'content.{{ $block['group'] }}',
-                array_merge($content['{{ $block['group'] }}'] ?? [], [[]])
-            )">
+                <button type="button" class="btn btn-sm btn-outline-primary"
+                    wire:click="addRepeatableItem('{{ $block['group'] }}')">
                     + Add {{ ucfirst($block['group']) }}
-                </button> --}}
-                <button class="btn btn-sm btn-outline-primary"
-    wire:click="addRepeatableItem('{{ $block['group'] }}')">
-    + Add {{ ucfirst($block['group']) }}
-</button>
+                </button>
 
-
-                {{-- ✅ NORMAL GROUP (topbar, basic etc.) --}}
+                {{-- ================= NORMAL GROUP ================= --}}
             @else
                 @foreach ($block['fields'] as $field)
+                    @if (!isset($field['type'], $field['name']))
+                        @continue
+                    @endif
+
+                    {{-- TOGGLE --}}
+                    @if ($field['type'] === 'toggle')
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox"
+                                wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                            <label class="form-check-label">
+                                {{ $field['label'] ?? '' }}
+                            </label>
+                        </div>
+                    @endif
+
+                    {{-- TEXT --}}
                     @if ($field['type'] === 'text')
                         <input type="text" class="form-control mb-2"
                             wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
-                            placeholder="{{ $field['label'] }}">
+                            placeholder="{{ $field['label'] ?? '' }}">
                     @endif
 
+                    {{-- TEXTAREA --}}
                     @if ($field['type'] === 'textarea')
                         <textarea class="form-control mb-2" wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
-                            placeholder="{{ $field['label'] }}"></textarea>
+                            placeholder="{{ $field['label'] ?? '' }}"></textarea>
                     @endif
 
+                    {{-- SELECT --}}
                     @if ($field['type'] === 'select')
                         <select class="form-control mb-2"
                             wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
                             <option value="">-- Select --</option>
-                            @foreach ($field['options'] as $option)
+                            @foreach ($field['options'] ?? [] as $option)
                                 <option value="{{ $option }}">{{ ucfirst($option) }}</option>
                             @endforeach
                         </select>
                     @endif
+
+                    {{-- IMAGE --}}
+                    @if ($field['type'] === 'image')
+                        <input type="file" class="form-control mb-2"
+                            wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                    @endif
                 @endforeach
             @endif
         @endforeach
+
     @endif
+
 
     @if ($section_key)
         <button wire:click="saveSection" class="btn btn-success mt-3">
