@@ -4,7 +4,8 @@ namespace App\Livewire\Pages;
 
 use App\Models\Page;
 use Livewire\Component;
-use App\Models\PageSection;
+
+use App\Models\pagesection;
 use App\Models\SectionMaster;
 use Livewire\WithFileUploads;
 
@@ -32,17 +33,6 @@ class PageSectionsCrud extends Component
         return SectionMaster::where('status',1)->get();
     }
 
-    // public function updatedSectionKey($value)
-    // {
-    //     $section = SectionMaster::where('section_key',$value)->first();
-    //     if ($section) {
-    //     $this->schema = $section->form_schema;
-    //     $this->content = []; // reset old data
-    //     } else {
-    //         $this->schema = [];
-    //     }
-    // }
-
     public function loadSection()
     {
         if (!$this->section_key) {
@@ -61,11 +51,21 @@ class PageSectionsCrud extends Component
         }
     }
 
+    public function addRepeatableItem($group)
+    {
+        if (!isset($this->content[$group])) {
+            $this->content[$group] = [];
+        }
+
+        $this->content[$group][] = [];
+    }
+
+
 
 
     public function saveSection()
     {
-        PageSection::create([
+        pagesection::create([
             'page_id' => $this->page_id,
             'section_key' => $this->section_key,
             'section_content' => $this->content,

@@ -44,30 +44,31 @@ class SectionsMasterSeeder extends Seeder
         );
 
         // INSTITUTE INFO SECTION
-        SectionMaster::updateOrCreate(
+       SectionMaster::updateOrCreate(
             ['section_key' => 'institute_info'],
             [
                 'section_name' => 'Institute Info Section',
                 'form_schema'  => json_encode([
                     [
-                        "group" => "header",
+                        "group" => "basic",
                         "fields" => [
-                            ["type"=>"text","name"=>"institute_name","label"=>"Institute Name"],
-                            ["type"=>"text","name"=>"tagline","label"=>"Tagline"]
+                            ["type"=>"text","name"=>"title","label"=>"Title"],
+                            ["type"=>"text","name"=>"tagline","label"=>"Tagline"],
+                            ["type"=>"text","name"=>"highlight_color","label"=>"Highlight Color (Hex)"]
                         ]
                     ],
                     [
-                        "group" => "content",
+                        "group" => "intro_paragraphs",
                         "repeatable" => true,
                         "fields" => [
-                            ["type"=>"textarea","name"=>"paragraph","label"=>"Paragraph"]
+                            ["type"=>"textarea","name"=>"text","label"=>"Intro Paragraph"]
                         ]
                     ],
                     [
-                        "group" => "cta",
+                        "group" => "more_paragraphs",
+                        "repeatable" => true,
                         "fields" => [
-                            ["type"=>"text","name"=>"button_text","label"=>"Button Text"],
-                            ["type"=>"text","name"=>"button_url","label"=>"Button URL"]
+                            ["type"=>"textarea","name"=>"text","label"=>"More Paragraph"]
                         ]
                     ]
                 ]),
@@ -75,6 +76,7 @@ class SectionsMasterSeeder extends Seeder
                 'status' => 1
             ]
         );
+
 
         // why choose us 
         SectionMaster::updateOrCreate(

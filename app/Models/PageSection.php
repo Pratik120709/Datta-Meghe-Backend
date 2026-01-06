@@ -4,9 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class PageSection extends Model
+class pagesection extends Model
 {
-    protected $table = 'pages_sections';
+    protected $table = 'pagesections';
 
     protected $primaryKey = 'ps_id';
 

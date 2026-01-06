@@ -1,5 +1,4 @@
-<div class="content" 
-     x-data="{ open: @entangle('showForm') }">
+<div class="content" x-data="{ open: @entangle('showForm') }">
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
@@ -37,6 +36,11 @@
 
                                 <button wire:click="delete({{ $page->id }})"
                                     class="btn btn-sm btn-danger">Delete</button>
+
+                                <a href="{{ route('super.page.sections', $page->id) }}"
+                                    class="btn btn-sm btn-primary">
+                                    Add Sections
+                                </a>
                             </td>
                         </tr>
                     @endforeach
@@ -46,26 +50,15 @@
     </div>
 
     <!-- ================= Overlay ================= -->
-    <div
-        x-show="open"
-        x-transition.opacity
-        class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
-        style="z-index:1040"
-        @click="open = false"
-    ></div>
+    <div x-show="open" x-transition.opacity class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
+        style="z-index:1040" @click="open = false"></div>
 
     <!-- ================= Right Drawer ================= -->
-    <div
-        x-show="open"
-        x-transition:enter="transition transform duration-300"
-        x-transition:enter-start="translate-x-full"
-        x-transition:enter-end="translate-x-0"
-        x-transition:leave="transition transform duration-300"
-        x-transition:leave-start="translate-x-0"
-        x-transition:leave-end="translate-x-full"
-        class="position-fixed top-0 end-0 bg-white shadow"
-        style="width:420px; height:100vh; z-index:1050;"
-    >
+    <div x-show="open" x-transition:enter="transition transform duration-300"
+        x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+        x-transition:leave="transition transform duration-300" x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="translate-x-full" class="position-fixed top-0 end-0 bg-white shadow"
+        style="width:420px; height:100vh; z-index:1050;">
 
         <!-- Drawer Header -->
         <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
