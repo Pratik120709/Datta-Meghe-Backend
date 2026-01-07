@@ -71,7 +71,7 @@ class SectionsMasterSeeder extends Seeder
                         ]
                     ],
                     [
-                        "group" => "more_paragraphs",
+                        "group" => "view_more_paragraphs",
                         "repeatable" => true,
                         "fields" => [
                             ["type"=>"textarea","name"=>"text","label"=>"More Paragraph"]
@@ -138,6 +138,7 @@ class SectionsMasterSeeder extends Seeder
         );
 
 
+        // Dean Msg 
         SectionMaster::updateOrCreate(
             ['section_key'  => 'deans_message_section'],
             [
@@ -167,6 +168,13 @@ class SectionsMasterSeeder extends Seeder
                     ]
                 ],
                 [
+                        "group" => "view_more_paragraphs",
+                        "repeatable" => true,
+                        "fields" => [
+                            ["type"=>"textarea","name"=>"text","label"=>"More Paragraph"]
+                        ]
+                ],
+                [
                     "group" => "cta",
                     "fields" => [
                         ["type"=>"text","name"=>"cta_label","label"=>"CTA Button Label"],
@@ -177,6 +185,171 @@ class SectionsMasterSeeder extends Seeder
                 'view_file' => 'sections.deans-message',
                 'status' => 1
             ]
+        );
+
+        // DEPARTMENTS SECTION
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'departments'],
+            [
+                'section_name' => 'Departments Section',
+                'form_schema'  => json_encode([
+                    [
+                        "group" => "header",
+                        "fields" => [
+                            [
+                                "type"  => "text",
+                                "name"  => "heading",
+                                "label" => "Section Heading"
+                            ]
+                        ]
+                    ],
+                    [
+                        "group" => "departments",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type"  => "text",
+                                "name"  => "title",
+                                "label" => "Department Title"
+                            ],
+                            [
+                                "type"  => "text",
+                                "name"  => "tabId",
+                                "label" => "Tab ID / Slug"
+                            ],
+                            [
+                                "type"  => "image",
+                                "name"  => "image",
+                                "label" => "Department Background Image"
+                            ]
+                        ]
+                    ]
+                ]),
+                'view_file' => 'sections.departments',
+                'status' => 1
+            ]
+        );
+
+
+        // --------- About us page section ----------
+        // About us Excellence
+        SectionMaster::updateOrCreate(
+            ['section_key'  => 'About_Excellence_Section'],
+            [
+            'section_name' => 'About Excellence Section',
+            'form_schema'  => json_encode([
+                [
+                    "group" => "main",
+                    "fields" => [
+                        [
+                            "type" => "text",
+                            "name" => "title",
+                            "label" => "Main Title"
+                        ],
+                        [
+                            "type" => "textarea",
+                            "name" => "intro",
+                            "label" => "Intro Description"
+                        ]
+                    ]
+                ],
+                [
+                    "group" => "highlight",
+                    "fields" => [
+                        [
+                            "type" => "text",
+                            "name" => "title",
+                            "label" => "Highlight Title"
+                        ],
+                        [
+                            "type" => "text",
+                            "name" => "subtitle",
+                            "label" => "Highlight Subtitle"
+                        ]
+                    ]
+                ],
+                [
+                    "group" => "pillars",
+                    "repeatable" => true,
+                    "fields" => [
+                        [
+                            "type" => "text",
+                            "name" => "title",
+                            "label" => "Pillar Title"
+                        ],
+                        [
+                            "type" => "color",
+                            "name" => "color",
+                            "label" => "Title Color"
+                        ],
+                        [
+                            "type" => "textarea",
+                            "name" => "desc",
+                            "label" => "Pillar Description"
+                        ]
+                    ]
+                ]
+
+            ]),
+            'view_file' => 'sections.about-excellence',
+            'status' => 1
+        ]
+        );
+
+        SectionMaster::updateOrCreate(
+            [
+                'section_key'  => 'about_VisionMission_Section',
+            ],
+            [
+                'section_name' => 'Vision & Mission Section',
+                'form_schema'  => json_encode([
+                    [
+                        "group" => "vision",
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Vision Title"
+                            ]
+                        ]
+                    ],
+                    [
+                        "group" => "vision_points",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "textarea",
+                                "name" => "value",
+                                "label" => "Vision Point"
+                            ]
+                        ]
+                    ],
+                    [
+                        "group" => "mission",
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Mission Title"
+                            ]
+                        ]
+                    ],
+                    [
+                        "group" => "mission_points",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "textarea",
+                                "name" => "value",
+                                "label" => "Mission Point"
+                            ]
+                        ]
+                    ]
+                ]),
+                'view_file' => 'sections.vision-mission',
+                'status' => 1
+            ]
+
         );
 
     }
