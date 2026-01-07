@@ -96,6 +96,15 @@
                                 <input type="file" class="form-control mb-2"
                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                             @endif
+
+                            {{-- COLOR PICKER --}}
+                            @if ($field['type'] === 'color')
+                                <div class="mb-2">
+                                    <label class="form-label">{{ $field['label'] }}</label>
+                                    <input type="color" class="form-control form-control-color"
+                                        wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                </div>
+                            @endif
                         @endforeach
 
                     </div>
@@ -152,6 +161,15 @@
                     @if ($field['type'] === 'image')
                         <input type="file" class="form-control mb-2"
                             wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                    @endif
+
+                    {{-- COLOR PICKER --}}
+                    @if ($field['type'] === 'color')
+                        <div class="mb-2">
+                            <label class="form-label">{{ $field['label'] }}</label>
+                            <input type="color" class="form-control form-control-color"
+                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                        </div>
                     @endif
                 @endforeach
             @endif
