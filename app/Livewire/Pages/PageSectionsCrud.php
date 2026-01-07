@@ -51,6 +51,7 @@ class PageSectionsCrud extends Component
 
             $this->content = [];
         }
+
     }
 
         public function addRepeatableItem($group)
@@ -104,6 +105,8 @@ class PageSectionsCrud extends Component
             $this->content = [];
             $this->editingSectionId = null;
         }
+
+        
         
         // #[On('refreshSectionsList')]
         // public function reload()

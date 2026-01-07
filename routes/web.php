@@ -55,7 +55,7 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
 
 });
 
-Route::get('/pages/{slug}', [PageApiController::class, 'show']);
+
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');

@@ -214,7 +214,7 @@ class SectionsMasterSeeder extends Seeder
                             ],
                             [
                                 "type"  => "text",
-                                "name"  => "tabId",
+                                "name"  => "url",
                                 "label" => "Tab ID / Slug"
                             ],
                             [
@@ -229,6 +229,287 @@ class SectionsMasterSeeder extends Seeder
                 'status' => 1
             ]
         );
+
+        // RESEARCH & COLLABORATIONS
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'research_collaborations'],
+            [
+                'section_name' => 'Research and collaboration Section',
+                'form_schema' => json_encode([
+
+                    // =========================
+                    // LAYOUT SELECTION
+                    // =========================
+                    [
+                        "group" => "layout",
+                        "fields" => [
+                            [
+                                "type" => "select",
+                                "name" => "layout",
+                                "label" => "Select Layout Type",
+                                "options" => ["layout_1", "layout_2", "layout_3"]
+                            ]
+                        ]
+                    ],
+
+                    // =========================
+                    // LEFT SIDE CONTENT
+                    // =========================
+                    [
+                        "group" => "left_content",
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "heading",
+                                "label" => "Section Heading"
+                            ],
+                            [
+                                "type" => "editor",
+                                "name" => "description",
+                                "label" => "Left Side Content"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "cta_text",
+                                "label" => "CTA Button Text"
+                            ],
+                            [
+                                "type" => "text",
+                                "name"  => "url",
+                                "label" => "CTA Button URL"
+                            ]
+                        ]
+                    ],
+
+                    // =========================
+                    // RIGHT SIDE STATS / ICON CARDS
+                    // =========================
+                    [
+                        "group" => "stats",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "image",
+                                "name" => "icon",
+                                "label" => "Icon"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "value",
+                                "label" => "Value (e.g. 400+)"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "label",
+                                "label" => "Label (e.g. Publications)"
+                            ]
+                        ]
+                    ],
+
+                    // =========================
+                    // FUNDED PROJECTS (Layout 3)
+                    // =========================
+                    [
+                        "group" => "funded_projects",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "amount",
+                                "label" => "Funding Amount"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Project Title"
+                            ]
+                        ]
+                    ],
+
+                    // =========================
+                    // VIEW MORE / POPUP ACCORDION
+                    // =========================
+                    [
+                        "group" => "popup_items",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Accordion Title"
+                            ],
+                            [
+                                "type" => "editor",
+                                "name" => "content",
+                                "label" => "Accordion Content"
+                            ]
+                        ]
+                    ]
+
+                ]),
+                'view_file' => 'sections.research_collaborations',
+                'status' => 1
+
+            ]
+        );
+
+
+        // HOLISTIC LEARNING
+        SectionMaster::updateOrCreate(
+             [
+                'section_key'  => 'holistic_learning_Section',
+            ],
+            [
+                'section_name' => 'Holistic Learning',
+                'form_schema' => json_encode([
+                    [
+                        "group" => "layout",
+                        "fields" => [
+                            [
+                                "type" => "select",
+                                "name" => "layout_type",
+                                "label" => "Select Slider Layout",
+                                "options" => ["horizontal", "vertical"]
+                            ]
+                        ]
+                    ],
+
+                    [
+                        "group" => "header",
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Section Title"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "subtitle",
+                                "label" => "Section Subtitle"
+                            ]
+                        ]
+                    ],
+
+                    [
+                        "group" => "dimensions",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Item Title"
+                            ],
+                            [
+                                "type" => "textarea",
+                                "name" => "desc",
+                                "label" => "Item Description"
+                            ],
+                            [
+                                "type" => "image",
+                                "name" => "image",
+                                "label" => "Item Image"
+                            ]
+                        ]
+                    ]
+                ]),
+                'view_file' => 'sections.holistic_learning',
+                'status' => 1
+            ]
+
+        );
+
+        // Programs
+        SectionMaster::updateOrCreate(
+             [
+                'section_key'  => 'institute_programs_section',
+            ],
+            [
+                'section_name' => 'PROGRAMS',
+                'form_schema' => json_encode([
+                [
+                    "group" => "header",
+                    "fields" => [
+                        [
+                            "type"  => "text",
+                            "name"  => "heading",
+                            "label" => "Section Heading"
+                        ]
+                    ]
+                ],
+                
+                [
+                    "group" => "programs",
+                    "repeatable" => true,
+                    "fields" => [
+                        [
+                            "type"  => "text",
+                            "name"  => "title",
+                            "label" => "Program Title"
+                        ],
+                        [
+                            "type"  => "image",
+                            "name"  => "image",
+                            "label" => "Program Image"
+                        ],
+                        [
+                            "type"  => "text",
+                            "name"  => "url",
+                            "label" => "Program Detail Page URL"
+                        ]
+                    ]
+                ]
+            ]),
+             'view_file' => 'sections.institute_programs',
+                'status' => 1
+            ]
+        );
+
+
+        // Student Gallery
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'student_gallery'],
+            [
+                'section_name' => 'Student Gallery',
+                'form_schema' => json_encode([
+                    [
+                        "group" => "header",
+                        "fields" => [
+                            [
+                                "type"  => "text",
+                                "name"  => "heading",
+                                "label" => "Section Heading"
+                            ],
+                            [
+                                "type"  => "editor",
+                                "name"  => "intro_text",
+                                "label" => "Intro Description"
+                            ]
+                        ]
+                    ],
+                    [
+                        "group" => "gallery",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type"  => "image",
+                                "name"  => "image",
+                                "label" => "Gallery Image"
+                            ],
+                            [
+                                "type"  => "text",
+                                "name"  => "caption",
+                                "label" => "Image Caption"
+                            ]
+                        ]
+                    ]
+
+                ]),
+
+                 'view_file' => 'sections.student_gallery',
+                'status' => 1
+            ]
+        );
+        
 
 
         // --------- About us page section ----------
@@ -351,6 +632,66 @@ class SectionsMasterSeeder extends Seeder
             ]
 
         );
+
+        //  -----------Home page----------------
+
+        // Home Info section
+           SectionMaster::updateOrCreate(
+                [
+                    'section_key'  => 'home_steps_section',
+                ],
+                [
+                    'section_name' => 'Home Info Section',
+                    'form_schema' => json_encode([
+                        
+                        [
+                            "group" => "header",
+                            "fields" => [
+                                [
+                                    "type"  => "text",
+                                    "name"  => "heading",
+                                    "label" => "Main Heading"
+                                ],
+                                [
+                                    "type"  => "image",
+                                    "name"  => "background_image",
+                                    "label" => "Background Image"
+                                ]
+                            ]
+                        ],
+
+                        [
+                            "group" => "counters",
+                            "repeatable" => true,
+                            "fields" => [
+                                [
+                                    "type"  => "text",
+                                    "name"  => "value",
+                                    "label" => "Counter Value (e.g. 270+)"
+                                ],
+                                [
+                                    "type"  => "text",
+                                    "name"  => "label",
+                                    "label" => "Counter Label (e.g. Acres)"
+                                ]
+                            ]
+                        ],
+
+                        [
+                            "group" => "description",
+                            "fields" => [
+                                [
+                                    "type"  => "textarea",
+                                    "name"  => "description",
+                                    "label" => "Short Description Text"
+                                ]
+                            ]
+                        ]
+
+                    ]),
+
+                ]
+            );
 
     }
 }
