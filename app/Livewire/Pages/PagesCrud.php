@@ -112,8 +112,8 @@ class PagesCrud extends Component
         $this->loadPages();
     }
 
-    
-    
+
+
     public function render()
     {
         return view('livewire.pages.pages-crud')->layout('components.layouts.app');

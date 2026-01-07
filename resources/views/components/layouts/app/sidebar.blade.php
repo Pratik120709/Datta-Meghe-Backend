@@ -143,7 +143,7 @@
         <div id="sidebar-menu">
 
             <div class="logo-box">
-                <a href="index.html" class="logo logo-light">
+                <a href="/" class="logo logo-light">
                     <span class="logo-sm">
                         <img src="{{ asset('assets/images/nav-logo-tran.png') }}" alt="" height="60">
                     </span>
@@ -223,7 +223,7 @@
                         </ul>
 
                     </div>
-                   
+
                 </li>
 
                 <li>

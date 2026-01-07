@@ -10,6 +10,10 @@ Route::get('/', function () {
     return view('livewire.auth.login');
 })->name('home');
 
+Route::get('/register', function () {
+    return view('livewire.auth.register');
+})->name('register');
+
 
 
 
@@ -26,7 +30,7 @@ Route::middleware(['auth', 'active', 'role:admin'])->group(function () {
 
     Route::get('/admin/pages', PagesCrud::class)
         ->name('admin.pages');
-        
+
     Route::get('/admin/pages/{page}/sections', PageSectionsCrud::class)
         ->name('admin.page.sections');
 });
