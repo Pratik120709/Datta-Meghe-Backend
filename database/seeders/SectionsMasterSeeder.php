@@ -137,7 +137,6 @@ class SectionsMasterSeeder extends Seeder
             ]
         );
 
-
         // Dean Msg 
         SectionMaster::updateOrCreate(
             ['section_key'  => 'deans_message_section'],
@@ -353,7 +352,6 @@ class SectionsMasterSeeder extends Seeder
             ]
         );
 
-
         // HOLISTIC LEARNING
         SectionMaster::updateOrCreate(
              [
@@ -505,14 +503,12 @@ class SectionsMasterSeeder extends Seeder
 
                 ]),
 
-                 'view_file' => 'sections.student_gallery',
+                'view_file' => 'sections.student_gallery',
                 'status' => 1
             ]
         );
         
-
-
-        // --------- About us page section ----------
+        // --------- About us page section ---------
         // About us Excellence
         SectionMaster::updateOrCreate(
             ['section_key'  => 'About_Excellence_Section'],
@@ -634,7 +630,6 @@ class SectionsMasterSeeder extends Seeder
         );
 
         //  -----------Home page----------------
-
         // Home Info section
            SectionMaster::updateOrCreate(
                 [

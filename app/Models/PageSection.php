@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\MicroPage;
 use Illuminate\Database\Eloquent\Model;
 
 class pagesection extends Model
@@ -26,4 +27,11 @@ class pagesection extends Model
     protected $casts = [
         'section_content' => 'array'
     ];
+
+   
+    public function microPages()
+    {
+        return $this->hasMany(MicroPage::class, 'page_section_id', 'ps_id');
+    }
+
 }

@@ -5,6 +5,7 @@ use Laravel\Fortify\Features;
 use App\Livewire\Pages\PagesCrud;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Pages\PageSectionsCrud;
+use App\Livewire\MicroPages\MicroPageCrud;
 use App\Http\Controllers\Api\PageApiController;
 Route::get('/', function () {
     return view('livewire.auth.login');
@@ -33,6 +34,9 @@ Route::middleware(['auth', 'active', 'role:admin'])->group(function () {
 
     Route::get('/admin/pages/{page}/sections', PageSectionsCrud::class)
         ->name('admin.page.sections');
+
+    Route::get('/admin/pages/{section}/micro-pages',MicroPageCrud::class)->name('admin.micro.pages');
+
 });
 
 
@@ -52,6 +56,9 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
 
     Route::get('/super-admin/pages/{page}/sections', PageSectionsCrud::class)
         ->name('super.page.sections');
+        
+    Route::get('/super-admin/pages/{section}/micro-pages',MicroPageCrud::class)->name('super.micro.pages');
+
 
 });
 
