@@ -20,8 +20,8 @@ class PageSectionsCrud extends Component
     public $content = [];
     public $sectionsList = [];
     public $editingSectionId = null;
-
-
+    public $showForm = false;
+    
 
     public function mount($page)
     {
@@ -106,7 +106,16 @@ class PageSectionsCrud extends Component
             $this->editingSectionId = null;
         }
 
-        
+            public function openForm()
+    {
+        $this->resetForm();
+        $this->showForm = true;
+    }
+
+    public function closeForm()
+    {
+        $this->showForm = false;
+    }
         
         // #[On('refreshSectionsList')]
         // public function reload()
@@ -127,7 +136,7 @@ class PageSectionsCrud extends Component
             $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
 
             if ($schemaModel) {
-                // 🔥 FORCE decode
+       
                 $this->schema = is_array($schemaModel->form_schema)
                     ? $schemaModel->form_schema
                     : json_decode($schemaModel->form_schema, true);
