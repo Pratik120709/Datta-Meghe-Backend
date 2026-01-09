@@ -139,7 +139,14 @@
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
 
     <!-- Head CSS -->
-    <script src="{{ asset('assets/js/head.js') }}"></script>
+    {{-- <script src="{{ asset('assets/js/head.js') }}"></script> --}}
+    {{-- Quill CSS --}}
+    <link href="{{ asset('assets/libs/quill/quill.core.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/libs/quill/quill.snow.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/libs/quill/quill.bubble.css') }}" rel="stylesheet" type="text/css" />
+
+
+
     @livewireStyles
 </head>
 
@@ -153,7 +160,7 @@
 
             <!-- Topbar Start -->
             <div class="topbar-custom">
-                <div class="container-fluid">
+                <div class="">
                     <div class="d-flex justify-content-between">
                         <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center">
                             <li>
@@ -320,6 +327,14 @@
 
         <!-- App js-->
         <script src="{{ asset('assets/js/app.js') }}"></script>
+
+
+        <!-- Quill Editor Js -->
+        <script src="{{ asset('assets/libs/quill/quill.core.js') }}"></script>
+        <script src="{{ asset('assets/libs/quill/quill.js') }}"></script>
+
+        <!-- Quill Demo Js -->
+        <script src="{{ asset('assets/js/pages/quilljs.init.js') }}"></script>
         @livewireScripts
     </body>
 

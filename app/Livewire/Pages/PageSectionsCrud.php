@@ -20,8 +20,8 @@ class PageSectionsCrud extends Component
     public $content = [];
     public $sectionsList = [];
     public $editingSectionId = null;
-
-
+    public $showForm = false;
+    
 
     public function mount($page)
     {
@@ -51,6 +51,7 @@ class PageSectionsCrud extends Component
 
             $this->content = [];
         }
+
     }
 
         public function addRepeatableItem($group)
@@ -71,14 +72,14 @@ class PageSectionsCrud extends Component
             }
 
             if ($this->editingSectionId) {
-                //  UPDATE MODE
+                //  update
                 pagesection::where('ps_id', $this->editingSectionId)->update([
                     'section_content' => $this->content,
                 ]);
 
                 session()->flash('success', 'Section updated successfully');
             } else {
-                // CREATE MODE
+                // create
                 pagesection::create([
                     'page_id' => $this->page_id,
                     'section_key' => $this->section_key,
@@ -104,6 +105,17 @@ class PageSectionsCrud extends Component
             $this->content = [];
             $this->editingSectionId = null;
         }
+
+            public function openForm()
+    {
+        $this->resetForm();
+        $this->showForm = true;
+    }
+
+    public function closeForm()
+    {
+        $this->showForm = false;
+    }
         
         // #[On('refreshSectionsList')]
         // public function reload()
@@ -124,7 +136,7 @@ class PageSectionsCrud extends Component
             $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
 
             if ($schemaModel) {
-                // 🔥 FORCE decode
+       
                 $this->schema = is_array($schemaModel->form_schema)
                     ? $schemaModel->form_schema
                     : json_decode($schemaModel->form_schema, true);
