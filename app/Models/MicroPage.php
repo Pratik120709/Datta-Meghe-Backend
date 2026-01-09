@@ -7,12 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class MicroPage extends Model
 {
+    protected $table = 'micro_pages';
+    protected $primaryKey = 'mp_id';   // ✅ VERY IMPORTANT
+    public $incrementing = true;
+
     protected $fillable = [
         'page_section_id',
         'title',
         'slug',
         'content',
-        'sort_order',
         'status'
     ];
 

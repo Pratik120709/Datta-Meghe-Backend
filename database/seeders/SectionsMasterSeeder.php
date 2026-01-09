@@ -416,53 +416,6 @@ class SectionsMasterSeeder extends Seeder
 
         );
 
-        // Programs
-        SectionMaster::updateOrCreate(
-            [
-                'section_key'  => 'institute_programs_section',
-            ],
-            [
-                'section_name' => 'PROGRAMS',
-                'form_schema' => json_encode([
-                [
-                    "group" => "header",
-                    "fields" => [
-                        [
-                            "type"  => "text",
-                            "name"  => "heading",
-                            "label" => "Section Heading"
-                        ]
-                    ]
-                ],
-                
-                [
-                    "group" => "programs",
-                    "repeatable" => true,
-                    "fields" => [
-                        [
-                            "type"  => "text",
-                            "name"  => "title",
-                            "label" => "Program Title"
-                        ],
-                        [
-                            "type"  => "image",
-                            "name"  => "image",
-                            "label" => "Program Image"
-                        ],
-                        [
-                            "type"  => "text",
-                            "name"  => "url",
-                            "label" => "Program Detail Page URL"
-                        ]
-                    ]
-                ]
-            ]),
-             'view_file' => 'sections.institute_programs',
-                'status' => 1
-            ]
-        );
-
-
         // Student Gallery
         SectionMaster::updateOrCreate(
             ['section_key' => 'student_gallery'],
@@ -684,14 +637,18 @@ class SectionsMasterSeeder extends Seeder
                         ]
 
                     ]),
+                    'view_file' => 'sections.home_steps',
+                    'status' => 1
 
                 ]
             );
 
         //---------- ProgramsSubpages ----------------
-        SectionMaster::create([
+        SectionMaster::updateOrCreate(
+            ['section_key'  => 'programs_subpage'],
+            
+            [
             'section_name' => 'Programs Sub Page',
-            'section_key'  => 'programs_subpage',
             'form_schema'  => json_encode([
                 [
                     "group" => "tabs",
@@ -728,10 +685,57 @@ class SectionsMasterSeeder extends Seeder
                         ["type"=>"text","name"=>"search_placeholder","label"=>"Search Placeholder"]
                     ]
                 ]
+        
             ]),
             'view_file' => 'sections.programs-subpage',
             'status' => 1
-        ]);
+            ]
+        );
+
+
+        // Programs
+        SectionMaster::updateOrCreate(
+            ['section_key'  => 'programs_section',],
+            [
+                'section_name' => 'PROGRAMS',
+                'form_schema' => json_encode([
+                [
+                    "group" => "header",
+                    "fields" => [
+                        [
+                            "type"  => "text",
+                            "name"  => "heading",
+                            "label" => "Section Heading"
+                        ]
+                    ]
+                ],
+                
+                [
+                    "group" => "programs",
+                    "repeatable" => true,
+                    "fields" => [
+                        [
+                            "type"  => "text",
+                            "name"  => "title",
+                            "label" => "Program Title"
+                        ],
+                        [
+                            "type"  => "image",
+                            "name"  => "image",
+                            "label" => "Program Image"
+                        ],
+                        [
+                            "type"  => "text",
+                            "name"  => "url",
+                            "label" => "Program Detail Page URL"
+                        ]
+                    ]
+                ]
+            ]),
+             'view_file' => 'sections.programs',
+                'status' => 1
+            ]
+        );
 
 
     }

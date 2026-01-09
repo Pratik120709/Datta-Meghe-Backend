@@ -42,13 +42,7 @@ Route::middleware(['auth', 'active', 'role:admin'])->group(function () {
 
     Route::prefix('admin/posts')->group(function () {
     Route::get('/', ProgramDepatmentCard::class)->name('posts.index');
-    // Route::get('/create', PostForm::class)->name('post.create');
-
-    // Route::get('/list/{page}/{category}', ProgramDepatmentCard::class)
-    //     ->name('post.list');
-
-    // Route::get('/create-sub/{post}', PostFormProgramDepatmentCard::class)
-    //     ->name('post.create.sub');
+   
 });
 
 });

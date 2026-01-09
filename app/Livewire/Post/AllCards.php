@@ -43,14 +43,14 @@ class AllCards extends Component
             : 'programs';
 
         // ✅ AUTO-GENERATE SLUG SAFELY
-        $this->cards = collect($content[$key] ?? [])
-            ->map(function ($card) {
-                if (!isset($card['slug']) && isset($card['title'])) {
-                    $card['slug'] = Str::slug($card['title']);
-                }
-                return $card;
-            })
-            ->toArray();
+       $this->cards = collect($content[$key] ?? [])
+    ->map(function ($card) {
+        if (empty($card['slug']) && !empty($card['title'])) {
+            $card['slug'] = Str::slug($card['title']);
+        }
+        return $card;
+    })
+    ->toArray();
     }
 
     public function render()

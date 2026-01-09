@@ -24,7 +24,7 @@ class ProgramDepatmentCard extends Component
     public $sectionsList = [];
     public $editingSectionId = null;
 
-        public function getSectionsProperty()
+    public function getSectionsProperty()
     {
         return SectionMaster::where('status',1)->get();
     }
@@ -48,31 +48,31 @@ class ProgramDepatmentCard extends Component
 
     }
 
-        public function addRepeatableItem($group)
-        {
-            if (!isset($this->content[$group])) {
-                $this->content[$group] = [];
-            }
-
-            $this->content[$group][] = [];
+    public function addRepeatableItem($group)
+    {
+        if (!isset($this->content[$group])) {
+            $this->content[$group] = [];
         }
 
-        public function saveSection()
-        {
+        $this->content[$group][] = [];
+    }
+
+    public function saveSection()
+    {
             
-            if (isset($this->content['main']['img']) && is_object($this->content['main']['img'])) {
-                $path = $this->content['main']['img']->store('sections', 'public');
-                $this->content['main']['img'] = $path;
-            }
+        if (isset($this->content['main']['img']) && is_object($this->content['main']['img'])) {
+            $path = $this->content['main']['img']->store('sections', 'public');
+            $this->content['main']['img'] = $path;
+        }
 
-            if ($this->editingSectionId) {
-                //  update
-                // pagesection::where('ps_id', $this->editingSectionId)->update([
-                //     'section_content' => $this->content,
-                // ]);
+        if ($this->editingSectionId) {
+            //  update
+            // pagesection::where('ps_id', $this->editingSectionId)->update([
+            //     'section_content' => $this->content,
+            // ]);
 
-                // session()->flash('success', 'Section updated successfully');
-            } else {
+            // session()->flash('success', 'Section updated successfully');
+        } else {
                 // create
                 pagesection::create([
                     'page_id' => $this->page_id,
@@ -83,31 +83,30 @@ class ProgramDepatmentCard extends Component
                 ]);
 
                 session()->flash('success', 'Section added successfully');
-            }
+        }
 
             // Reset form after save
-            $this->resetForm();
+        $this->resetForm();
 
             // Refresh list (event based)
-            $this->dispatch('refreshSectionsList');
-        }
+        $this->dispatch('refreshSectionsList');
+    }
 
-        public function resetForm()
-        {
-            $this->section_key = null;
-            $this->schema = [];
-            $this->content = [];
-            $this->editingSectionId = null;
-        }
-        public function updatedSectionKey($value)
-{
-    $this->loadSection();
-}
+    public function resetForm()
+    {
+        $this->section_key = null;
+        $this->schema = [];
+        $this->content = [];
+        $this->editingSectionId = null;
+    }
+    public function updatedSectionKey($value)
+    {
+        $this->loadSection();
+    }
 
-    
     public function render()
     {
         // return view('livewire.post.program-depatment-card',)->layout('components.layouts.app');
-        return view('livewire.post.program-depatment-card', ['pages' => Page::where('status',1)->get(),'categories' => SectionMaster::whereIn('section_key',['institute_programs_section','departments'])->get(),])->layout('components.layouts.app');
+        return view('livewire.post.program-depatment-card', ['pages' => Page::where('status',1)->get(),'categories' => SectionMaster::whereIn('section_key',['programs_section','departments'])->get(),])->layout('components.layouts.app');
     }
 }

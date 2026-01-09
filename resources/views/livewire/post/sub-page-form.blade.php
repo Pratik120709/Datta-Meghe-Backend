@@ -1,34 +1,104 @@
-<div>
-    <div class="card">
-        <div class="card-body">
+<div class="card">
+    <div class="card-body">
 
-            <h4>
-                {{ $pageName }}
-                <small class="text-muted"> / {{ $sectionName }} / {{ $cardTitle }}</small>
-            </h4>
+        <h4>
+            {{ $pageName }}
+            <small class="text-muted">
+                / {{ $sectionName }} / {{ $cardTitle }}
+            </small>
+        </h4>
 
-            <hr>
+        <hr>
 
-            {{-- <div class="mb-3">
-                <label>Description</label>
-                <textarea class="form-control" wire:model="content.description" rows="5"></textarea>
+        {{-- SUCCESS MESSAGE --}}
+        @if (session()->has('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
             </div>
+        @endif
 
-            <div class="mb-3">
-                <label>Image</label>
-                <input type="text" class="form-control" wire:model="content.image">
-            </div>
+        {{-- ================= TABS ================= --}}
+        <h5 class="mt-4">Tabs</h5>
 
-            <button wire:click="save" class="btn btn-success">
-                Save Sub Page
-            </button>
+        @foreach ($content['tabs'] ?? [[]] as $i => $tab)
+            <div class="card mb-2">
+                <div class="card-header d-flex justify-content-between" style="cursor:pointer"
+                    wire:click="$set('openTabIndex', {{ $openTabIndex === $i ? 'null' : $i }})">
 
-            @if (session()->has('success'))
-                <div class="alert alert-success mt-3">
-                    {{ session('success') }}
+                    <strong>{{ $tab['label'] ?? 'Tab ' . ($i + 1) }}</strong>
+                    <span>{{ $openTabIndex === $i ? '−' : '+' }}</span>
                 </div>
-            @endif --}}
-        </div>
-    </div>
 
+                @if ($openTabIndex === $i)
+                    <div class="card-body">
+                        <input class="form-control mb-2" placeholder="Tab ID"
+                            wire:model="content.tabs.{{ $i }}.id">
+
+                        <input class="form-control mb-2" placeholder="Tab Label"
+                            wire:model="content.tabs.{{ $i }}.label">
+
+                        <input class="form-control mb-2" placeholder="Icon Name"
+                            wire:model="content.tabs.{{ $i }}.icon">
+                    </div>
+                @endif
+            </div>
+        @endforeach
+
+        <button class="btn btn-outline-primary btn-sm" wire:click="addRepeatableItem('tabs')">
+            + Add Tab
+        </button>
+
+        {{-- ================= PROGRAMS ================= --}}
+        <h5 class="mt-4">Programs</h5>
+
+        @foreach ($content['programs'] ?? [[]] as $i => $program)
+            <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between" style="cursor:pointer"
+                    wire:click="$set('openProgramIndex', {{ $openProgramIndex === $i ? 'null' : $i }})">
+
+                    <strong>{{ $program['title'] ?? 'Program ' . ($i + 1) }}</strong>
+                    <span>{{ $openProgramIndex === $i ? '−' : '+' }}</span>
+                </div>
+
+                @if ($openProgramIndex === $i)
+                    <div class="card-body">
+                        <input class="form-control mb-2" placeholder="Program Title"
+                            wire:model="content.programs.{{ $i }}.title">
+
+                        <input class="form-control mb-2" placeholder="College Name"
+                            wire:model="content.programs.{{ $i }}.collegeName">
+
+                        <input class="form-control mb-2" placeholder="Eligibility"
+                            wire:model="content.programs.{{ $i }}.eligibility">
+
+                        <input class="form-control mb-2" placeholder="Duration"
+                            wire:model="content.programs.{{ $i }}.duration">
+
+                        <textarea class="form-control" placeholder="Description" wire:model="content.programs.{{ $i }}.description"></textarea>
+                    </div>
+                @endif
+            </div>
+        @endforeach
+
+        <button class="btn btn-outline-primary btn-sm" wire:click="addRepeatableItem('programs')">
+            + Add Program
+        </button>
+
+        {{-- ================= SETTINGS ================= --}}
+        <h5 class="mt-4">Settings</h5>
+
+        <input class="form-control mb-2" placeholder="Apply Button Label" wire:model="content.settings.apply_label">
+
+        <input class="form-control mb-2" placeholder="Popup Title" wire:model="content.settings.popup_title">
+
+        <input class="form-control mb-2" placeholder="NoPaperForm ID" wire:model="content.settings.nopaperform_id">
+
+        <input class="form-control mb-3" placeholder="Search Placeholder"
+            wire:model="content.settings.search_placeholder">
+
+        <button class="btn btn-success" wire:click="saveSubPage">
+            Save Sub Page
+        </button>
+
+    </div>
 </div>

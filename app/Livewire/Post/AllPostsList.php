@@ -23,7 +23,7 @@ class AllPostsList extends Component
             // ✅ ONLY Departments & Programs
             ->whereIn('section_key', [
                 'departments',
-                'institute_programs_section'
+                'programs_section'
             ]);
 
         // page filter

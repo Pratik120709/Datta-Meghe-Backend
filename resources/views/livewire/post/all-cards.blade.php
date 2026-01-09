@@ -17,13 +17,21 @@
                                 <h6>{{ $card['title'] }}</h6>
 
                                 @if (!empty($card['slug']))
-                                    <a
+                                    {{-- <a
                                         href="{{ route('super.posts.subpage', [
                                             'page' => $page_id,
                                             'section' => $section_key,
                                             'slug' => $card['slug'],
                                         ]) }}">
                                         View
+                                    </a> --}}
+                                    <a href="{{ route('super.posts.subpage', [
+                                        'page' => $page_id,
+                                        'section' => $section_key,
+                                        'slug' => $card['slug'],
+                                    ]) }}"
+                                        class="btn btn-sm btn-success">
+                                        Manage Sub Page
                                     </a>
                                 @endif
 

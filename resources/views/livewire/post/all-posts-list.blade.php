@@ -18,27 +18,25 @@
                     <tr>
                         <td>{{ $row->id }}</td>
                         <td>{{ $row->page->page_title ?? '-' }}</td>
-                        <td>{{ ucwords(str_replace('_',' ', $row->section_key)) }}</td>
+                        <td>{{ ucwords(str_replace('_', ' ', $row->section_key)) }}</td>
                         <td>
                             <span class="badge bg-success">Active</span>
                         </td>
                         <td>
-                            <a href="#"
-                               class="btn btn-sm btn-warning">
-                               Edit
+                            <a href="#" class="btn btn-sm btn-warning">
+                                Edit
                             </a>
 
-                            <a href="#"
-                               class="btn btn-sm btn-danger">
-                               Delete
+                            <a href="#" class="btn btn-sm btn-danger">
+                                Delete
                             </a>
 
                             <a href="{{ route('super.posts.cards', [
-                                    'page' => $row->page_id,
-                                    'section' => $row->section_key
-                               ]) }}"
-                               class="btn btn-sm btn-primary">
-                               All Cards
+                                'page' => $row->page_id,
+                                'section' => $row->section_key,
+                            ]) }}"
+                                class="btn btn-sm btn-primary">
+                                All Cards
                             </a>
                         </td>
                     </tr>
