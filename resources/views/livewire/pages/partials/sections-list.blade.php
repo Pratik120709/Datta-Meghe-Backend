@@ -26,9 +26,11 @@
                         <button class="btn btn-sm btn-danger" wire:click="deleteSection({{ $sec->ps_id }})">
                             Delete
                         </button>
-                        <a href="{{ route('super.micro.pages', $sec->ps_id) }}" class="btn btn-sm btn-info">
-                            Micro Pages
-                        </a>
+                      <a href="{{ route('super.micro.pages', $sec->ps_id) }}"
+   class="btn btn-sm btn-info">
+    Micro Pages
+</a>
+
 
                     </td>
                 </tr>

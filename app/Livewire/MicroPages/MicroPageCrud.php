@@ -8,7 +8,6 @@ use Illuminate\Support\Str;
 
 class MicroPageCrud extends Component
 {
-
     public $page_section_id;
     public $title;
     public $slug;
@@ -24,7 +23,7 @@ class MicroPageCrud extends Component
         MicroPage::create([
             'page_section_id' => $this->page_section_id,
             'title' => $this->title,
-            'slug' => Str::slug($this->slug),
+            'slug' => Str::slug($this->title),
             'content' => $this->content,
             'status' => 1,
         ]);
@@ -34,6 +33,7 @@ class MicroPageCrud extends Component
 
     public function render()
     {
-        return view('livewire.micro-pages.micro-page-crud')->layout('components.layouts.app');
+        return view('livewire.micro-pages.micro-page-crud')
+            ->layout('components.layouts.app');
     }
 }

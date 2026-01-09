@@ -177,7 +177,12 @@ class SectionsMasterSeeder extends Seeder
                     "group" => "cta",
                     "fields" => [
                         ["type"=>"text","name"=>"cta_label","label"=>"CTA Button Label"],
-                        ["type"=>"text","name"=>"cta_url","label"=>"CTA Button URL"]
+                        [
+                            "type" => "checkbox",
+                            "name" => "has_micro_page",
+                            "label" => "Has Micro Page",
+                            "default" => false
+                        ]   
                     ]
                 ]
                 ]),

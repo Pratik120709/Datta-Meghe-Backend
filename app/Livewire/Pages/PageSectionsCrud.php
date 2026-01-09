@@ -106,7 +106,7 @@ class PageSectionsCrud extends Component
             $this->editingSectionId = null;
         }
 
-            public function openForm()
+     public function openForm()
     {
         $this->resetForm();
         $this->showForm = true;
@@ -143,6 +143,7 @@ class PageSectionsCrud extends Component
             } else {
                 $this->schema = [];
             }
+             $this->showForm = true;
         }
 
 

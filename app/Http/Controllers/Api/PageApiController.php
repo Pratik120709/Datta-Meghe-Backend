@@ -40,13 +40,4 @@ class PageApiController extends Controller
             'sections' => $sections
         ]);
     }
-    // public function show($slug)
-    // {
-    //     return response()->json([
-    //         'status' => 'ok',
-    //         'slug' => $slug
-    //     ]);
-    // }
-
-
 }

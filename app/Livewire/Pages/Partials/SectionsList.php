@@ -28,6 +28,7 @@ class SectionsList extends Component
     {
        
         $this->dispatch('editSectionRequested', sectionId: $sectionId);
+        //  $this->showForm = true;
     }
 
     public function deleteSection($id)
