@@ -212,7 +212,7 @@
                         <span class="nav-icon">
                             <iconify-icon icon="solar:fire-minimalistic-bold-duotone"></iconify-icon>
                         </span>
-                        <span class="sidebar-text"> Icons </span>
+                        <span class="sidebar-text"> Post </span>
                         <span class="menu-arrow"></span>
                     </a>
                     
@@ -222,13 +222,13 @@
                             @if (auth()->user()->role === 'super_admin')
                                 <li>
                                     <a href="{{ route('post.index') }}" class="tp-link">
-                                        <i class="ti ti-point"></i> Manage Sections
+                                        <i class="ti ti-point"></i> Department and Programs
                                     </a>
                                 </li>
                             @elseif (auth()->user()->role === 'admin')
                                 <li>
                                     <a href="{{ route('post.index') }}" class="tp-link">
-                                        <i class="ti ti-point"></i> Manage Sections
+                                        <i class="ti ti-point"></i> Department and Programs
                                     </a>
                                 </li>
                             @endif
