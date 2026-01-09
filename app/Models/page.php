@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\pagesection;
 use Illuminate\Database\Eloquent\Model;
 
 class Page extends Model
@@ -17,4 +18,9 @@ class Page extends Model
         'meta_keywords',
         'status'
     ];
+
+     public function sections()
+    {
+        return $this->hasMany(pagesection::class, 'page_id');
+    }
 }

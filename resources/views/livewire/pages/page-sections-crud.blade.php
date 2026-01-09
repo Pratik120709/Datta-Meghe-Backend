@@ -1,7 +1,7 @@
 <div>
 
     {{-- PAGE HEADER --}}
-    <div class="card mb-3">
+    <div class="card mt-3">
         <div class="card-body">
             <h4>
                 Manage Sections for:
@@ -98,3 +98,14 @@
     @endif
 
 </div>
+
+    @if ($section_key)
+        <button wire:click="saveSection" class="btn btn-success mt-3">
+            Save Section
+        </button>
+    @endif
+
+
+
+
+</div> 

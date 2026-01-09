@@ -72,14 +72,14 @@ class PageSectionsCrud extends Component
             }
 
             if ($this->editingSectionId) {
-                //  UPDATE MODE
+                //  update
                 pagesection::where('ps_id', $this->editingSectionId)->update([
                     'section_content' => $this->content,
                 ]);
 
                 session()->flash('success', 'Section updated successfully');
             } else {
-                // CREATE MODE
+                // create
                 pagesection::create([
                     'page_id' => $this->page_id,
                     'section_key' => $this->section_key,

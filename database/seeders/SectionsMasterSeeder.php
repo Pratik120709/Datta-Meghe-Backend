@@ -418,7 +418,7 @@ class SectionsMasterSeeder extends Seeder
 
         // Programs
         SectionMaster::updateOrCreate(
-             [
+            [
                 'section_key'  => 'institute_programs_section',
             ],
             [
@@ -687,6 +687,52 @@ class SectionsMasterSeeder extends Seeder
 
                 ]
             );
+
+        //---------- ProgramsSubpages ----------------
+        SectionMaster::create([
+            'section_name' => 'Programs Sub Page',
+            'section_key'  => 'programs_subpage',
+            'form_schema'  => json_encode([
+                [
+                    "group" => "tabs",
+                    "repeatable" => true,
+                    "fields" => [
+                        ["type"=>"text","name"=>"id","label"=>"Tab ID"],
+                        ["type"=>"text","name"=>"label","label"=>"Tab Label"],
+                        ["type"=>"text","name"=>"icon","label"=>"Icon Name"]
+                    ]
+                ],
+                [
+                    "group" => "programs",
+                    "repeatable" => true,
+                    "fields" => [
+                        [
+                            "type"=>"select",
+                            "name"=>"category",
+                            "label"=>"Program Category",
+                            "options"=>["undergraduate","postgraduate","diploma","certificate"]
+                        ],
+                        ["type"=>"text","name"=>"title","label"=>"Program Title"],
+                        ["type"=>"text","name"=>"collegeName","label"=>"College Name"],
+                        ["type"=>"text","name"=>"eligibility","label"=>"Eligibility"],
+                        ["type"=>"text","name"=>"duration","label"=>"Duration"],
+                        ["type"=>"textarea","name"=>"description","label"=>"Description"]
+                    ]
+                ],
+                [
+                    "group" => "settings",
+                    "fields" => [
+                        ["type"=>"text","name"=>"apply_label","label"=>"Apply Button Label"],
+                        ["type"=>"text","name"=>"popup_title","label"=>"Popup Title"],
+                        ["type"=>"text","name"=>"nopaperform_id","label"=>"NoPaperForm ID"],
+                        ["type"=>"text","name"=>"search_placeholder","label"=>"Search Placeholder"]
+                    ]
+                ]
+            ]),
+            'view_file' => 'sections.programs-subpage',
+            'status' => 1
+        ]);
+
 
     }
 }

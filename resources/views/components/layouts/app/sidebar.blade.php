@@ -203,26 +203,7 @@
                             @endif
                         </ul>
                     </div>
-                     <div class="collapse" id="sidebarBaseui">
-                        <ul class="nav-second-level">
-
-                            {{-- @if (auth()->user()->role === 'super_admin')
-                                <li>
-                                    <a href="{{ route('super.page.sections') }}" class="tp-link">
-                                        <i class="ti ti-point"></i> Manage Sections
-                                    </a>
-                                </li>
-                            @elseif (auth()->user()->role === 'admin')
-                                <li>
-                                    <a href="{{ route('admin.page.sections') }}" class="tp-link">
-                                        <i class="ti ti-point"></i> Manage Sections
-                                    </a>
-                                </li>
-                            @endif --}}
-
-                        </ul>
-
-                    </div>
+                     
 
                 </li>
 
@@ -234,18 +215,28 @@
                         <span class="sidebar-text"> Icons </span>
                         <span class="menu-arrow"></span>
                     </a>
-                    <div class="collapse" id="sidebarIcons">
+                    
+                   <div class="collapse" id="sidebarIcons">
                         <ul class="nav-second-level">
-                            <li>
-                                <a href="icons-feather.html" class="tp-link"><i class="ti ti-point"></i>Feather
-                                    Icons</a>
-                            </li>
-                            <li>
-                                <a href="icons-mdi.html" class="tp-link"><i class="ti ti-point"></i>Material
-                                    Icons</a>
-                            </li>
+
+                            @if (auth()->user()->role === 'super_admin')
+                                <li>
+                                    <a href="{{ route('post.index') }}" class="tp-link">
+                                        <i class="ti ti-point"></i> Manage Sections
+                                    </a>
+                                </li>
+                            @elseif (auth()->user()->role === 'admin')
+                                <li>
+                                    <a href="{{ route('post.index') }}" class="tp-link">
+                                        <i class="ti ti-point"></i> Manage Sections
+                                    </a>
+                                </li>
+                            @endif
+
                         </ul>
+
                     </div>
+
                 </li>
 
                 <li>

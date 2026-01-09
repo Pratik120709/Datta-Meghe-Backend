@@ -28,7 +28,11 @@ class pagesection extends Model
         'section_content' => 'array'
     ];
 
-   
+    public function page()
+    {
+        return $this->belongsTo(Page::class, 'page_id');
+    }
+    
     public function microPages()
     {
         return $this->hasMany(MicroPage::class, 'page_section_id', 'ps_id');
