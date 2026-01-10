@@ -141,10 +141,11 @@
     <!-- Head CSS -->
     {{-- <script src="{{ asset('assets/js/head.js') }}"></script> --}}
     {{-- Quill CSS --}}
-    <link href="{{ asset('assets/libs/quill/quill.core.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('assets/libs/quill/quill.core.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/libs/quill/quill.snow.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/libs/quill/quill.bubble.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/libs/quill/quill.bubble.css') }}" rel="stylesheet" type="text/css" /> --}}
 
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
 
 
     @livewireStyles
@@ -330,11 +331,13 @@
 
 
         <!-- Quill Editor Js -->
-        <script src="{{ asset('assets/libs/quill/quill.core.js') }}"></script>
-        <script src="{{ asset('assets/libs/quill/quill.js') }}"></script>
+        {{-- <script src="{{ asset('assets/libs/quill/quill.core.js') }}"></script>
+        <script src="{{ asset('assets/libs/quill/quill.js') }}"></script> --}}
 
         <!-- Quill Demo Js -->
-        <script src="{{ asset('assets/js/pages/quilljs.init.js') }}"></script>
+        {{-- <script src="{{ asset('assets/js/pages/quilljs.init.js') }}"></script> --}}
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+
         @livewireScripts
     </body>
 
