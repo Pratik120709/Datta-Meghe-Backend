@@ -1,4 +1,4 @@
-<?php
+<!-- <php
 
 namespace Database\Seeders;
 
@@ -50,7 +50,7 @@ class SectionsMasterSeeder extends Seeder
         );
 
         // INSTITUTE INFO SECTION
-       SectionMaster::updateOrCreate(
+        SectionMaster::updateOrCreate(
             ['section_key' => 'institute_info'],
             [
                 'section_name' => 'Institute Info Section',
@@ -744,4 +744,4 @@ class SectionsMasterSeeder extends Seeder
 
 
     }
-}
+} -->

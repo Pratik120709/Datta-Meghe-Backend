@@ -32,10 +32,10 @@
         </a>
     @endif
 
-    {{-- ================= TABLE / LIST (ALWAYS VISIBLE) ================= --}}
+    {{--  TABLE / LIST (ALWAYS VISIBLE)  --}}
     <livewire:pages.partials.sections-list :page="$page_id" />
 
-    {{-- ================= DRAWER ================= --}}
+    {{--  DRAWER  --}}
     @if ($showForm)
 
         {{-- OVERLAY --}}
