@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Menu extends Model
+{
+    protected $fillable = [
+        'bar_type',
+        'title',
+        'link_type',
+        'page_id',
+        'section_id',
+        'custom_url',
+        'position',
+        'parent_id',
+        'campus_type',
+        'icon',
+        'image',
+        'description',
+        'sort_order',
+        'micro_page_id',
+        'column_position',
+    ];
+}
+

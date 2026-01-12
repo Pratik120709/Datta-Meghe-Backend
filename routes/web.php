@@ -42,7 +42,7 @@ Route::middleware(['auth', 'active', 'role:admin'])->group(function () {
 
     Route::prefix('admin/posts')->group(function () {
     Route::get('/', ProgramDepatmentCard::class)->name('posts.index');
-   
+
 });
 
 });
@@ -64,11 +64,14 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
 
     Route::get('/super-admin/pages/{page}/sections', PageSectionsCrud::class)
         ->name('super.page.sections');
-        
+
     Route::get(
     '/super-admin/pages/{pageSectionId}/micro-pages',
     MicroPageCrud::class
 )->name('super.micro.pages');
+
+    Route::get('/super-admin/pages', PagesCrud::class)
+        ->name('super.pages');
 
 
     Route::prefix('super-admin/posts')->group(function () {

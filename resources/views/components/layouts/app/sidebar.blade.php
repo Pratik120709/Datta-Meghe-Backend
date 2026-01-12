@@ -202,8 +202,19 @@
                                 </a>
                             @endif
                         </ul>
+                        <ul class="nav-second-level">
+                            @if (auth()->user()->role === 'super_admin')
+                                <a href="{{ route('super.pages') }}" class="tp-link">
+                                    <i class="ti ti-point"></i> Menus
+                                </a>
+                            @elseif(auth()->user()->role === 'admin')
+                                <a href="{{ route('admin.pages') }}" class="tp-link">
+                                    <i class="ti ti-point"></i> Menus
+                                </a>
+                            @endif
+                        </ul>
                     </div>
-                     
+
 
                 </li>
 
@@ -215,7 +226,7 @@
                         <span class="sidebar-text"> Post </span>
                         <span class="menu-arrow"></span>
                     </a>
-                    
+
                    <div class="collapse" id="sidebarIcons">
                         <ul class="nav-second-level">
 
