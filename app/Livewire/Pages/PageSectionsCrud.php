@@ -21,7 +21,7 @@ class PageSectionsCrud extends Component
     public $sectionsList = [];
     public $editingSectionId = null;
     public $showForm = false;
-    
+
 
     public function mount($page)
     {
@@ -44,7 +44,7 @@ class PageSectionsCrud extends Component
 
         $section = SectionMaster::where('section_key', $this->section_key)->first();
 
-        if ($section) {
+        if ($section) {dd($section);
             $this->schema = is_array($section->form_schema)
                 ? $section->form_schema
                 : json_decode($section->form_schema, true);
@@ -65,11 +65,20 @@ class PageSectionsCrud extends Component
 
         public function saveSection()
         {
-            
-            if (isset($this->content['main']['img']) && is_object($this->content['main']['img'])) {
-                $path = $this->content['main']['img']->store('sections', 'public');
-                $this->content['main']['img'] = $path;
+
+if (!empty($this->content['slides'])) {
+    foreach ($this->content['slides'] as $slideIndex => $slide) {
+        if (!empty($slide['img'])) {
+            foreach ($slide['img'] as $imgIndex => $imgFile) {
+                if (is_object($imgFile)) { // Livewire upload object
+                    $path = $imgFile->store('sections', 'public');
+                    $this->content['slides'][$slideIndex]['img'][$imgIndex] = $path;
+                }
             }
+        }
+    }
+}
+
 
             if ($this->editingSectionId) {
                 //  update
@@ -116,7 +125,7 @@ class PageSectionsCrud extends Component
     {
         $this->showForm = false;
     }
-        
+
         // #[On('refreshSectionsList')]
         // public function reload()
         // {
@@ -136,7 +145,7 @@ class PageSectionsCrud extends Component
             $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
 
             if ($schemaModel) {
-       
+
                 $this->schema = is_array($schemaModel->form_schema)
                     ? $schemaModel->form_schema
                     : json_decode($schemaModel->form_schema, true);
@@ -146,7 +155,7 @@ class PageSectionsCrud extends Component
              $this->showForm = true;
         }
 
-        
+
 
 
 
