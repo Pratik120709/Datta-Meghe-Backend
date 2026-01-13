@@ -97,6 +97,7 @@
 
                                     <strong>Item {{ $index + 1 }}</strong>
 
+
                                     @foreach ($block['fields'] as $field)
 
                                         @if (!isset($field['type'], $field['name']))
@@ -159,6 +160,21 @@
                                                 <label class="form-check-label">
                                                     {{ $field['label'] ?? ucfirst($field['name']) }}
                                                 </label>
+                                            </div>
+                                        @endif
+
+                                        {{-- date --}}
+                                        @if ($field['type'] === 'date')
+                                            <input type="date" class="form-control mb-2"
+                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                        @endif
+
+                                        {{-- FILE / PDF --}}
+                                        @if ($field['type'] === 'file')
+                                            <div class="mb-2">
+                                                <label class="form-label">{{ $field['label'] }}</label>
+                                                <input type="file" class="form-control"
+                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                             </div>
                                         @endif
                                     @endforeach
@@ -234,6 +250,21 @@
                                         </label>
                                     </div>
                                 @endif
+
+                                @if ($field['type'] === 'date')
+                                    <input type="date" class="form-control mb-2"
+                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                @endif
+
+                                @if ($field['type'] === 'file')
+    <div class="mb-2">
+        <label class="form-label">{{ $field['label'] }}</label>
+        <input type="file"
+            class="form-control"
+            wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+    </div>
+@endif
+
                             @endforeach
 
                         @endif

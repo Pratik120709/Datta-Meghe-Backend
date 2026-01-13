@@ -78,6 +78,16 @@ class PageSectionsCrud extends Component
                     }
                 }
             }
+        }
+    }
+
+            foreach ($this->content['content'] ?? [] as $i => $row) {
+                if (isset($row['file']) && is_object($row['file'])) {
+                    $path = $row['file']->store('bulletins', 'public');
+                    $this->content['content'][$i]['file'] = $path;
+                }
+            }
+
 
             if ($this->editingSectionId) {
                 //  update
