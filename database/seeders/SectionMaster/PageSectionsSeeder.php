@@ -488,6 +488,205 @@ class PageSectionsSeeder extends Seeder
                 'status' => 1
             ]
         );
+
+        // Institute Announcements
+        // SectionMaster::updateOrCreate(
+        //     ['section_key' => 'institute_announcements'],
+        //     [
+        //         'section_name' => 'Institute Announcements Section',
+        //         'form_schema' => json_encode([
+
+        //             // ======================
+        //             // SECTION HEADER
+        //             // ======================
+        //             [
+        //                 "group" => "header",
+        //                 "fields" => [
+        //                     [
+        //                         "type" => "text",
+        //                         "name" => "title",
+        //                         "label" => "Section Title (e.g. Announcements)"
+        //                     ]
+        //                 ]
+        //             ],
+
+        //             // ======================
+        //             // ANNOUNCEMENT CARDS
+        //             // ======================
+        //             [
+        //                 "group" => "announcements",
+        //                 "repeatable" => true,
+        //                 "label" => "Announcement PDF Cards",
+        //                 "fields" => [
+        //                     [
+        //                         "type" => "text",
+        //                         "name" => "title",
+        //                         "label" => "PDF Title"
+        //                     ],
+        //                     [
+        //                         "type" => "file",
+        //                         "name" => "pdf",
+        //                         "label" => "Upload PDF",
+        //                         "accept" => "application/pdf"
+        //                     ],
+        //                     [
+        //                         "type" => "select",
+        //                         "name" => "open_type",
+        //                         "label" => "Open Type",
+        //                         "options" => [
+        //                             "direct",
+        //                             "popup"
+        //                         ]
+        //                     ],
+        //                     [
+        //                         "type" => "text",
+        //                         "name" => "popup_key",
+        //                         "label" => "Popup Group Key (Only if Popup)",
+        //                         "placeholder" => "Example: PG_MDMS"
+        //                     ]
+        //                 ]
+        //             ],
+
+        //             // ======================
+        //             // POPUP GROUPS (MD / MS etc)
+        //             // ======================
+        //             [
+        //                 "group" => "popup_groups",
+        //                 "repeatable" => true,
+        //                 "label" => "Popup PDF Groups",
+        //                 "fields" => [
+        //                     [
+        //                         "type" => "text",
+        //                         "name" => "popup_key",
+        //                         "label" => "Popup Key (same as above)"
+        //                     ],
+        //                     [
+        //                         "type" => "text",
+        //                         "name" => "title",
+        //                         "label" => "Popup Title (e.g. PG MD/MS)"
+        //                     ],
+        //                     [
+        //                         "type" => "repeater",
+        //                         "name" => "files",
+        //                         "label" => "PDF Files inside Popup",
+        //                         "fields" => [
+        //                             [
+        //                                 "type" => "text",
+        //                                 "name" => "title",
+        //                                 "label" => "PDF Title"
+        //                             ],
+        //                             [
+        //                                 "type" => "file",
+        //                                 "name" => "pdf",
+        //                                 "label" => "Upload PDF",
+        //                                 "accept" => "application/pdf"
+        //                             ]
+        //                         ]
+        //                     ]
+        //                 ]
+        //             ]
+
+        //         ]),
+        //         'view_file' => 'sections.institute_announcements',
+        //         'status' => 1
+        //     ]
+        // );
+
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'institute_announcements'],
+            [
+                'section_name' => 'Institute – Announcements',
+                'form_schema' => json_encode([
+
+                    // ===============================
+                    // SECTION TITLE
+                    // ===============================
+                    [
+                        "group" => "header",
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Section Title (Announcements)"
+                            ]
+                        ]
+                    ],
+
+                    // ===============================
+                    // MAIN ANNOUNCEMENT CARDS
+                    // (PG Admissions, UG Admissions)
+                    // ===============================
+                    [
+                        "group" => "cards",
+                        "repeatable" => true,
+                        "label" => "Announcement Cards",
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Card Title (PG Admissions, UG Admissions etc)"
+                            ],
+                             [
+                                "type" => "file",
+                                "name" => "pdf",
+                                "label" => "Upload PDF",
+                                "accept" => "application/pdf"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "popup_key",
+                                "label" => "Popup Key",
+                                "placeholder" => "Example: PG_MDMS"
+                            ]
+                        ]
+                    ],
+
+                    // ===============================
+                    // POPUPS (PDF Groups)
+                    // ===============================
+                    [
+                        "group" => "popups",
+                        "repeatable" => true,
+                        "label" => "Popup PDF Groups",
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "popup_key",
+                                "label" => "Popup Key (same as card)"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Popup Title (PG MD/MS)"
+                            ],
+                            [
+                                "type" => "repeater",
+                                "name" => "files",
+                                "label" => "Popup PDFs",
+                                "fields" => [
+                                    [
+                                        "type" => "text",
+                                        "name" => "title",
+                                        "label" => "PDF Button Title"
+                                    ],
+                                     [
+                                "type" => "file",
+                                "name" => "pdf",
+                                "label" => "Upload PDF",
+                                "accept" => "application/pdf"
+                            ],
+                                ]
+                            ]
+                        ]
+                    ]
+
+                ]),
+                'view_file' => 'sections.institute_announcements',
+                'status' => 1
+            ]
+        );
+
+
         
         // --------- About us page section ---------
         // About us Excellence
@@ -765,11 +964,13 @@ class PageSectionsSeeder extends Seeder
         );
 
         //home_BULLETIN_section 
-        SectionMaster::updateOrCreate(
+       SectionMaster::updateOrCreate(
             ['section_key' => 'home_BULLETIN_section'],
             [
-                'section_name' => 'Home Bulletin',
+                'section_name' => 'Home Bulletin Section',
                 'form_schema' => json_encode([
+
+                    // ================= HEADER =================
                     [
                         "group" => "header",
                         "repeatable" => false,
@@ -777,7 +978,7 @@ class PageSectionsSeeder extends Seeder
                             [
                                 "type" => "text",
                                 "name" => "title",
-                                "label" => "Section Title"
+                                "label" => "Section Title (Example: THE BULLETIN)"
                             ],
                             [
                                 "type" => "number",
@@ -787,6 +988,7 @@ class PageSectionsSeeder extends Seeder
                         ]
                     ],
 
+                    // ================= TABS =================
                     [
                         "group" => "tabs",
                         "repeatable" => true,
@@ -799,24 +1001,18 @@ class PageSectionsSeeder extends Seeder
                         ]
                     ],
 
+                    // ================= CONTENT =================
                     [
                         "group" => "content",
                         "repeatable" => true,
                         "fields" => [
-                            [
-                                "type" => "select",
-                                "name" => "tab",
-                                "label" => "Select Tab",
-                                "source" => "tabs",
-                                "source_field" => "name"
-                            ],
                             [
                                 "type" => "text",
                                 "name" => "title",
                                 "label" => "Bulletin Title"
                             ],
                             [
-                                "type" => "text",
+                                "type" => "date",
                                 "name" => "date",
                                 "label" => "Date"
                             ],
@@ -832,11 +1028,12 @@ class PageSectionsSeeder extends Seeder
                             ]
                         ]
                     ]
-                ]),
-                'view_file' => 'sections.home-bulletin',
-                'status' => 1
+
+                ])
             ]
         );
+
+
 
 
         // IMPORTANT ANNOUNCEMENTS
