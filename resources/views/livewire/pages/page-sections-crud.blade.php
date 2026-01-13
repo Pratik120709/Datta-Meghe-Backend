@@ -141,6 +141,26 @@
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                         @endif
 
+                                        {{-- COLOR PICKER --}}
+                                        @if ($field['type'] === 'color')
+                                            <div class="mb-2">
+                                                <label class="form-label">{{ $field['label'] }}</label>
+                                                <input type="color" class="form-control form-control-color"
+                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                            </div>
+                                        @endif
+
+                                        {{-- CHECKBOX --}}
+                                        @if ($field['type'] === 'checkbox')
+                                            <div class="form-check mb-2">
+                                                <input type="checkbox" class="form-check-input"
+                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
+                                                    value="1">
+                                                <label class="form-check-label">
+                                                    {{ $field['label'] ?? ucfirst($field['name']) }}
+                                                </label>
+                                            </div>
+                                        @endif
                                     @endforeach
 
                                 </div>
@@ -177,6 +197,43 @@
                                         <div x-ref="editor" style="height:150px;"></div>
                                 @endif
 
+                                {{-- SELECT --}}
+                                @if ($field['type'] === 'select')
+                                    <select class="form-control mb-2"
+                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                        <option value="">-- Select --</option>
+                                        @foreach ($field['options'] ?? [] as $option)
+                                            <option value="{{ $option }}">{{ ucfirst($option) }}</option>
+                                        @endforeach
+                                    </select>
+                                @endif
+
+                                {{-- IMAGE --}}
+                                @if ($field['type'] === 'image')
+                                    <input type="file" class="form-control mb-2"
+                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                @endif
+
+                                {{-- COLOR PICKER --}}
+                                @if ($field['type'] === 'color')
+                                    <div class="mb-2">
+                                        <label class="form-label">{{ $field['label'] }}</label>
+                                        <input type="color" class="form-control form-control-color"
+                                            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                    </div>
+                                @endif
+
+                                {{-- CHECKBOX --}}
+                                @if ($field['type'] === 'checkbox')
+                                    <div class="form-check mb-2">
+                                        <input type="checkbox" class="form-check-input"
+                                            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
+                                            value="1">
+                                        <label class="form-check-label">
+                                            {{ $field['label'] ?? ucfirst($field['name']) }}
+                                        </label>
+                                    </div>
+                                @endif
                             @endforeach
 
                         @endif

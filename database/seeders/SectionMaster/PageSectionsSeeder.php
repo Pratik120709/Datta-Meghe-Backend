@@ -417,7 +417,26 @@ class PageSectionsSeeder extends Seeder
                                 "label" => "Item Image"
                             ]
                         ]
-                    ]
+                    ],
+                    [
+                        "group" => "cta",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "label",
+                                "label" => "Transcript Button Label"
+                            ],
+                            [
+                                "type" => "checkbox",
+                                "name" => "has_micro_page",
+                                "label" => "Has Micro Page",
+                                "default" => false
+                            ]
+                        ]
+                    ],
+
+
                 ]),
                 'view_file' => 'sections.holistic_learning',
                 'status' => 1
@@ -701,7 +720,6 @@ class PageSectionsSeeder extends Seeder
             ]
         );
 
-
         // Programs
         SectionMaster::updateOrCreate(
             ['section_key'  => 'programs_section',],
@@ -745,5 +763,85 @@ class PageSectionsSeeder extends Seeder
                 'status' => 1
             ]
         );
+
+        //home_BULLETIN_section 
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'home_BULLETIN_section'],
+            [
+                'section_name' => 'Home Bulletin',
+                'form_schema' => json_encode([
+                    [
+                        "group" => "header",
+                        "repeatable" => false,
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Section Title"
+                            ],
+                            [
+                                "type" => "number",
+                                "name" => "items_per_page",
+                                "label" => "Items Per Page"
+                            ]
+                        ]
+                    ],
+
+                    [
+                        "group" => "tabs",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "name",
+                                "label" => "Tab Name (Example: News, Events, Career)"
+                            ]
+                        ]
+                    ],
+
+                    [
+                        "group" => "content",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "select",
+                                "name" => "tab",
+                                "label" => "Select Tab",
+                                "source" => "tabs",
+                                "source_field" => "name"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Bulletin Title"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "date",
+                                "label" => "Date"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "college",
+                                "label" => "College Name"
+                            ],
+                            [
+                                "type" => "file",
+                                "name" => "file",
+                                "label" => "PDF / Document Upload"
+                            ]
+                        ]
+                    ]
+                ]),
+                'view_file' => 'sections.home-bulletin',
+                'status' => 1
+            ]
+        );
+
+
+        // IMPORTANT ANNOUNCEMENTS
+
+
+        
     }
 }
