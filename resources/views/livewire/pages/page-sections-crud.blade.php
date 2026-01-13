@@ -133,6 +133,18 @@
                                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                             </div>
                                         @endif
+
+                                        {{-- CHECKBOX --}}
+                                        @if ($field['type'] === 'checkbox')
+                                            <div class="form-check mb-2">
+                                                <input type="checkbox" class="form-check-input"
+                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
+                                                    value="1">
+                                                <label class="form-check-label">
+                                                    {{ $field['label'] ?? ucfirst($field['name']) }}
+                                                </label>
+                                            </div>
+                                        @endif
                                     @endforeach
 
                                 </div>
@@ -200,16 +212,13 @@
                                     </div>
                                 @endif
 
-                                {{-- CHECKBOX FIELD --}}
-                                
+                                {{-- CHECKBOX --}}
                                 @if ($field['type'] === 'checkbox')
                                     <div class="form-check mb-2">
                                         <input type="checkbox" class="form-check-input"
-                                           wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
-
-                                            value="1" id="{{ $block['group'] }}_{{ $field['name'] }}">
-                                        <label class="form-check-label"
-                                            for="{{ $block['group'] }}_{{ $field['name'] }}">
+                                            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
+                                            value="1">
+                                        <label class="form-check-label">
                                             {{ $field['label'] ?? ucfirst($field['name']) }}
                                         </label>
                                     </div>

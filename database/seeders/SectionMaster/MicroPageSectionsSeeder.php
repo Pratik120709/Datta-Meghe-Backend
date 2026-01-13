@@ -13,6 +13,7 @@ class MicroPageSectionsSeeder extends Seeder
      */
     public function run(): void
     {
+        // key_officials
         SectionMaster::updateOrCreate(
             ['section_key' => 'key_officials_leader'],
             [
