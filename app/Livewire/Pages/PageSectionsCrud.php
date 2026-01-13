@@ -44,7 +44,7 @@ class PageSectionsCrud extends Component
 
         $section = SectionMaster::where('section_key', $this->section_key)->first();
 
-        if ($section) {dd($section);
+        if ($section) {
             $this->schema = is_array($section->form_schema)
                 ? $section->form_schema
                 : json_decode($section->form_schema, true);
@@ -66,19 +66,18 @@ class PageSectionsCrud extends Component
         public function saveSection()
         {
 
-if (!empty($this->content['slides'])) {
-    foreach ($this->content['slides'] as $slideIndex => $slide) {
-        if (!empty($slide['img'])) {
-            foreach ($slide['img'] as $imgIndex => $imgFile) {
-                if (is_object($imgFile)) { // Livewire upload object
-                    $path = $imgFile->store('sections', 'public');
-                    $this->content['slides'][$slideIndex]['img'][$imgIndex] = $path;
+            if (!empty($this->content['slides'])) {
+                foreach ($this->content['slides'] as $slideIndex => $slide) {
+                    if (!empty($slide['img'])) {
+                        foreach ($slide['img'] as $imgIndex => $imgFile) {
+                            if (is_object($imgFile)) { // Livewire upload object
+                                $path = $imgFile->store('sections', 'public');
+                                $this->content['slides'][$slideIndex]['img'][$imgIndex] = $path;
+                            }
+                        }
+                    }
                 }
             }
-        }
-    }
-}
-
 
             if ($this->editingSectionId) {
                 //  update

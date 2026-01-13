@@ -52,6 +52,23 @@
                 viewable
             />
 
+            <!-- Role Selection -->
+            <div class="flex flex-col gap-1">
+                <label for="selectField" class="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                    {{ __('Choose an option') }}
+                </label>
+                <select
+                    id="selectField"
+                    wire:model="selectedOption"
+                    class="form-select block w-full rounded-md border border-zinc-300 bg-white dark:bg-zinc-800 dark:border-zinc-600 text-zinc-900 dark:text-zinc-200 shadow-sm focus:ring-1 focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                    required
+                >
+                    <option value="">{{ __('-- Select an option --') }}</option>
+                    <option value="admin">{{ __('Admin') }}</option>
+                    <option value="super_admin">{{ __('Super Admin') }}</option>
+                </select>
+            </div>
+
             <div class="flex items-center justify-end">
                 <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">
                     {{ __('Create account') }}
