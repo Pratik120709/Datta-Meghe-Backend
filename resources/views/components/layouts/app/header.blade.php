@@ -337,7 +337,6 @@
         <!-- Quill Demo Js -->
         {{-- <script src="{{ asset('assets/js/pages/quilljs.init.js') }}"></script> --}}
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
-
         @livewireScripts
     </body>
 

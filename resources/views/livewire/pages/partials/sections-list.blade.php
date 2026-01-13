@@ -27,9 +27,9 @@
                             Delete
                         </button>
                       <a href="{{ route('super.micro.pages', $sec->ps_id) }}"
-   class="btn btn-sm btn-info">
-    Micro Pages
-</a>
+                        class="btn btn-sm btn-info">
+                            Micro Pages
+                        </a>
 
 
                     </td>

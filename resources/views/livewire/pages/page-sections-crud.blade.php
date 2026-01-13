@@ -1,6 +1,6 @@
 <div>
 
-    {{-- PAGE HEADER --}}
+    {{-- ================= PAGE HEADER ================= --}}
     <div class="card mt-3">
         <div class="card-body">
             <h4>
@@ -10,7 +10,7 @@
         </div>
     </div>
 
-    {{-- SUCCESS MESSAGE --}}
+    {{-- ================= SUCCESS MESSAGE ================= --}}
     @if (session()->has('success'))
         <div class="alert alert-success alert-dismissible fade show">
             {{ session('success') }}
@@ -18,32 +18,38 @@
         </div>
     @endif
 
-    {{-- ADD BUTTON --}}
+    {{-- ================= ACTION BUTTONS ================= --}}
     <button wire:click="openForm" class="btn btn-primary mb-3">
         Add Section
     </button>
+
     @if (auth()->user()->role === 'super_admin')
-        <a href="{{ route('super.pages') }}" class="tp-link btn btn-primary mb-3">
+        <a href="{{ route('super.pages') }}" class="btn btn-primary mb-3">
             Pages
         </a>
     @elseif(auth()->user()->role === 'admin')
-        <a href="{{ route('admin.pages') }}" class="tp-link btn btn-primary mb-3">
+        <a href="{{ route('admin.pages') }}" class="btn btn-primary mb-3">
             Pages
         </a>
     @endif
 
-    {{--  TABLE / LIST (ALWAYS VISIBLE)  --}}
+    {{-- ================= SECTIONS LIST ================= --}}
     <livewire:pages.partials.sections-list :page="$page_id" />
 
-    {{--  DRAWER  --}}
+    {{-- ================= DRAWER ================= --}}
     @if ($showForm)
 
         {{-- OVERLAY --}}
-        <div class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50" style="z-index:1040"
-            wire:click="closeForm"></div>
+        <div
+            class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
+            style="z-index:1040"
+            wire:click="closeForm">
+        </div>
 
         {{-- RIGHT DRAWER --}}
-        <div class="position-fixed top-0 end-0 bg-white shadow" style="width:420px; height:100vh; z-index:1050">
+        <div
+            class="position-fixed top-0 end-0 bg-white shadow"
+            style="width:420px; height:100vh; z-index:1050">
 
             {{-- HEADER --}}
             <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
@@ -54,9 +60,9 @@
             {{-- BODY --}}
             <div class="p-3 overflow-auto" style="height: calc(100vh - 60px)">
 
-                {{-- SELECT SECTION --}}
+                {{-- SECTION SELECT --}}
                 <div class="mb-3">
-                    <label>Select Section</label>
+                    <label class="form-label">Select Section</label>
                     <select wire:model="section_key" wire:change="loadSection" class="form-control">
                         <option value="">-- Select Section --</option>
                         @foreach ($this->sections as $section)
@@ -67,28 +73,32 @@
                     </select>
                 </div>
 
-                {{-- DYNAMIC FORM --}}
+                {{-- ================= DYNAMIC FORM ================= --}}
                 @if (is_array($schema) && count($schema))
 
                     @foreach ($schema as $block)
-                        @if (!is_array($block) || !isset($block['group'], $block['fields']))
+
+                        @if (!isset($block['group'], $block['fields']))
                             @continue
                         @endif
 
                         <h5 class="mt-4">{{ ucfirst($block['group']) }}</h5>
 
                         {{-- ================= REPEATABLE GROUP ================= --}}
-                        @if (!empty($block['repeatable']) && $block['repeatable'] === true)
+                        @if (!empty($block['repeatable']))
+
                             @php
                                 $rows = $content[$block['group']] ?? [[]];
                             @endphp
 
                             @foreach ($rows as $index => $row)
+
                                 <div class="border p-3 mb-3 rounded">
 
                                     <strong>Item {{ $index + 1 }}</strong>
 
                                     @foreach ($block['fields'] as $field)
+
                                         @if (!isset($field['type'], $field['name']))
                                             @continue
                                         @endif
@@ -100,11 +110,18 @@
                                                 placeholder="{{ $field['label'] ?? '' }}">
                                         @endif
 
-                                        {{-- TEXTAREA --}}
+                                        {{-- QUILL TEXTAREA --}}
                                         @if ($field['type'] === 'textarea')
-                                            <textarea class="form-control mb-2"
-                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
-                                                placeholder="{{ $field['label'] ?? '' }}"></textarea>
+                                            <label class="form-label">{{ $field['label'] ?? '' }}</label>
+
+                                            <div
+                                                x-data="quillEditor(@entangle('content.' . $block['group'] . '.' . $index . '.' . $field['name']))"
+                                                x-init="initOnce()"
+                                                wire:ignore
+                                                class="mb-3"
+                                            >
+                                                <div x-ref="editor" style="height:150px;"></div>
+                                            </div>
                                         @endif
 
                                         {{-- SELECT --}}
@@ -113,8 +130,7 @@
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                                 <option value="">-- Select --</option>
                                                 @foreach ($field['options'] ?? [] as $option)
-                                                    <option value="{{ $option }}">{{ ucfirst($option) }}
-                                                    </option>
+                                                    <option value="{{ $option }}">{{ ucfirst($option) }}</option>
                                                 @endforeach
                                             </select>
                                         @endif
@@ -125,40 +141,25 @@
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                         @endif
 
-                                        {{-- COLOR PICKER --}}
-                                        @if ($field['type'] === 'color')
-                                            <div class="mb-2">
-                                                <label class="form-label">{{ $field['label'] }}</label>
-                                                <input type="color" class="form-control form-control-color"
-                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-                                            </div>
-                                        @endif
                                     @endforeach
 
                                 </div>
+
                             @endforeach
 
-                            <button type="button" class="btn btn-sm btn-outline-primary"
+                            <button type="button"
+                                class="btn btn-sm btn-outline-primary"
                                 wire:click="addRepeatableItem('{{ $block['group'] }}')">
                                 + Add {{ ucfirst($block['group']) }}
                             </button>
 
-                            {{-- ================= NORMAL GROUP ================= --}}
+                        {{-- ================= NORMAL GROUP ================= --}}
                         @else
+
                             @foreach ($block['fields'] as $field)
+
                                 @if (!isset($field['type'], $field['name']))
                                     @continue
-                                @endif
-
-                                {{-- TOGGLE --}}
-                                @if ($field['type'] === 'toggle')
-                                    <div class="form-check form-switch mb-2">
-                                        <input class="form-check-input" type="checkbox"
-                                            wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
-                                        <label class="form-check-label">
-                                            {{ $field['label'] ?? '' }}
-                                        </label>
-                                    </div>
                                 @endif
 
                                 {{-- TEXT --}}
@@ -168,54 +169,18 @@
                                         placeholder="{{ $field['label'] ?? '' }}">
                                 @endif
 
-                                {{-- TEXTAREA --}}
+                                {{-- QUILL TEXTAREA --}}
                                 @if ($field['type'] === 'textarea')
-                                    <textarea class="form-control mb-2" wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
-                                        placeholder="{{ $field['label'] ?? '' }}"></textarea>
+                                    <label class="form-label">{{ $field['label'] ?? '' }}</label>
+
+
+                                        <div x-ref="editor" style="height:150px;"></div>
                                 @endif
 
-                                {{-- SELECT --}}
-                                @if ($field['type'] === 'select')
-                                    <select class="form-control mb-2"
-                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
-                                        <option value="">-- Select --</option>
-                                        @foreach ($field['options'] ?? [] as $option)
-                                            <option value="{{ $option }}">{{ ucfirst($option) }}</option>
-                                        @endforeach
-                                    </select>
-                                @endif
-
-                                {{-- IMAGE --}}
-                                @if ($field['type'] === 'image')
-                                    <input type="file" class="form-control mb-2"
-                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
-                                @endif
-
-                                {{-- COLOR PICKER --}}
-                                @if ($field['type'] === 'color')
-                                    <div class="mb-2">
-                                        <label class="form-label">{{ $field['label'] }}</label>
-                                        <input type="color" class="form-control form-control-color"
-                                            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-                                    </div>
-                                @endif
-
-                                {{-- CHECKBOX FIELD --}}
-                                
-                                @if ($field['type'] === 'checkbox')
-                                    <div class="form-check mb-2">
-                                        <input type="checkbox" class="form-check-input"
-                                           wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
-
-                                            value="1" id="{{ $block['group'] }}_{{ $field['name'] }}">
-                                        <label class="form-check-label"
-                                            for="{{ $block['group'] }}_{{ $field['name'] }}">
-                                            {{ $field['label'] ?? ucfirst($field['name']) }}
-                                        </label>
-                                    </div>
-                                @endif
                             @endforeach
+
                         @endif
+
                     @endforeach
 
                 @endif
@@ -232,14 +197,42 @@
     @endif
 
 </div>
+<script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('quillEditor', (model) => ({
+        quill: null,
+        initialized: false,
 
-@if ($section_key)
-    <button wire:click="saveSection" class="btn btn-success mt-3">
-        Save Section
-    </button>
-@endif
+        initOnce() {
+            if (this.initialized) return;
+            this.initialized = true;
 
+            this.quill = new Quill(this.$refs.editor, {
+                theme: 'snow',
+                placeholder: 'Enter content...',
+                modules: {
+                    toolbar: [
+                        ['bold', 'italic', 'underline'],
+                        [{ list: 'ordered' }, { list: 'bullet' }],
+                        ['link'],
+                        ['clean']
+                    ]
+                }
+            });
 
+            // Livewire → Quill
+            this.$watch('model', value => {
+                if (this.quill && value !== this.quill.root.innerHTML) {
+                    this.quill.root.innerHTML = value || '';
+                }
+            });
 
+            // Quill → Livewire
+            this.quill.on('text-change', () => {
+                model = this.quill.root.innerHTML;
+            });
+        }
+    }));
+});
+</script>
 
-</div>
