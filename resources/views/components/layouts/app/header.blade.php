@@ -145,7 +145,7 @@
     <link href="{{ asset('assets/libs/quill/quill.snow.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/libs/quill/quill.bubble.css') }}" rel="stylesheet" type="text/css" /> --}}
 
-<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
 
 
     @livewireStyles
@@ -336,7 +336,7 @@
 
         <!-- Quill Demo Js -->
         {{-- <script src="{{ asset('assets/js/pages/quilljs.init.js') }}"></script> --}}
-<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+        <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
         @livewireScripts
     </body>
 

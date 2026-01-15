@@ -13,7 +13,7 @@ class PageSectionsSeeder extends Seeder
      */
     public function run(): void
     {
-           // HERO SECTION
+        // HERO SECTION
         SectionMaster::updateOrCreate(
             ['section_key' => 'hero_section'],
             [
@@ -63,8 +63,8 @@ class PageSectionsSeeder extends Seeder
                         "group" => "basic",
                         "fields" => [
                             ["type"=>"text","name"=>"title","label"=>"Title"],
+                            ["type"=>"text","name"=>"subtitle","label"=>"Subtitle"],
                             ["type"=>"text","name"=>"tagline","label"=>"Tagline"],
-                            ["type"=>"text","name"=>"highlight_color","label"=>"Highlight Color (Hex)"]
                         ]
                     ],
                     [
@@ -113,26 +113,25 @@ class PageSectionsSeeder extends Seeder
                                 "label" => "Card Title"
                             ],
                             [
+                            "type" => "color",
+                            "name" => "color",
+                            "label" => "Title Color"
+                            ],
+                            [
                                 "type" => "textarea",
                                 "name" => "description",
                                 "label" => "Card Description (points / text)"
                             ],
                             [
-                                "type" => "select",
-                                "name" => "theme",
-                                "label" => "Card Theme",
-                                "options" => ["light", "orange", "blue", "gray"]
+                            "type" => "color",
+                            "name" => "color",
+                            "label" => "description Color"
                             ],
                             [
-                                "type" => "text",
-                                "name" => "badge_text",
-                                "label" => "Badge / Highlight Text (optional)"
-                            ],
-                            [
-                                "type" => "text",
-                                "name" => "badge_image",
-                                "label" => "Badge Image URL (optional)"
-                            ]
+                            "type" => "color",
+                            "name" => "color",
+                            "label" => "Card Backgound Color"
+                           ],
                         ]
                     ]
                 ]),
@@ -363,7 +362,7 @@ class PageSectionsSeeder extends Seeder
 
         // HOLISTIC LEARNING
         SectionMaster::updateOrCreate(
-             [
+            [
                 'section_key'  => 'holistic_learning_Section',
             ],
             [
@@ -490,108 +489,6 @@ class PageSectionsSeeder extends Seeder
         );
 
         // Institute Announcements
-        // SectionMaster::updateOrCreate(
-        //     ['section_key' => 'institute_announcements'],
-        //     [
-        //         'section_name' => 'Institute Announcements Section',
-        //         'form_schema' => json_encode([
-
-        //             // ======================
-        //             // SECTION HEADER
-        //             // ======================
-        //             [
-        //                 "group" => "header",
-        //                 "fields" => [
-        //                     [
-        //                         "type" => "text",
-        //                         "name" => "title",
-        //                         "label" => "Section Title (e.g. Announcements)"
-        //                     ]
-        //                 ]
-        //             ],
-
-        //             // ======================
-        //             // ANNOUNCEMENT CARDS
-        //             // ======================
-        //             [
-        //                 "group" => "announcements",
-        //                 "repeatable" => true,
-        //                 "label" => "Announcement PDF Cards",
-        //                 "fields" => [
-        //                     [
-        //                         "type" => "text",
-        //                         "name" => "title",
-        //                         "label" => "PDF Title"
-        //                     ],
-        //                     [
-        //                         "type" => "file",
-        //                         "name" => "pdf",
-        //                         "label" => "Upload PDF",
-        //                         "accept" => "application/pdf"
-        //                     ],
-        //                     [
-        //                         "type" => "select",
-        //                         "name" => "open_type",
-        //                         "label" => "Open Type",
-        //                         "options" => [
-        //                             "direct",
-        //                             "popup"
-        //                         ]
-        //                     ],
-        //                     [
-        //                         "type" => "text",
-        //                         "name" => "popup_key",
-        //                         "label" => "Popup Group Key (Only if Popup)",
-        //                         "placeholder" => "Example: PG_MDMS"
-        //                     ]
-        //                 ]
-        //             ],
-
-        //             // ======================
-        //             // POPUP GROUPS (MD / MS etc)
-        //             // ======================
-        //             [
-        //                 "group" => "popup_groups",
-        //                 "repeatable" => true,
-        //                 "label" => "Popup PDF Groups",
-        //                 "fields" => [
-        //                     [
-        //                         "type" => "text",
-        //                         "name" => "popup_key",
-        //                         "label" => "Popup Key (same as above)"
-        //                     ],
-        //                     [
-        //                         "type" => "text",
-        //                         "name" => "title",
-        //                         "label" => "Popup Title (e.g. PG MD/MS)"
-        //                     ],
-        //                     [
-        //                         "type" => "repeater",
-        //                         "name" => "files",
-        //                         "label" => "PDF Files inside Popup",
-        //                         "fields" => [
-        //                             [
-        //                                 "type" => "text",
-        //                                 "name" => "title",
-        //                                 "label" => "PDF Title"
-        //                             ],
-        //                             [
-        //                                 "type" => "file",
-        //                                 "name" => "pdf",
-        //                                 "label" => "Upload PDF",
-        //                                 "accept" => "application/pdf"
-        //                             ]
-        //                         ]
-        //                     ]
-        //                 ]
-        //             ]
-
-        //         ]),
-        //         'view_file' => 'sections.institute_announcements',
-        //         'status' => 1
-        //     ]
-        // );
-
         SectionMaster::updateOrCreate(
             ['section_key' => 'institute_announcements'],
             [
@@ -753,6 +650,7 @@ class PageSectionsSeeder extends Seeder
         ]
         );
 
+        // about Vision Mission Section
         SectionMaster::updateOrCreate(
             [
                 'section_key'  => 'about_VisionMission_Section',
@@ -811,7 +709,7 @@ class PageSectionsSeeder extends Seeder
 
         //  -----------Home page----------------
         // Home Info section
-           SectionMaster::updateOrCreate(
+        SectionMaster::updateOrCreate(
                 [
                     'section_key'  => 'home_steps_section',
                 ],
@@ -853,15 +751,12 @@ class PageSectionsSeeder extends Seeder
                         ],
 
                         [
-                            "group" => "description",
-                            "fields" => [
-                                [
-                                    "type"  => "textarea",
-                                    "name"  => "description",
-                                    "label" => "Short Description Text"
-                                ]
-                            ]
+                        "group" => "paragraphs",
+                        "repeatable" => true,
+                        "fields" => [
+                            ["type"=>"textarea","name"=>"text","label"=>"Intro Paragraph"]
                         ]
+                    ],
 
                     ]),
                     'view_file' => 'sections.home_steps',
@@ -1032,13 +927,5 @@ class PageSectionsSeeder extends Seeder
                 ])
             ]
         );
-
-
-
-
-        // IMPORTANT ANNOUNCEMENTS
-
-
-        
     }
 }
