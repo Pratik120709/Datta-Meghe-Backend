@@ -71,14 +71,14 @@ class PageSectionsSeeder extends Seeder
                         "group" => "intro_paragraphs",
                         "repeatable" => true,
                         "fields" => [
-                            ["type"=>"textarea","name"=>"text","label"=>"Intro Paragraph"]
+                            ["type"=>"textarea","name"=>"desc","label"=>"Intro Paragraph"]
                         ]
                     ],
                     [
                         "group" => "view_more_paragraphs",
                         "repeatable" => true,
                         "fields" => [
-                            ["type"=>"textarea","name"=>"text","label"=>"More Paragraph"]
+                            ["type"=>"textarea","name"=>"desc","label"=>"More Paragraph"]
                         ]
                     ]
                 ]),
@@ -88,7 +88,7 @@ class PageSectionsSeeder extends Seeder
         );
 
         // why choose us 
-        SectionMaster::updateOrCreate(
+       SectionMaster::updateOrCreate(
             ['section_key' => 'why_choose_jnmc'],
             [
                 'section_name' => 'Why Choose Section',
@@ -113,25 +113,25 @@ class PageSectionsSeeder extends Seeder
                                 "label" => "Card Title"
                             ],
                             [
-                            "type" => "color",
-                            "name" => "color",
-                            "label" => "Title Color"
+                                "type" => "color",
+                                "name" => "title_color",
+                                "label" => "Title Color"
                             ],
                             [
                                 "type" => "textarea",
-                                "name" => "description",
-                                "label" => "Card Description (points / text)"
+                                "name" => "desc",
+                                "label" => "Card Description"
                             ],
                             [
-                            "type" => "color",
-                            "name" => "color",
-                            "label" => "description Color"
+                                "type" => "color",
+                                "name" => "desc_color",
+                                "label" => "Description Color"
                             ],
                             [
-                            "type" => "color",
-                            "name" => "color",
-                            "label" => "Card Backgound Color"
-                           ],
+                                "type" => "color",
+                                "name" => "bg_color",
+                                "label" => "Card Background Color"
+                            ]
                         ]
                     ]
                 ]),
@@ -139,6 +139,7 @@ class PageSectionsSeeder extends Seeder
                 'status' => 1
             ]
         );
+
 
         // Dean Msg 
         SectionMaster::updateOrCreate(
@@ -166,14 +167,14 @@ class PageSectionsSeeder extends Seeder
                     "group" => "paragraphs",
                     "repeatable" => true,
                     "fields" => [
-                        ["type"=>"textarea","name"=>"value","label"=>"Paragraph Text"]
+                        ["type"=>"textarea","name"=>"desc","label"=>"Paragraph Text"]
                     ]
                 ],
                 [
                         "group" => "view_more_paragraphs",
                         "repeatable" => true,
                         "fields" => [
-                            ["type"=>"textarea","name"=>"text","label"=>"More Paragraph"]
+                            ["type"=>"textarea","name"=>"desc","label"=>"More Paragraph"]
                         ]
                 ],
                 [
@@ -220,11 +221,6 @@ class PageSectionsSeeder extends Seeder
                                 "label" => "Department Title"
                             ],
                             [
-                                "type"  => "text",
-                                "name"  => "url",
-                                "label" => "Tab ID / Slug"
-                            ],
-                            [
                                 "type"  => "image",
                                 "name"  => "image",
                                 "label" => "Department Background Image"
@@ -243,22 +239,6 @@ class PageSectionsSeeder extends Seeder
             [
                 'section_name' => 'Research and collaboration Section',
                 'form_schema' => json_encode([
-
-                    // =========================
-                    // LAYOUT SELECTION
-                    // =========================
-                    [
-                        "group" => "layout",
-                        "fields" => [
-                            [
-                                "type" => "select",
-                                "name" => "layout",
-                                "label" => "Select Layout Type",
-                                "options" => ["layout_1", "layout_2", "layout_3"]
-                            ]
-                        ]
-                    ],
-
                     // =========================
                     // LEFT SIDE CONTENT
                     // =========================
@@ -272,7 +252,7 @@ class PageSectionsSeeder extends Seeder
                             ],
                             [
                                 "type" => "editor",
-                                "name" => "description",
+                                "name" => "desc",
                                 "label" => "Left Side Content"
                             ],
                             [
@@ -280,11 +260,6 @@ class PageSectionsSeeder extends Seeder
                                 "name" => "cta_text",
                                 "label" => "CTA Button Text"
                             ],
-                            [
-                                "type" => "text",
-                                "name"  => "url",
-                                "label" => "CTA Button URL"
-                            ]
                         ]
                     ],
 
@@ -316,22 +291,22 @@ class PageSectionsSeeder extends Seeder
                     // =========================
                     // FUNDED PROJECTS (Layout 3)
                     // =========================
-                    [
-                        "group" => "funded_projects",
-                        "repeatable" => true,
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "amount",
-                                "label" => "Funding Amount"
-                            ],
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Project Title"
-                            ]
-                        ]
-                    ],
+                    // [
+                    //     "group" => "funded_projects",
+                    //     "repeatable" => true,
+                    //     "fields" => [
+                    //         [
+                    //             "type" => "text",
+                    //             "name" => "amount",
+                    //             "label" => "Funding Amount"
+                    //         ],
+                    //         [
+                    //             "type" => "text",
+                    //             "name" => "title",
+                    //             "label" => "Project Title"
+                    //         ]
+                    //     ]
+                    // ],
 
                     // =========================
                     // VIEW MORE / POPUP ACCORDION

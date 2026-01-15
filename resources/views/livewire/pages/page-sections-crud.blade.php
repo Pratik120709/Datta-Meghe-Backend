@@ -105,12 +105,15 @@
 
                                         {{-- QUILL TEXTAREA --}}
                                         @if ($field['type'] === 'textarea')
-                                            <label class="form-label">{{ $field['label'] ?? '' }}</label>
+                                            {{-- <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
                                             <div x-data="quillEditor(@entangle('content.' . $block['group'] . '.' . $index . '.' . $field['name']))" x-init="initOnce()" wire:ignore
                                                 class="mb-3">
                                                 <div x-ref="editor" style="height:150px;"></div>
-                                            </div>
+                                            </div> --}}
+                                            <input type="textarea" class="form-control mb-2"
+                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
+                                                placeholder="{{ $field['label'] ?? '' }}">
                                         @endif
 
                                         {{-- SELECT --}}
@@ -166,6 +169,8 @@
                                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                             </div>
                                         @endif
+
+                                        
                                     @endforeach
 
                                 </div>
@@ -192,11 +197,16 @@
 
                                 {{-- QUILL TEXTAREA --}}
                                 @if ($field['type'] === 'textarea')
-                                    <label class="form-label">{{ $field['label'] ?? '' }}</label>
+                                 <input type="textarea" class="form-control mb-2"
+                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
+                                        placeholder="{{ $field['label'] ?? '' }}">
+                                    {{-- <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
 
-                                    <div x-ref="editor" style="height:150px;"></div>
+                                    <div x-ref="editor" style="height:150px;"></div> --}}
                                 @endif
+
+                                
 
                                 {{-- SELECT --}}
                                 @if ($field['type'] === 'select')
@@ -266,7 +276,7 @@
     @endif
 
 </div>
-<script>
+{{-- <script>
     document.addEventListener('alpine:init', () => {
         Alpine.data('quillEditor', (model) => ({
             quill: null,
@@ -307,4 +317,4 @@
             }
         }));
     });
-</script>
+</script> --}}
