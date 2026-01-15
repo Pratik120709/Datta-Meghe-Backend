@@ -137,6 +137,12 @@
                     <input type="text" class="form-control" wire:model.defer="meta_title">
                 </div>
 
+                <div class="mb-3">
+                    <label class="form-label">Meta KeyWords</label>
+                    <input type="text" class="form-control" wire:model.defer="meta_keywords">
+                </div>
+
+
                 <!-- ✅ QUILL EDITOR -->
                 <div class="mb-3">
                     <label class="form-label">Meta Description</label>

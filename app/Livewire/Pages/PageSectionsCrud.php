@@ -62,6 +62,20 @@ class PageSectionsCrud extends Component
 
             $this->content[$group][] = [];
         }
+        public function addPopupPdf($cardIndex)
+{
+    $this->content['cards'][$cardIndex]['popup_pdfs'][] = [
+        'label' => '',
+        'pdf' => null
+    ];
+}
+public function removePopupPdf($cardIndex, $pdfIndex)
+{
+    unset($this->content['cards'][$cardIndex]['popup_pdfs'][$pdfIndex]);
+    $this->content['cards'][$cardIndex]['popup_pdfs'] =
+        array_values($this->content['cards'][$cardIndex]['popup_pdfs']);
+}
+
 
         public function saveSection()
         {

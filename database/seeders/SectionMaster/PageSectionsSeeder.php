@@ -140,7 +140,6 @@ class PageSectionsSeeder extends Seeder
             ]
         );
 
-
         // Dean Msg 
         SectionMaster::updateOrCreate(
             ['section_key'  => 'deans_message_section'],
@@ -464,443 +463,140 @@ class PageSectionsSeeder extends Seeder
         );
 
         // Institute Announcements
-        SectionMaster::updateOrCreate(
-            ['section_key' => 'institute_announcements'],
+        // SectionMaster::updateOrCreate(
+        //     ['section_key' => 'institute_announcements'],
+        //     [
+        //         'section_name' => 'Institute – Announcements',
+        //         'form_schema' => json_encode([
+
+        //             // ===============================
+        //             // SECTION TITLE
+        //             // ===============================
+        //             [
+        //                 "group" => "header",
+        //                 "fields" => [
+        //                     [
+        //                         "type" => "text",
+        //                         "name" => "title",
+        //                         "label" => "Section Title (Announcements)"
+        //                     ]
+        //                 ]
+        //             ],
+
+        //             // ===============================
+        //             // MAIN ANNOUNCEMENT CARDS
+        //             // (PG Admissions, UG Admissions)
+        //             // ===============================
+        //             [
+        //                 "group" => "cards",
+        //                 "repeatable" => true,
+        //                 "label" => "Announcement Cards",
+        //                 "fields" => [
+        //                     [
+        //                         "type" => "text",
+        //                         "name" => "title",
+        //                         "label" => "Card Title (PG Admissions, UG Admissions etc)"
+        //                     ],
+        //                      [
+        //                         "type" => "file",
+        //                         "name" => "pdf",
+        //                         "label" => "Upload PDF",
+        //                         "accept" => "application/pdf"
+        //                     ],
+        //                 ]
+        //             ],
+
+        //             // ===============================
+        //             // POPUPS (PDF Groups)
+        //             // ===============================
+        //             [
+        //                 "group" => "popups",
+        //                 "repeatable" => true,
+        //                 "label" => "Popup PDF Groups",
+        //                 "fields" => [
+        //                     [
+        //                         "type" => "text",
+        //                         "name" => "title",
+        //                         "label" => "Popup Title (PG MD/MS)"
+        //                     ],
+        //                     [
+                               
+        //                         "type" => "file",
+        //                         "name" => "pdf",
+        //                         "label" => "Upload PDF",
+        //                         "accept" => "application/pdf"
+        //                     ],
+                               
+        //                 ]
+        //             ]
+
+        //         ]),
+        //         'view_file' => 'sections.institute_announcements',
+        //         'status' => 1
+        //     ]
+        // );
+
+      SectionMaster::updateOrCreate(
+    ['section_key' => 'institute_announcements'],
+    [
+        'section_name' => 'Institute Announcements',
+        'form_schema' => json_encode([
             [
-                'section_name' => 'Institute – Announcements',
-                'form_schema' => json_encode([
-
-                    // ===============================
-                    // SECTION TITLE
-                    // ===============================
-                    [
-                        "group" => "header",
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Section Title (Announcements)"
-                            ]
-                        ]
-                    ],
-
-                    // ===============================
-                    // MAIN ANNOUNCEMENT CARDS
-                    // (PG Admissions, UG Admissions)
-                    // ===============================
-                    [
-                        "group" => "cards",
-                        "repeatable" => true,
-                        "label" => "Announcement Cards",
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Card Title (PG Admissions, UG Admissions etc)"
-                            ],
-                             [
-                                "type" => "file",
-                                "name" => "pdf",
-                                "label" => "Upload PDF",
-                                "accept" => "application/pdf"
-                            ],
-                            [
-                                "type" => "text",
-                                "name" => "popup_key",
-                                "label" => "Popup Key",
-                                "placeholder" => "Example: PG_MDMS"
-                            ]
-                        ]
-                    ],
-
-                    // ===============================
-                    // POPUPS (PDF Groups)
-                    // ===============================
-                    [
-                        "group" => "popups",
-                        "repeatable" => true,
-                        "label" => "Popup PDF Groups",
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "popup_key",
-                                "label" => "Popup Key (same as card)"
-                            ],
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Popup Title (PG MD/MS)"
-                            ],
-                            [
-                                "type" => "repeater",
-                                "name" => "files",
-                                "label" => "Popup PDFs",
-                                "fields" => [
-                                    [
-                                        "type" => "text",
-                                        "name" => "title",
-                                        "label" => "PDF Button Title"
-                                    ],
-                                     [
-                                "type" => "file",
-                                "name" => "pdf",
-                                "label" => "Upload PDF",
-                                "accept" => "application/pdf"
-                            ],
-                                ]
-                            ]
-                        ]
-                    ]
-
-                ]),
-                'view_file' => 'sections.institute_announcements',
-                'status' => 1
-            ]
-        );
-
-
-        
-        // --------- About us page section ---------
-        // About us Excellence
-        SectionMaster::updateOrCreate(
-            ['section_key'  => 'About_Excellence_Section'],
-            [
-            'section_name' => 'About Excellence Section',
-            'form_schema'  => json_encode([
-                [
-                    "group" => "main",
-                    "fields" => [
-                        [
-                            "type" => "text",
-                            "name" => "title",
-                            "label" => "Main Title"
-                        ],
-                        [
-                            "type" => "textarea",
-                            "name" => "intro",
-                            "label" => "Intro Description"
-                        ]
-                    ]
-                ],
-                [
-                    "group" => "highlight",
-                    "fields" => [
-                        [
-                            "type" => "text",
-                            "name" => "title",
-                            "label" => "Highlight Title"
-                        ],
-                        [
-                            "type" => "text",
-                            "name" => "subtitle",
-                            "label" => "Highlight Subtitle"
-                        ]
-                    ]
-                ],
-                [
-                    "group" => "pillars",
-                    "repeatable" => true,
-                    "fields" => [
-                        [
-                            "type" => "text",
-                            "name" => "title",
-                            "label" => "Pillar Title"
-                        ],
-                        [
-                            "type" => "color",
-                            "name" => "color",
-                            "label" => "Title Color"
-                        ],
-                        [
-                            "type" => "textarea",
-                            "name" => "desc",
-                            "label" => "Pillar Description"
-                        ]
-                    ]
+                "group" => "header",
+                "fields" => [
+                    ["type" => "text", "name" => "heading", "label" => "Heading"]
                 ]
-
-            ]),
-            'view_file' => 'sections.about-excellence',
-            'status' => 1
-        ]
-        );
-
-        // about Vision Mission Section
-        SectionMaster::updateOrCreate(
-            [
-                'section_key'  => 'about_VisionMission_Section',
             ],
             [
-                'section_name' => 'Vision & Mission Section',
-                'form_schema'  => json_encode([
+                "group" => "cards",
+                "repeatable" => true,
+                "fields" => [
+                    ["type" => "text", "name" => "title", "label" => "Card Title"],
+
                     [
-                        "group" => "vision",
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Vision Title"
-                            ]
+                        "type" => "select",
+                        "name" => "action_type",
+                        "label" => "Action Type",
+                        "options" => [
+                            "direct_pdf" => "Direct PDF",
+                            "popup_pdf"  => "Popup PDFs"
                         ]
                     ],
+
+                    // Direct PDF
                     [
-                        "group" => "vision_points",
+                        "type" => "file",
+                        "name" => "pdf",
+                        "label" => "PDF File",
+                        "show_if" => ["action_type" => "direct_pdf"]
+                    ],
+
+                    // Popup PDFs
+                    [
+                        "group" => "popup_pdfs",
                         "repeatable" => true,
+                        "show_if" => ["action_type" => "popup_pdf"],
                         "fields" => [
-                            [
-                                "type" => "textarea",
-                                "name" => "value",
-                                "label" => "Vision Point"
-                            ]
-                        ]
-                    ],
-                    [
-                        "group" => "mission",
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Mission Title"
-                            ]
-                        ]
-                    ],
-                    [
-                        "group" => "mission_points",
-                        "repeatable" => true,
-                        "fields" => [
-                            [
-                                "type" => "textarea",
-                                "name" => "value",
-                                "label" => "Mission Point"
-                            ]
-                        ]
-                    ]
-                ]),
-                'view_file' => 'sections.vision-mission',
-                'status' => 1
-            ]
-
-        );
-
-        //  -----------Home page----------------
-        // Home Info section
-        SectionMaster::updateOrCreate(
-                [
-                    'section_key'  => 'home_steps_section',
-                ],
-                [
-                    'section_name' => 'Home Info Section',
-                    'form_schema' => json_encode([
-                        
-                        [
-                            "group" => "header",
-                            "fields" => [
-                                [
-                                    "type"  => "text",
-                                    "name"  => "heading",
-                                    "label" => "Main Heading"
-                                ],
-                                [
-                                    "type"  => "image",
-                                    "name"  => "background_image",
-                                    "label" => "Background Image"
-                                ]
-                            ]
-                        ],
-
-                        [
-                            "group" => "counters",
-                            "repeatable" => true,
-                            "fields" => [
-                                [
-                                    "type"  => "text",
-                                    "name"  => "value",
-                                    "label" => "Counter Value (e.g. 270+)"
-                                ],
-                                [
-                                    "type"  => "text",
-                                    "name"  => "label",
-                                    "label" => "Counter Label (e.g. Acres)"
-                                ]
-                            ]
-                        ],
-
-                        [
-                        "group" => "paragraphs",
-                        "repeatable" => true,
-                        "fields" => [
-                            ["type"=>"textarea","name"=>"text","label"=>"Intro Paragraph"]
-                        ]
-                    ],
-
-                    ]),
-                    'view_file' => 'sections.home_steps',
-                    'status' => 1
-
-                ]
-            );
-
-        //---------- ProgramsSubpages ----------------
-        SectionMaster::updateOrCreate(
-            ['section_key'  => 'programs_subpage'],
-            
-            [
-            'section_name' => 'Programs Sub Page',
-            'form_schema'  => json_encode([
-                [
-                    "group" => "tabs",
-                    "repeatable" => true,
-                    "fields" => [
-                        ["type"=>"text","name"=>"id","label"=>"Tab ID"],
-                        ["type"=>"text","name"=>"label","label"=>"Tab Label"],
-                        ["type"=>"text","name"=>"icon","label"=>"Icon Name"]
-                    ]
-                ],
-                [
-                    "group" => "programs",
-                    "repeatable" => true,
-                    "fields" => [
-                        [
-                            "type"=>"select",
-                            "name"=>"category",
-                            "label"=>"Program Category",
-                            "options"=>["undergraduate","postgraduate","diploma","certificate"]
-                        ],
-                        ["type"=>"text","name"=>"title","label"=>"Program Title"],
-                        ["type"=>"text","name"=>"collegeName","label"=>"College Name"],
-                        ["type"=>"text","name"=>"eligibility","label"=>"Eligibility"],
-                        ["type"=>"text","name"=>"duration","label"=>"Duration"],
-                        ["type"=>"textarea","name"=>"description","label"=>"Description"]
-                    ]
-                ],
-                [
-                    "group" => "settings",
-                    "fields" => [
-                        ["type"=>"text","name"=>"apply_label","label"=>"Apply Button Label"],
-                        ["type"=>"text","name"=>"popup_title","label"=>"Popup Title"],
-                        ["type"=>"text","name"=>"nopaperform_id","label"=>"NoPaperForm ID"],
-                        ["type"=>"text","name"=>"search_placeholder","label"=>"Search Placeholder"]
-                    ]
-                ]
-        
-            ]),
-            'view_file' => 'sections.programs-subpage',
-            'status' => 1
-            ]
-        );
-
-        // Programs
-        SectionMaster::updateOrCreate(
-            ['section_key'  => 'programs_section',],
-            [
-                'section_name' => 'PROGRAMS',
-                'form_schema' => json_encode([
-                [
-                    "group" => "header",
-                    "fields" => [
-                        [
-                            "type"  => "text",
-                            "name"  => "heading",
-                            "label" => "Section Heading"
-                        ]
-                    ]
-                ],
-                
-                [
-                    "group" => "programs",
-                    "repeatable" => true,
-                    "fields" => [
-                        [
-                            "type"  => "text",
-                            "name"  => "title",
-                            "label" => "Program Title"
-                        ],
-                        [
-                            "type"  => "image",
-                            "name"  => "image",
-                            "label" => "Program Image"
-                        ],
-                        [
-                            "type"  => "text",
-                            "name"  => "url",
-                            "label" => "Program Detail Page URL"
+                            ["type" => "text", "name" => "label", "label" => "PDF Title"],
+                            ["type" => "file", "name" => "pdf", "label" => "PDF File"]
                         ]
                     ]
                 ]
-            ]),
-             'view_file' => 'sections.programs',
-                'status' => 1
             ]
-        );
+        ]),
+        'view_file' => 'sections.institute-announcements',
+        'status' => 1
+    ]
+);
 
-        //home_BULLETIN_section 
-       SectionMaster::updateOrCreate(
-            ['section_key' => 'home_BULLETIN_section'],
-            [
-                'section_name' => 'Home Bulletin Section',
-                'form_schema' => json_encode([
 
-                    // ================= HEADER =================
-                    [
-                        "group" => "header",
-                        "repeatable" => false,
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Section Title (Example: THE BULLETIN)"
-                            ],
-                            [
-                                "type" => "number",
-                                "name" => "items_per_page",
-                                "label" => "Items Per Page"
-                            ]
-                        ]
-                    ],
 
-                    // ================= TABS =================
-                    [
-                        "group" => "tabs",
-                        "repeatable" => true,
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "name",
-                                "label" => "Tab Name (Example: News, Events, Career)"
-                            ]
-                        ]
-                    ],
 
-                    // ================= CONTENT =================
-                    [
-                        "group" => "content",
-                        "repeatable" => true,
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Bulletin Title"
-                            ],
-                            [
-                                "type" => "date",
-                                "name" => "date",
-                                "label" => "Date"
-                            ],
-                            [
-                                "type" => "text",
-                                "name" => "college",
-                                "label" => "College Name"
-                            ],
-                            [
-                                "type" => "file",
-                                "name" => "file",
-                                "label" => "PDF / Document Upload"
-                            ]
-                        ]
-                    ]
 
-                ])
-            ]
-        );
+
+
+       
+
+      
     }
 }

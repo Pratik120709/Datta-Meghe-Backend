@@ -169,8 +169,7 @@
                                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                             </div>
                                         @endif
-
-                                        
+                                       
                                     @endforeach
 
                                 </div>
@@ -197,7 +196,7 @@
 
                                 {{-- QUILL TEXTAREA --}}
                                 @if ($field['type'] === 'textarea')
-                                 <input type="textarea" class="form-control mb-2"
+                                    <input type="textarea" class="form-control mb-2"
                                         wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
                                         placeholder="{{ $field['label'] ?? '' }}">
                                     {{-- <label class="form-label">{{ $field['label'] ?? '' }}</label>
@@ -206,7 +205,7 @@
                                     <div x-ref="editor" style="height:150px;"></div> --}}
                                 @endif
 
-                                
+
 
                                 {{-- SELECT --}}
                                 @if ($field['type'] === 'select')
