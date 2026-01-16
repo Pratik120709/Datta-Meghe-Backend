@@ -233,7 +233,7 @@ class PageSectionsSeeder extends Seeder
             ]
         );
 
-        // RESEARCH & COLLABORATIONS
+   // RESEARCH & COLLABORATIONS
         SectionMaster::updateOrCreate(
             ['section_key' => 'research_collaborations'],
             [
@@ -243,7 +243,7 @@ class PageSectionsSeeder extends Seeder
                     // LEFT SIDE CONTENT
                     // =========================
                     [
-                        "group" => "left_content",
+                        "group" => "paragraphs",
                         "fields" => [
                             [
                                 "type" => "text",
@@ -251,15 +251,28 @@ class PageSectionsSeeder extends Seeder
                                 "label" => "Section Heading"
                             ],
                             [
+<<<<<<< Updated upstream
                                 "type" => "editor",
                                 "name" => "desc",
                                 "label" => "Left Side Content"
                             ],
                             [
+=======
+>>>>>>> Stashed changes
                                 "type" => "text",
                                 "name" => "cta_text",
                                 "label" => "CTA Button Text"
                             ],
+<<<<<<< Updated upstream
+=======
+                        ]
+                    ],
+                    [
+                        "group" => "paragraphs",
+                        "repeatable" => true,
+                        "fields" => [
+                            ["type"=>"textarea","name"=>"text","label"=>"More Paragraph"]
+>>>>>>> Stashed changes
                         ]
                     ],
 
@@ -312,21 +325,23 @@ class PageSectionsSeeder extends Seeder
                     // VIEW MORE / POPUP ACCORDION
                     // =========================
                     [
-                        "group" => "popup_items",
-                        "repeatable" => true,
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Accordion Title"
-                            ],
-                            [
-                                "type" => "editor",
-                                "name" => "content",
-                                "label" => "Accordion Content"
-                            ]
+                    "group" => "popup_items",
+                    "repeatable" => true,
+                    "label" => "Accordion Items",
+                    "fields" => [
+                        [
+                            "type" => "text",
+                            "name" => "title",
+                            "label" => "Accordion Title"
+                        ],
+                        [
+                            "type" => "editor",
+                            "name" => "content",
+                            "label" => "Accordion Content"
                         ]
                     ]
+                ]
+
 
                 ]),
                 'view_file' => 'sections.research_collaborations',
