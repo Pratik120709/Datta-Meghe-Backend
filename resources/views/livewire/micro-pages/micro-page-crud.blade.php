@@ -120,7 +120,7 @@
 
                 @foreach ($microPages as $mp)
                     <tr>
-                        <td>{{ $mp->micro_title }}</td>
+                        <td>{{ $mp->title }}</td>
                         <td>
                             <button class="btn btn-sm btn-warning" wire:click="edit({{ $mp->mp_id }})">
                                 Edit

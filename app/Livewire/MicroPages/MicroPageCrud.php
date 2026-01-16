@@ -19,6 +19,7 @@ class MicroPageCrud extends Component
 
         public $title;
         public $slug;
+        public $cta_key;
 
         public $microPages = [];
         public $editId = null;
@@ -83,6 +84,7 @@ class MicroPageCrud extends Component
                 ['mp_id' => $this->editId],
                 [
                     'page_section_id' => $this->page_section_id,
+                    'cta_key'           => $this->cta_key,
                     'title'           => $this->title,
                     'slug'            => Str::slug($this->title),
                     'content'         => $this->content,

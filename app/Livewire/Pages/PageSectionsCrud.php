@@ -54,31 +54,36 @@ class PageSectionsCrud extends Component
 
     }
 
-        public function addRepeatableItem($group)
-        {
+    public function addRepeatableItem($group)
+    {
             if (!isset($this->content[$group])) {
                 $this->content[$group] = [];
             }
 
             $this->content[$group][] = [];
-        }
-        public function addPopupPdf($cardIndex)
-{
-    $this->content['cards'][$cardIndex]['popup_pdfs'][] = [
-        'label' => '',
-        'pdf' => null
-    ];
-}
-public function removePopupPdf($cardIndex, $pdfIndex)
-{
-    unset($this->content['cards'][$cardIndex]['popup_pdfs'][$pdfIndex]);
-    $this->content['cards'][$cardIndex]['popup_pdfs'] =
-        array_values($this->content['cards'][$cardIndex]['popup_pdfs']);
-}
+    }
+    
+    public function addPopupPdf($cardIndex)
+    {
+        $this->content['cards'][$cardIndex]['popup_pdfs'][] = [
+            'label' => '',
+            'pdf' => null
+        ];
+    }
+    
+    public function removePopupPdf($cardIndex, $pdfIndex)
+    {
+        unset($this->content['cards'][$cardIndex]['popup_pdfs'][$pdfIndex]);
+        $this->content['cards'][$cardIndex]['popup_pdfs'] =
+            array_values($this->content['cards'][$cardIndex]['popup_pdfs']);
+    }
+
+    // section multi button key manage 
+    
 
 
-        public function saveSection()
-        {
+    public function saveSection()     
+    {
 
             if (!empty($this->content['slides'])) {
                 foreach ($this->content['slides'] as $slideIndex => $slide) {
@@ -118,15 +123,15 @@ public function removePopupPdf($cardIndex, $pdfIndex)
 
             // Refresh list (event based)
             $this->dispatch('refreshSectionsList');
-        }
+    }
 
-        public function resetForm()
-        {
+    public function resetForm()
+    {
             $this->section_key = null;
             $this->schema = [];
             $this->content = [];
             $this->editingSectionId = null;
-        }
+    }
 
      public function openForm()
     {
@@ -167,6 +172,17 @@ public function removePopupPdf($cardIndex, $pdfIndex)
             }
              $this->showForm = true;
         }
+
+    public function removeRepeatableItem($group, $index)
+    {
+        if (isset($this->content[$group][$index])) {
+            unset($this->content[$group][$index]);
+
+            // Re-index array
+            $this->content[$group] = array_values($this->content[$group]);
+        }
+    }
+
 
 
 

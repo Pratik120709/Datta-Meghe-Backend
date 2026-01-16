@@ -157,7 +157,6 @@ class PageSectionsSeeder extends Seeder
                 ],
                 [
                     "group" => "designation_lines",
-                    "repeatable" => true,
                     "fields" => [
                         ["type"=>"text","name"=>"value","label"=>"Designation Line"]
                     ]
@@ -399,6 +398,11 @@ class PageSectionsSeeder extends Seeder
                                 "type" => "text",
                                 "name" => "label",
                                 "label" => "Transcript Button Label"
+                            ],
+                             [
+                                "type" => "text",
+                                "name" => "cta_key",
+                                "label" => "Page Key"
                             ],
                             [
                                 "type" => "checkbox",
