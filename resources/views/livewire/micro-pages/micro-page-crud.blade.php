@@ -9,6 +9,7 @@
                 </div>
             @endif
 
+
             {{-- SECTION SELECT --}}
             <div class="mb-3">
                 <label>Micro Page Section</label>
@@ -22,6 +23,28 @@
                 </select>
             </div>
 
+
+            {{-- CTA SELECT --}}
+            @if (count($ctaButtons) > 0)
+                <div class="mb-3">
+                    <label class="form-label">Select CTA Button</label>
+
+                    <select class="form-control" wire:model.defer="cta_key">
+                        <option value="">-- Select Button --</option>
+
+                        @foreach ($ctaButtons as $cta)
+                            <option value="{{ $cta['cta_key'] }}">
+                                {{ $cta['label'] }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <small class="text-muted">
+                        Selected CTA Key: {{ $cta_key }}
+                    </small>
+                </div>
+            @endif
+
             {{-- TITLE --}}
             @if ($section_key)
                 <div class="mb-3">
@@ -30,76 +53,121 @@
                 </div>
             @endif
 
-
-
             @if (is_array($schema) && count($schema))
 
                 @foreach ($schema as $block)
                     <hr>
-                    <h5>{{ ucfirst($block['group']) }}</h5>
+                    <h5 class="mb-3">{{ ucfirst(str_replace('_', ' ', $block['group'])) }}</h5>
 
-                    {{-- REPEATABLE GROUP --}}
+                    {{-- =========================
+            REPEATABLE GROUP
+        ========================== --}}
                     @if (!empty($block['repeatable']))
                         @foreach ($content[$block['group']] ?? [[]] as $index => $row)
-                            <div class="border p-3 mb-3 rounded">
+                            <div class="border rounded p-3 mb-3 bg-light">
 
                                 @foreach ($block['fields'] as $field)
-                                    {{-- TEXT --}}
-                                    @if ($field['type'] === 'text')
-                                        <input type="text" class="form-control mb-2"
-                                            placeholder="{{ $field['label'] }}"
-                                            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-                                    @endif
+                                    {{-- =========================
+                            SHOW_IF CONDITION
+                        ========================== --}}
+                                    @php
+                                        $show = true;
+                                        if (isset($field['show_if'])) {
+                                            foreach ($field['show_if'] as $key => $value) {
+                                                if (($row[$key] ?? null) !== $value) {
+                                                    $show = false;
+                                                }
+                                            }
+                                        }
+                                    @endphp
 
-                                    {{-- TEXTAREA --}}
-                                    @if ($field['type'] === 'textarea')
-                                        <textarea class="form-control mb-2" placeholder="{{ $field['label'] }}"
-                                            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"></textarea>
-                                    @endif
+                                    @if ($show)
+                                        {{-- =========================
+                                TEXT
+                            ========================== --}}
+                                        @if ($field['type'] === 'text')
+                                            <input type="text" class="form-control mb-2"
+                                                placeholder="{{ $field['label'] ?? '' }}"
+                                                wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                        @endif
 
+                                        {{-- =========================
+                                TEXTAREA
+                            ========================== --}}
+                                        @if ($field['type'] === 'textarea')
+                                            <textarea class="form-control mb-2" placeholder="{{ $field['label'] ?? '' }}"
+                                                wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"></textarea>
+                                        @endif
 
+                                        {{-- =========================
+                                SELECT
+                            ========================== --}}
+                                        @if ($field['type'] === 'select')
+                                            <select class="form-control mb-2"
+                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                                <option value="">-- Select {{ $field['label'] ?? '' }} --
+                                                </option>
+                                                @foreach ($field['options'] ?? [] as $option)
+                                                    <option value="{{ $option }}">{{ ucfirst($option) }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        @endif
 
-
-                                    {{-- IMAGE --}}
-                                    @if ($field['type'] === 'image')
-                                        <input type="file" class="form-control mb-2"
-                                            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                        {{-- =========================
+                                FILE (Image / Excel / PDF)
+                            ========================== --}}
+                                        @if ($field['type'] === 'file')
+                                            <input type="file" class="form-control mb-2"
+                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                        @endif
                                     @endif
                                 @endforeach
+
+                                {{-- REMOVE ITEM --}}
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                    wire:click="removeRepeatableItem('{{ $block['group'] }}', {{ $index }})">
+                                    Remove
+                                </button>
 
                             </div>
                         @endforeach
 
                         {{-- ADD MORE --}}
-                        <button type="button" class="btn btn-sm btn-outline-primary"
+                        <button type="button" class="btn btn-sm btn-outline-primary mb-4"
                             wire:click="addRepeatableItem('{{ $block['group'] }}')">
-                            + Add {{ ucfirst($block['group']) }}
+                            + Add {{ ucfirst(str_replace('_', ' ', $block['group'])) }}
                         </button>
 
-                        {{-- NON-REPEATABLE --}}
+                        {{-- =========================
+            NON-REPEATABLE GROUP
+        ========================== --}}
                     @else
                         @foreach ($block['fields'] as $field)
+                            {{-- TEXT --}}
                             @if ($field['type'] === 'text')
-                                <input type="text" class="form-control mb-2" placeholder="{{ $field['label'] }}"
-                                    wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                <input type="text" class="form-control mb-2"
+                                    placeholder="{{ $field['label'] ?? '' }}"
+                                    wire:model.defer="content.{{ $block['group'] }}.{{ $field['name'] }}">
                             @endif
 
+                            {{-- TEXTAREA --}}
                             @if ($field['type'] === 'textarea')
-                                <textarea class="form-control mb-2" placeholder="{{ $field['label'] }}"
-                                    wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"></textarea>
+                                <textarea class="form-control mb-2" placeholder="{{ $field['label'] ?? '' }}"
+                                    wire:model.defer="content.{{ $block['group'] }}.{{ $field['name'] }}"></textarea>
                             @endif
 
-
-
-                            {{-- IMAGE --}}
-                            @if ($field['type'] === 'image')
+                            {{-- FILE --}}
+                            @if ($field['type'] === 'file')
                                 <input type="file" class="form-control mb-2"
                                     wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
                             @endif
                         @endforeach
                     @endif
                 @endforeach
+
             @endif
+
 
             @if ($schema)
                 <button class="btn btn-success mt-4 w-100" wire:click="save">
@@ -107,29 +175,49 @@
                 </button>
             @endif
 
-
-
             <hr>
             <h4>Saved Micro Pages</h4>
 
-            <table class="table table-bordered">
-                <tr>
-                    <th>Title</th>
-                    <th>Action</th>
-                </tr>
+            @if ($microPages->count())
 
-                @foreach ($microPages as $mp)
-                    <tr>
-                        <td>{{ $mp->title }}</td>
-                        <td>
-                            <button class="btn btn-sm btn-warning" wire:click="edit({{ $mp->mp_id }})">
-                                Edit
-                            </button>
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Section</th>
+                            <th>Status</th>
+                            <th width="180">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($microPages as $index => $page)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>{{ $page->title }}</td>
+                                <td></td>
+                                <td>
+                                    <span class="badge bg-{{ $page->status ? 'success' : 'secondary' }}">
+                                        {{ $page->status ? 'Active' : 'Inactive' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" wire:click="editPage({{ $page->mp_id }})">
+                                        Edit
+                                    </button>
 
-                        </td>
-                    </tr>
-                @endforeach
-            </table>
+                                    <button class="btn btn-sm btn-danger" wire:click="deletePage({{ $page->mp_id }})"
+                                        onclick="confirm('Are you sure?') || event.stopImmediatePropagation()">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p class="text-muted">No micro pages found.</p>
+            @endif
 
 
 

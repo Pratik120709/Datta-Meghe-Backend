@@ -4,7 +4,7 @@ namespace App\Livewire\Pages;
 
 use App\Models\Page;
 use Livewire\Component;
-use App\Models\pagesection;
+use App\Models\PageSection;
 use Livewire\Attributes\On;
 use App\Models\SectionMaster;
 use Livewire\WithFileUploads;
@@ -100,14 +100,14 @@ class PageSectionsCrud extends Component
 
             if ($this->editingSectionId) {
                 //  update
-                pagesection::where('ps_id', $this->editingSectionId)->update([
+                PageSection::where('ps_id', $this->editingSectionId)->update([
                     'section_content' => $this->content,
                 ]);
 
                 session()->flash('success', 'Section updated successfully');
             } else {
                 // create
-                pagesection::create([
+                PageSection::create([
                     'page_id' => $this->page_id,
                     'section_key' => $this->section_key,
                     'section_content' => $this->content,
@@ -154,7 +154,7 @@ class PageSectionsCrud extends Component
         #[On('editSectionRequested')]
         public function loadSectionForEdit($sectionId)
         {
-            $section = pagesection::findOrFail($sectionId);
+            $section = PageSection::findOrFail($sectionId);
 
             $this->editingSectionId = $section->ps_id;
             $this->section_key = $section->section_key;

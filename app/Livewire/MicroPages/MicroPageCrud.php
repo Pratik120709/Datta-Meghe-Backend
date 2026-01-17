@@ -4,8 +4,9 @@ namespace App\Livewire\MicroPages;
 
 use Livewire\Component;
 use App\Models\MicroPage;
-use Illuminate\Support\Str;
+use App\Models\PageSection;
 
+use Illuminate\Support\Str;
 use Livewire\WithFileUploads;
 use App\Models\SectionMaster; 
 
@@ -13,16 +14,23 @@ class MicroPageCrud extends Component
     {
         public $page_section_id;
 
-        public $section_key;      // dropdown value
+        public $section_key;      
         public $schema = [];      // form_schema
         public $content = [];     // final JSON
 
         public $title;
         public $slug;
         public $cta_key;
+        public $pageSection;
 
         public $microPages = [];
         public $editId = null;
+        public $ctaButtons = [];
+
+        public $editingPageId = null;
+
+
+
         use WithFileUploads;
 
         public function loadMicroPages()
@@ -31,12 +39,34 @@ class MicroPageCrud extends Component
                 ->latest()
                 ->get();
         }
-
         public function mount($pageSectionId)
         {
-            $this->page_section_id = $pageSectionId;
+            $this->page_section_id = $pageSectionId;  
+            $this->pageSection = PageSection::findOrFail($pageSectionId);
+
+            $content = $this->pageSection->section_content;
+
+            // if (!empty($content['cta'])) {
+            //     $this->ctaButtons = collect($content['cta'])
+            //         ->where('has_micro_page', true)
+            //         ->values()
+            //         ->toArray();
+            // }
+            if (!empty($content['cta'])) {
+                $this->ctaButtons = $this->extractCtaButtons($content['cta']);
+            }
+
+            // if (count($this->ctaButtons) === 1) {
+            //     $this->cta_key = $this->ctaButtons[0]['cta_key'];
+            // }
+            if (count($this->ctaButtons) === 1) {
+                $this->cta_key = $this->ctaButtons[0]['cta_key']; // null allowed
+            }
             $this->loadMicroPages();
         }
+
+        
+      
 
 
         public function loadSection()
@@ -52,65 +82,123 @@ class MicroPageCrud extends Component
         }
         public function addRepeatableItem($group)
         {
-            if (!isset($this->content[$group])) {
-                $this->content[$group] = [];
-            }
-
             $this->content[$group][] = [];
         }
 
-        // public function save()
-        // {
-        //     MicroPage::create([
-        //         'page_section_id' => $this->page_section_id,
-        //         'micro_title'     => $this->title,
-        //         'slug'            => Str::slug($this->title),
-        //         'content'         => $this->content,   // 👈 FULL JSON
-        //         'status'          => 1,
-        //     ]);
+        public function removeRepeatableItem($group, $index)
+        {
+            unset($this->content[$group][$index]);
+            $this->content[$group] = array_values($this->content[$group]);
+        }
 
-        //     session()->flash('success', 'Micro Page Created');
-        // }
 
         public function save()
         {
+            //         dd(
+            //     'CTA KEY =>',
+            //     $this->cta_key,
+            //     'ALL PROPS =>',
+            //     get_object_vars($this)
+            // );
             if (isset($this->content['main']['img']) && is_object($this->content['main']['img'])) {
                 $path = $this->content['main']['img']->store('sections', 'public');
                 $this->content['main']['img'] = $path;
             }
 
-            //  SAVE / UPDATE MICRO PAGE
             MicroPage::updateOrCreate(
-                ['mp_id' => $this->editId],
-                [
-                    'page_section_id' => $this->page_section_id,
-                    'cta_key'           => $this->cta_key,
-                    'title'           => $this->title,
-                    'slug'            => Str::slug($this->title),
-                    'content'         => $this->content,
-                    'status'          => 1,
-                ]
-            );
-
-            $this->loadMicroPages();
-            $this->resetForm();
+                ['id' => $this->editingPageId],[
+            'page_section_id' => $this->page_section_id, // ⭐ SAFE
+            'cta_key'         => $this->cta_key,
+            'title'           => $this->title,
+            'slug'            => Str::slug($this->title),
+            'content'         => $this->content,
+            'status'          => 1
+        ]);
+         $this->reset(['slug', 'content', 'editingPageId']);
 
             session()->flash('success', 'Micro Page Saved Successfully');
+            $this->loadMicroPages();
         }
 
 
-        public function edit($id)
+        // excel upload
+        public function excelToReactTable($filePath)
         {
-            $page = MicroPage::findOrFail($id); // mp_id auto use hoga
+            $collection = Excel::toCollection(null, storage_path('app/' . $filePath))[0];
 
-            $this->editId = $page->mp_id;
-            $this->title = $page->title;
-            $this->content = $page->content;
+            if ($collection->isEmpty()) {
+                return null;
+            }
 
-            // section reload (optional but good)
-            $section = SectionMaster::where('view_file', 'like', 'micro-pages.%')->first();
-            $this->schema = json_decode($section->form_schema, true);
+            // First row = table header
+            $columns = $collection->first()->values()->toArray();
+
+            // Remaining rows = table data
+            $rows = $collection->skip(1)->map(function ($row) {
+                return array_values($row->toArray());
+            })->values()->toArray();
+
+            return [
+                'type' => 'table',
+                'columns' => $columns,
+                'rows' => $rows
+            ];
         }
+
+        // multi button and single button manage 
+        private function extractCtaButtons($cta)
+        {
+            $buttons = [];
+
+            // CASE 1: Multi CTA (array)
+            if (is_array($cta) && isset($cta[0])) {
+                foreach ($cta as $item) {
+                    if (
+                        isset($item['has_micro_page']) &&
+                        $item['has_micro_page'] === true &&
+                        isset($item['cta_key'])
+                    ) {
+                        $buttons[] = $item;
+                    }
+                }
+            }
+
+            // CASE 2: Single CTA (object)
+            if (is_array($cta) && isset($cta['has_micro_page']) && $cta['has_micro_page'] === true) {
+                $buttons[] = [
+                    'label'   => $cta['cta_label'] ?? 'View More',
+                    'cta_key' => null, 
+                ];
+            }
+
+            return $buttons;
+        }
+
+
+
+       public function editPage($id)
+        {
+            $page = MicroPage::where('mp_id', $id)->firstOrFail();
+
+            $this->editingPageId = $page->mp_id;
+            $this->page_section_id = $page->page_section_id;
+            $this->cta_key = $page->cta_key;
+            $this->title = $page->title;
+
+            $this->loadSection();
+
+            $this->content = json_decode($page->content, true) ?? [];
+        }
+
+
+        public function deletePage($id)
+        {
+            MicroPage::where('mp_id', $id)->delete();
+            $this->loadMicroPages();
+        }
+
+
+
 
 
 
