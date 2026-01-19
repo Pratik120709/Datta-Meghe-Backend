@@ -28,9 +28,6 @@ class MicroPageCrud extends Component
         public $ctaButtons = [];
 
         public $editingPageId = null;
-
-
-
         use WithFileUploads;
 
         public function loadMicroPages()
@@ -94,12 +91,6 @@ class MicroPageCrud extends Component
 
         public function save()
         {
-            //         dd(
-            //     'CTA KEY =>',
-            //     $this->cta_key,
-            //     'ALL PROPS =>',
-            //     get_object_vars($this)
-            // );
             if (isset($this->content['main']['img']) && is_object($this->content['main']['img'])) {
                 $path = $this->content['main']['img']->store('sections', 'public');
                 $this->content['main']['img'] = $path;

@@ -53,23 +53,20 @@
                 </div>
             @endif
 
+
             @if (is_array($schema) && count($schema))
 
                 @foreach ($schema as $block)
                     <hr>
                     <h5 class="mb-3">{{ ucfirst(str_replace('_', ' ', $block['group'])) }}</h5>
 
-                    {{-- =========================
-            REPEATABLE GROUP
-        ========================== --}}
+                    {{-- REPEATABLE GROUP --}}
                     @if (!empty($block['repeatable']))
                         @foreach ($content[$block['group']] ?? [[]] as $index => $row)
                             <div class="border rounded p-3 mb-3 bg-light">
 
                                 @foreach ($block['fields'] as $field)
-                                    {{-- =========================
-                            SHOW_IF CONDITION
-                        ========================== --}}
+                                    {{-- SHOW_IF CONDITION --}}
                                     @php
                                         $show = true;
                                         if (isset($field['show_if'])) {
@@ -82,26 +79,20 @@
                                     @endphp
 
                                     @if ($show)
-                                        {{-- =========================
-                                TEXT
-                            ========================== --}}
+                                        {{-- TEXT --}}
                                         @if ($field['type'] === 'text')
                                             <input type="text" class="form-control mb-2"
                                                 placeholder="{{ $field['label'] ?? '' }}"
                                                 wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                         @endif
 
-                                        {{-- =========================
-                                TEXTAREA
-                            ========================== --}}
+                                        {{-- TEXTAREA --}}
                                         @if ($field['type'] === 'textarea')
                                             <textarea class="form-control mb-2" placeholder="{{ $field['label'] ?? '' }}"
                                                 wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"></textarea>
                                         @endif
 
-                                        {{-- =========================
-                                SELECT
-                            ========================== --}}
+                                        {{-- SELECT --}}
                                         @if ($field['type'] === 'select')
                                             <select class="form-control mb-2"
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
@@ -114,9 +105,7 @@
                                             </select>
                                         @endif
 
-                                        {{-- =========================
-                                FILE (Image / Excel / PDF)
-                            ========================== --}}
+                                        {{-- FILE (Image / Excel / PDF) --}}
                                         @if ($field['type'] === 'file')
                                             <input type="file" class="form-control mb-2"
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
@@ -139,9 +128,7 @@
                             + Add {{ ucfirst(str_replace('_', ' ', $block['group'])) }}
                         </button>
 
-                        {{-- =========================
-            NON-REPEATABLE GROUP
-        ========================== --}}
+                        {{-- NON-REPEATABLE GROUP --}}
                     @else
                         @foreach ($block['fields'] as $field)
                             {{-- TEXT --}}
@@ -160,7 +147,7 @@
                             {{-- FILE --}}
                             @if ($field['type'] === 'file')
                                 <input type="file" class="form-control mb-2"
-                                    wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                             @endif
                         @endforeach
                     @endif
@@ -185,7 +172,7 @@
                         <tr>
                             <th>#</th>
                             <th>Title</th>
-                             <th>Button</th>
+                            <th>Button</th>
                             <th>Section</th>
                             <th>Status</th>
                             <th width="180">Actions</th>
@@ -203,12 +190,10 @@
                                     </span>
                                 </td>
                                 <td>
-                                   <button
-                                    type="button"
-                                    class="btn btn-sm btn-primary"
-                                    wire:click="editPage({{ $page->mp_id }})">
-                                    Edit
-                                </button>
+                                    <button type="button" class="btn btn-sm btn-primary"
+                                        wire:click="editPage({{ $page->mp_id }})">
+                                        Edit
+                                    </button>
 
 
                                     <button class="btn btn-sm btn-danger" wire:click="deletePage({{ $page->mp_id }})"
