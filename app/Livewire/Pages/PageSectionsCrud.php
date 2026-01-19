@@ -98,6 +98,33 @@ class PageSectionsCrud extends Component
                 }
             }
 
+            if (!empty($this->content['gallery'])) {
+                foreach ($this->content['gallery'] as $galleryIndex => $gallery) {
+
+                    if (!empty($gallery['image'])) {
+                        foreach ($gallery['image'] as $imgIndex => $imgFile) {
+
+                            if ($imgFile instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
+
+                                $path = $imgFile->store('sections/gallery', 'public');
+
+                                // replace object with stored path
+                                $this->content['gallery'][$galleryIndex]['image'][$imgIndex] = $path;
+                            } else {
+                                // remove empty array values
+                                unset($this->content['gallery'][$galleryIndex]['image'][$imgIndex]);
+                            }
+                        }
+
+                        // reindex image array
+                        $this->content['gallery'][$galleryIndex]['image'] = array_values(
+                            $this->content['gallery'][$galleryIndex]['image']
+                        );
+                    }
+                }
+            }
+
+
             if ($this->editingSectionId) {
                 //  update
                 PageSection::where('ps_id', $this->editingSectionId)->update([
