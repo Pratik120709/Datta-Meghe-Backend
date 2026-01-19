@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('micro_pages', function (Blueprint $table) {
            $table->bigIncrements('mp_id');
             $table->unsignedBigInteger('page_section_id');
+            $table->string('cta_key');
             $table->string('title');
             $table->string('slug')->unique();
             $table->json('content')->nullable();

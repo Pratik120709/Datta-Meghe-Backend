@@ -4,7 +4,7 @@ namespace App\Livewire\Pages\Partials;
 
 use App\Models\Page;
 use Livewire\Component;
-use App\Models\pagesection;
+use App\Models\PageSection;
 
 class SectionsList extends Component
 {
@@ -19,7 +19,7 @@ class SectionsList extends Component
 
     public function loadPageSections()
     {
-        $this->sectionsList = pagesection::where('page_id', $this->page_id)
+        $this->sectionsList = PageSection::where('page_id', $this->page_id)
             ->orderBy('sort_order')
             ->get();
     }
@@ -33,7 +33,7 @@ class SectionsList extends Component
 
     public function deleteSection($id)
     {
-        pagesection::where('ps_id', $id)->delete();
+        PageSection::where('ps_id', $id)->delete();
         $this->loadPageSections();
 
         session()->flash('success', 'Section deleted');

@@ -39,5 +39,12 @@ class PageApiController extends Controller
             ],
             'sections' => $sections
         ]);
+        
+        $sections[] = [
+        'section_id' => $section->section_key,
+        'page_section_id' => $section->id, // ⭐ VERY IMPORTANT
+        'data' => $section->content
+        ];
+
     }
 }

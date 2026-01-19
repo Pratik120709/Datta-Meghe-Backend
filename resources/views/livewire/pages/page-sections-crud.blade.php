@@ -96,6 +96,14 @@
                                 <div class="border p-3 mb-3 rounded">
 
                                     <strong>Item {{ $index + 1 }}</strong>
+                                    {{-- DELETE BUTTON --}}
+                                    @if (count($rows) > 1)
+                                        <button type="button" class="btn btn-sm float-end"
+                                            wire:click="removeRepeatableItem('{{ $block['group'] }}', {{ $index }})">
+                                            ✕
+                                        </button>
+                                    @endif
+
 
                                     @foreach ($block['fields'] as $field)
 
@@ -107,7 +115,7 @@
                                         @if ($field['type'] === 'text')
                                             <input type="text" class="form-control mb-2"
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
-                                                placeholder="{{ $field['label'] ?? '' }}">
+                                                placeholder="{{ $field['label'] ?? '' }}" >
                                         @endif
 
                                         {{-- EDITOR (QUILL) --}}
@@ -160,6 +168,20 @@
                                             </div>
                                         @endif
 
+                                        {{-- date --}}
+                                        @if ($field['type'] === 'date')
+                                            <input type="date" class="form-control mb-2"
+                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                        @endif
+
+                                        {{-- FILE / PDF --}}
+                                        @if ($field['type'] === 'file')
+                                            <div class="mb-2">
+                                                <label class="form-label">{{ $field['label'] }}</label>
+                                                <input type="file" class="form-control"
+                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                            </div>
+                                        @endif
                                     @endforeach
 
                                 </div>
@@ -243,6 +265,24 @@
                                         </label>
                                     </div>
                                 @endif
+
+                                {{-- dates --}}
+                                @if ($field['type'] === 'date')
+                                    <input type="date" class="form-control mb-2"
+                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                @endif
+
+                                {{-- pdf files --}}
+                                @if ($field['type'] === 'file')
+                                    <div class="mb-2">
+                                        <label class="form-label">{{ $field['label'] }}</label>
+                                        <input type="file" class="form-control"
+                                            wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                    </div>
+                                @endif
+
+
+
 
                             @endforeach
 

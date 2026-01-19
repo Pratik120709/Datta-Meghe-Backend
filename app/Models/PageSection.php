@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Models\MicroPage;
 use Illuminate\Database\Eloquent\Model;
 
-class pagesection extends Model
+class PageSection extends Model
 {
     protected $table = 'pagesections';
 

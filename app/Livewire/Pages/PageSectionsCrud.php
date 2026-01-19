@@ -4,7 +4,7 @@ namespace App\Livewire\Pages;
 
 use App\Models\Page;
 use Livewire\Component;
-use App\Models\pagesection;
+use App\Models\PageSection;
 use Livewire\Attributes\On;
 use App\Models\SectionMaster;
 use Livewire\WithFileUploads;
@@ -54,31 +54,36 @@ class PageSectionsCrud extends Component
 
     }
 
-        public function addRepeatableItem($group)
-        {
+    public function addRepeatableItem($group)
+    {
             if (!isset($this->content[$group])) {
                 $this->content[$group] = [];
             }
 
             $this->content[$group][] = [];
-        }
-        public function addPopupPdf($cardIndex)
-{
-    $this->content['cards'][$cardIndex]['popup_pdfs'][] = [
-        'label' => '',
-        'pdf' => null
-    ];
-}
-public function removePopupPdf($cardIndex, $pdfIndex)
-{
-    unset($this->content['cards'][$cardIndex]['popup_pdfs'][$pdfIndex]);
-    $this->content['cards'][$cardIndex]['popup_pdfs'] =
-        array_values($this->content['cards'][$cardIndex]['popup_pdfs']);
-}
+    }
+
+    public function addPopupPdf($cardIndex)
+    {
+        $this->content['cards'][$cardIndex]['popup_pdfs'][] = [
+            'label' => '',
+            'pdf' => null
+        ];
+    }
+
+    public function removePopupPdf($cardIndex, $pdfIndex)
+    {
+        unset($this->content['cards'][$cardIndex]['popup_pdfs'][$pdfIndex]);
+        $this->content['cards'][$cardIndex]['popup_pdfs'] =
+            array_values($this->content['cards'][$cardIndex]['popup_pdfs']);
+    }
+
+    // section multi button key manage
 
 
-        public function saveSection()
-        {dd($this->content);
+
+    public function saveSection()
+    {
 
             if (!empty($this->content['slides'])) {
                 foreach ($this->content['slides'] as $slideIndex => $slide) {
@@ -95,14 +100,14 @@ public function removePopupPdf($cardIndex, $pdfIndex)
 
             if ($this->editingSectionId) {
                 //  update
-                pagesection::where('ps_id', $this->editingSectionId)->update([
+                PageSection::where('ps_id', $this->editingSectionId)->update([
                     'section_content' => $this->content,
                 ]);
 
                 session()->flash('success', 'Section updated successfully');
             } else {
                 // create
-                pagesection::create([
+                PageSection::create([
                     'page_id' => $this->page_id,
                     'section_key' => $this->section_key,
                     'section_content' => $this->content,
@@ -118,15 +123,15 @@ public function removePopupPdf($cardIndex, $pdfIndex)
 
             // Refresh list (event based)
             $this->dispatch('refreshSectionsList');
-        }
+    }
 
-        public function resetForm()
-        {
+    public function resetForm()
+    {
             $this->section_key = null;
             $this->schema = [];
             $this->content = [];
             $this->editingSectionId = null;
-        }
+    }
 
      public function openForm()
     {
@@ -149,7 +154,7 @@ public function removePopupPdf($cardIndex, $pdfIndex)
         #[On('editSectionRequested')]
         public function loadSectionForEdit($sectionId)
         {
-            $section = pagesection::findOrFail($sectionId);
+            $section = PageSection::findOrFail($sectionId);
 
             $this->editingSectionId = $section->ps_id;
             $this->section_key = $section->section_key;
@@ -167,6 +172,17 @@ public function removePopupPdf($cardIndex, $pdfIndex)
             }
              $this->showForm = true;
         }
+
+    public function removeRepeatableItem($group, $index)
+    {
+        if (isset($this->content[$group][$index])) {
+            unset($this->content[$group][$index]);
+
+            // Re-index array
+            $this->content[$group] = array_values($this->content[$group]);
+        }
+    }
+
 
 
 
