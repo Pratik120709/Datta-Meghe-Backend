@@ -119,16 +119,27 @@
                                         @endif
 
                                         {{-- EDITOR (QUILL) --}}
-                                        @if ($field['type'] === 'editor')
-                                            <label class="form-label">{{ $field['label'] ?? '' }}</label>
+@if ($field['type'] === 'editor')
+    <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
-                                            <div class="mb-3">
-                                                <div id="editor-{{ $block['group'] }}-{{ $index }}" style="height:150px;"></div>
-                                                <!-- Hidden input to store editor content for form submission -->
-                                                <input type="hidden" name="{{ $block['group'] }}[{{ $index }}][{{ $field['name'] }}]"
-                                                    id="input-{{ $block['group'] }}-{{ $index }}">
-                                            </div>
-                                        @endif
+    <div wire:ignore>
+        <input
+            type="hidden"
+            id="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
+            data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
+        >
+
+        <trix-editor
+            input="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
+        ></trix-editor>
+    </div>
+@endif
+
+
+
+
+
+
 
                                         {{-- SELECT --}}
                                         @if ($field['type'] === 'select')
@@ -211,22 +222,26 @@
                                 @endif
 
                                 {{-- EDITOR (QUILL) --}}
-                                @if ($field['type'] === 'editor')
-                                    <label class="form-label">{{ $field['label'] ?? '' }}</label>
+@if ($field['type'] === 'editor')
+    <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
-                                    <div
-                                        x-data="quillEditor(@entangle('content.' . $block['group'] . '.0.' . $field['name']))"
-                                        x-init="initOnce()"
-                                        wire:ignore
-                                        class="mb-3"
-                                    >
-                                        <div x-ref="editor" style="height:150px;"></div>
-                                        <!-- Hidden input for form submission -->
-                                        <input type="hidden"
-                                            wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
-                                            x-model="model">
-                                    </div>
-                                @endif
+    <div wire:ignore>
+        <input
+            type="hidden"
+            id="trix-{{ $block['group'] }}-{{ $field['name'] }}"
+            data-path="content.{{ $block['group'] }}.{{ $field['name'] }}"
+        >
+
+        <trix-editor
+            input="trix-{{ $block['group'] }}-{{ $field['name'] }}"
+        ></trix-editor>
+    </div>
+@endif
+
+
+
+
+
 
                                 {{-- SELECT --}}
                                 @if ($field['type'] === 'select')
@@ -310,8 +325,8 @@
 document.addEventListener('alpine:init', () => {
     Alpine.data('quillEditor', (model) => ({
         quill: null,
+        model: model,
         initialized: false,
-        model: model, // bind Livewire property
 
         initOnce() {
             if (this.initialized) return;
@@ -332,18 +347,33 @@ document.addEventListener('alpine:init', () => {
 
             // Livewire → Quill
             this.$watch('model', value => {
-                if (this.quill && value !== this.quill.root.innerHTML) {
-                    console.log(value);
-
+                if (value !== this.quill.root.innerHTML) {
                     this.quill.root.innerHTML = value || '';
                 }
             });
 
-            // Quill → Livewire + hidden input
+            // Quill → Livewire
             this.quill.on('text-change', () => {
                 this.model = this.quill.root.innerHTML;
             });
         }
     }));
 });
+
+
+
+
+document.addEventListener('trix-change', function (event) {
+
+    let editor = event.target;
+    let input  = document.getElementById(editor.getAttribute('input'));
+
+    if (!input) return;
+
+    let path  = input.dataset.path;
+    let value = editor.innerHTML;
+
+    @this.set(path, value);
+});
+
 </script>
