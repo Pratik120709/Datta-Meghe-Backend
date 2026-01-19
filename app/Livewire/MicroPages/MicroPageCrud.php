@@ -105,19 +105,25 @@ class MicroPageCrud extends Component
                 $this->content['main']['img'] = $path;
             }
 
-            MicroPage::updateOrCreate(
-                ['id' => $this->editingPageId],[
-            'page_section_id' => $this->page_section_id, // ⭐ SAFE
-            'cta_key'         => $this->cta_key,
-            'title'           => $this->title,
-            'slug'            => Str::slug($this->title),
-            'content'         => $this->content,
-            'status'          => 1
-        ]);
-         $this->reset(['slug', 'content', 'editingPageId']);
+           MicroPage::updateOrCreate(
+                    // ✅ WHERE CONDITION
+                    ['mp_id' => $this->editingPageId],
 
-            session()->flash('success', 'Micro Page Saved Successfully');
-            $this->loadMicroPages();
+                    // ✅ DATA
+                    [
+                        'page_section_id' => $this->page_section_id,
+                        'cta_key'         => $this->cta_key,   // single / multi button handle
+                        'title'           => $this->title,
+                        'slug'            => Str::slug($this->title),
+                        'content'         => $this->content,   // already array
+                        'status'          => 1
+                    ]
+                );
+                    // reset only AFTER save
+                $this->reset(['cta_key', 'title', 'content', 'editingPageId']);
+
+                session()->flash('success', 'Micro Page Saved Successfully');
+                $this->loadMicroPages();
         }
 
 
@@ -174,33 +180,33 @@ class MicroPageCrud extends Component
             return $buttons;
         }
 
-
-
-       public function editPage($id)
+        public function editPage($id)
         {
             $page = MicroPage::where('mp_id', $id)->firstOrFail();
 
-            $this->editingPageId = $page->mp_id;
-            $this->page_section_id = $page->page_section_id;
-            $this->cta_key = $page->cta_key;
-            $this->title = $page->title;
+            // 🔥 MOST IMPORTANT (EDIT MODE ON)
+            $this->editingPageId   = $page->mp_id;
 
+            // form fields fill
+            $this->page_section_id = $page->page_section_id;
+            $this->cta_key         = $page->cta_key;
+            $this->title           = $page->title;
+
+            // schema reload (very important)
             $this->loadSection();
 
-            $this->content = json_decode($page->content, true) ?? [];
-        }
+            // content (NO json_decode)
+            $this->content = $page->content ?? [];
 
+            // optional: UX helper
+            // $this->dispatch('scrollToTop');
+        }
 
         public function deletePage($id)
         {
             MicroPage::where('mp_id', $id)->delete();
             $this->loadMicroPages();
         }
-
-
-
-
-
 
         public function resetForm()
         {

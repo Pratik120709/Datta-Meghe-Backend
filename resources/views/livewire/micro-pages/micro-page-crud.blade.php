@@ -185,6 +185,7 @@
                         <tr>
                             <th>#</th>
                             <th>Title</th>
+                             <th>Button</th>
                             <th>Section</th>
                             <th>Status</th>
                             <th width="180">Actions</th>
@@ -195,16 +196,20 @@
                             <tr>
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $page->title }}</td>
-                                <td></td>
+                                <td>{{ $page->cta_key }}</td>
                                 <td>
                                     <span class="badge bg-{{ $page->status ? 'success' : 'secondary' }}">
                                         {{ $page->status ? 'Active' : 'Inactive' }}
                                     </span>
                                 </td>
                                 <td>
-                                    <button class="btn btn-sm btn-primary" wire:click="editPage({{ $page->mp_id }})">
-                                        Edit
-                                    </button>
+                                   <button
+                                    type="button"
+                                    class="btn btn-sm btn-primary"
+                                    wire:click="editPage({{ $page->mp_id }})">
+                                    Edit
+                                </button>
+
 
                                     <button class="btn btn-sm btn-danger" wire:click="deletePage({{ $page->mp_id }})"
                                         onclick="confirm('Are you sure?') || event.stopImmediatePropagation()">
