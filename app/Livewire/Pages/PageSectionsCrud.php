@@ -78,7 +78,7 @@ public function removePopupPdf($cardIndex, $pdfIndex)
 
 
         public function saveSection()
-        {
+        {dd($this->content);
 
             if (!empty($this->content['slides'])) {
                 foreach ($this->content['slides'] as $slideIndex => $slide) {
