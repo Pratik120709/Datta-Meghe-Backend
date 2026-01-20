@@ -240,7 +240,7 @@
                                             input="trix-{{ $block['group'] }}-{{ $field['name'] }}"></trix-editor>
                                     </div>
                                 @endif --}}
-                                @if ($field['type'] === 'editor')
+                               @if ($field['type'] === 'editor')
     <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
     <div wire:ignore>
@@ -254,6 +254,7 @@
         </trix-editor>
     </div>
 @endif
+
 
 
 
@@ -279,6 +280,7 @@
 
                                 {{-- IMAGE --}}
                                 @if ($field['type'] === 'image')
+
                                     @if ($field['type'] === 'repeater' && $field['name'] === 'slides')
                                         @foreach ($content['slides'] ?? [] as $index => $slide)
                                             <input type="file"
@@ -406,6 +408,17 @@
     });
 </script>
 
+{{-- Save data --}}
+<script>
+document.addEventListener('trix-change', function (event) {
+    let path = event.target.getAttribute('data-path');
+
+    if (path) {
+        @this.set(path, event.target.innerHTML);
+    }
+});
+</script>
+
 <script>
 document.addEventListener("trix-initialize", function (event) {
     let editor = event.target;
@@ -417,4 +430,5 @@ document.addEventListener("trix-initialize", function (event) {
     }
 });
 </script>
+
 

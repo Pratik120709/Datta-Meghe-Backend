@@ -187,9 +187,6 @@ class PageSectionsCrud extends Component
             }
         }
 
-
-
-
             if ($this->editingSectionId) {
                 //  update
                 PageSection::where('ps_id', $this->editingSectionId)->update([

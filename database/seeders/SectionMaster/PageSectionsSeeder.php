@@ -284,27 +284,6 @@ class PageSectionsSeeder extends Seeder
                             ]
                         ]
                     ],
-
-                    // =========================
-                    // FUNDED PROJECTS (Layout 3)
-                    // =========================
-                    // [
-                    //     "group" => "funded_projects",
-                    //     "repeatable" => true,
-                    //     "fields" => [
-                    //         [
-                    //             "type" => "text",
-                    //             "name" => "amount",
-                    //             "label" => "Funding Amount"
-                    //         ],
-                    //         [
-                    //             "type" => "text",
-                    //             "name" => "title",
-                    //             "label" => "Project Title"
-                    //         ]
-                    //     ]
-                    // ],
-
                     // =========================
                     // VIEW MORE / POPUP ACCORDION
                     // =========================
@@ -369,7 +348,7 @@ class PageSectionsSeeder extends Seeder
                     ],
 
                     [
-                        "group" => "dimensions",
+                        "group" => "main",
                         "repeatable" => true,
                         "fields" => [
                             [
