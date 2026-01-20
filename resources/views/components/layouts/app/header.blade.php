@@ -145,9 +145,9 @@
     <link href="{{ asset('assets/libs/quill/quill.snow.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/libs/quill/quill.bubble.css') }}" rel="stylesheet" type="text/css" /> --}}
 
-    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    {{-- <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet"> --}}
 
-
+<link rel="stylesheet" href="https://unpkg.com/trix@2.0.0/dist/trix.css">
     @livewireStyles
 </head>
 
@@ -336,7 +336,10 @@
 
         <!-- Quill Demo Js -->
         {{-- <script src="{{ asset('assets/js/pages/quilljs.init.js') }}"></script> --}}
-        <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+        {{-- <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script> --}}
+        <script src="https://unpkg.com/trix@2.0.0/dist/trix.umd.min.js"></script>
+
+
         @livewireScripts
     </body>
 

@@ -45,7 +45,7 @@
         </div>
 
         {{-- RIGHT DRAWER --}}
-        <div class="position-fixed top-0 end-0 bg-white shadow" style="width:420px; height:100vh; z-index:1050">
+        <div class="position-fixed top-0 end-0 bg-white shadow" style="width:800px; height:100vh; z-index:1050">
 
             {{-- HEADER --}}
             <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
@@ -73,6 +73,10 @@
                 @if (is_array($schema) && count($schema))
 
                     @foreach ($schema as $block)
+                        @php
+                            $group = $block['group'];
+                        @endphp
+
                         @if (!isset($block['group'], $block['fields']))
                             @continue
                         @endif
@@ -89,6 +93,13 @@
                                 <div class="border p-3 mb-3 rounded">
 
                                     <strong>Item {{ $index + 1 }}</strong>
+                                    {{-- DELETE BUTTON --}}
+                                    @if (count($rows) > 1)
+                                        <button type="button" class="btn btn-sm float-end"
+                                            wire:click="removeRepeatableItem('{{ $block['group'] }}', {{ $index }})">
+                                            ✕
+                                        </button>
+                                    @endif
 
 
                                     @foreach ($block['fields'] as $field)
@@ -103,18 +114,34 @@
                                                 placeholder="{{ $field['label'] ?? '' }}">
                                         @endif
 
+                                        {{-- EDITOR (QUILL) --}}
+                                        @if ($field['type'] === 'editor')
+                                            <label class="form-label">{{ $field['label'] ?? '' }}</label>
+
+                                            <div wire:ignore>
+                                                <input type="hidden"
+                                                    id="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
+                                                    value="{{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}">
+
+                                                <trix-editor
+                                                    input="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
+                                                    data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                                </trix-editor>
+                                            </div>
+                                        @endif
+
+
+
                                         {{-- QUILL TEXTAREA --}}
                                         @if ($field['type'] === 'textarea')
-                                            {{-- <label class="form-label">{{ $field['label'] ?? '' }}</label>
-
-                                            <div x-data="quillEditor(@entangle('content.' . $block['group'] . '.' . $index . '.' . $field['name']))" x-init="initOnce()" wire:ignore
-                                                class="mb-3">
-                                                <div x-ref="editor" style="height:150px;"></div>
-                                            </div> --}}
                                             <input type="textarea" class="form-control mb-2"
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
                                                 placeholder="{{ $field['label'] ?? '' }}">
                                         @endif
+
+
+
+
 
                                         {{-- SELECT --}}
                                         @if ($field['type'] === 'select')
@@ -130,14 +157,32 @@
 
                                         {{-- IMAGE --}}
                                         @if ($field['type'] === 'image')
-                                            <input type="file" class="form-control mb-2"
-                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                            {{-- IMAGE PREVIEW --}}
+                                            @if (isset($row[$field['name']]))
+                                                {{-- NEW UPLOAD --}}
+                                                @if ($row[$field['name']] instanceof \Livewire\TemporaryUploadedFile)
+                                                    <img src="{{ $row[$field['name']]->temporaryUrl() }}"
+                                                        width="100" class="mb-2">
+
+                                                    {{-- EXISTING IMAGE --}}
+                                                @elseif (is_string($row[$field['name']]))
+                                                    <img src="{{ asset('storage/' . $row[$field['name']]) }}"
+                                                        width="100" class="mb-2">
+                                                @endif
+                                            @endif
+
+                                            {{-- FILE INPUT --}}
+                                            <input type="file"
+                                                wire:model.defer="content.{{ $group }}.{{ $index }}.{{ $field['name'] }}"
+                                                accept="image/*">
                                         @endif
+
+
 
                                         {{-- COLOR PICKER --}}
                                         @if ($field['type'] === 'color')
                                             <div class="mb-2">
-                                                <label class="form-label">{{ $field['label'] }}</label>
+                                                <label class="form-label">{{ $field['label'] ?? '' }}</label>
                                                 <input type="color" class="form-control form-control-color"
                                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                             </div>
@@ -169,8 +214,6 @@
                                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                             </div>
                                         @endif
-
-                                        
                                     @endforeach
 
                                 </div>
@@ -195,18 +238,31 @@
                                         placeholder="{{ $field['label'] ?? '' }}">
                                 @endif
 
-                                {{-- QUILL TEXTAREA --}}
-                                @if ($field['type'] === 'textarea')
-                                 <input type="textarea" class="form-control mb-2"
-                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
-                                        placeholder="{{ $field['label'] ?? '' }}">
-                                    {{-- <label class="form-label">{{ $field['label'] ?? '' }}</label>
+                                {{-- EDITOR (QUILL) --}}
+                                @if ($field['type'] === 'editor')
+                                    <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
+                                    <div wire:ignore>
+                                        <input type="hidden" id="trix-{{ $block['group'] }}-{{ $field['name'] }}"
+                                            value="{{ data_get($content, $block['group'] . '.' . $field['name']) }}">
 
-                                    <div x-ref="editor" style="height:150px;"></div> --}}
+                                        <trix-editor input="trix-{{ $block['group'] }}-{{ $field['name'] }}"
+                                            data-path="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                        </trix-editor>
+                                    </div>
                                 @endif
 
-                                
+
+
+
+                                {{-- QUILL TEXTAREA --}}
+                                @if ($field['type'] === 'textarea')
+                                    <input type="textarea" class="form-control mb-2"
+                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
+                                        placeholder="{{ $field['label'] ?? '' }}">
+                                @endif
+
+
 
                                 {{-- SELECT --}}
                                 @if ($field['type'] === 'select')
@@ -221,16 +277,29 @@
 
                                 {{-- IMAGE --}}
                                 @if ($field['type'] === 'image')
-                                    <input type="file" class="form-control mb-2"
-                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                    @if (isset($content[$group][$field['name']]))
+                                        @if ($content[$group][$field['name']] instanceof \Livewire\TemporaryUploadedFile)
+                                            <img src="{{ $content[$group][$field['name']]->temporaryUrl() }}"
+                                                width="120">
+                                        @elseif (is_string($content[$group][$field['name']]))
+                                            <img src="{{ asset('storage/' . $content[$group][$field['name']]) }}"
+                                                width="120">
+                                        @endif
+                                    @endif
+
+                                    <input type="file"
+                                        wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
+                                        accept="image/*">
                                 @endif
+
+
 
                                 {{-- COLOR PICKER --}}
                                 @if ($field['type'] === 'color')
                                     <div class="mb-2">
-                                        <label class="form-label">{{ $field['label'] }}</label>
+                                        <label class="form-label">{{ $field['label'] ?? '' }}</label>
                                         <input type="color" class="form-control form-control-color"
-                                            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                            wire:model="content.{{ $block['group'] }}.0.{{ $field['name'] }}">
                                     </div>
                                 @endif
 
@@ -238,7 +307,7 @@
                                 @if ($field['type'] === 'checkbox')
                                     <div class="form-check mb-2">
                                         <input type="checkbox" class="form-check-input"
-                                            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
+                                            wire:model="content.{{ $block['group'] }}.0.{{ $field['name'] }}"
                                             value="1">
                                         <label class="form-check-label">
                                             {{ $field['label'] ?? ucfirst($field['name']) }}
@@ -246,11 +315,13 @@
                                     </div>
                                 @endif
 
+                                {{-- dates --}}
                                 @if ($field['type'] === 'date')
                                     <input type="date" class="form-control mb-2"
                                         wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
                                 @endif
 
+                                {{-- pdf files --}}
                                 @if ($field['type'] === 'file')
                                     <div class="mb-2">
                                         <label class="form-label">{{ $field['label'] }}</label>
@@ -276,10 +347,13 @@
     @endif
 
 </div>
-{{-- <script>
+
+{{-- ================= QUILL EDITOR ALPINE JS ================= --}}
+<script>
     document.addEventListener('alpine:init', () => {
         Alpine.data('quillEditor', (model) => ({
             quill: null,
+            model: model,
             initialized: false,
 
             initOnce() {
@@ -305,16 +379,55 @@
 
                 // Livewire → Quill
                 this.$watch('model', value => {
-                    if (this.quill && value !== this.quill.root.innerHTML) {
+                    if (value !== this.quill.root.innerHTML) {
                         this.quill.root.innerHTML = value || '';
                     }
                 });
 
                 // Quill → Livewire
                 this.quill.on('text-change', () => {
-                    model = this.quill.root.innerHTML;
+                    this.model = this.quill.root.innerHTML;
                 });
             }
         }));
     });
-</script> --}}
+
+
+
+
+    document.addEventListener('trix-change', function(event) {
+
+        let editor = event.target;
+        let input = document.getElementById(editor.getAttribute('input'));
+
+        if (!input) return;
+
+        let path = input.dataset.path;
+        let value = editor.innerHTML;
+
+        @this.set(path, value);
+    });
+</script>
+
+{{-- Save data --}}
+<script>
+    document.addEventListener('trix-change', function(event) {
+        let path = event.target.getAttribute('data-path');
+
+        if (path) {
+            @this.set(path, event.target.innerHTML);
+        }
+    });
+</script>
+
+<script>
+    document.addEventListener("trix-initialize", function(event) {
+        let editor = event.target;
+        let inputId = editor.getAttribute("input");
+        let hiddenInput = document.getElementById(inputId);
+
+        if (hiddenInput && hiddenInput.value) {
+            editor.editor.loadHTML(hiddenInput.value);
+        }
+    });
+</script>

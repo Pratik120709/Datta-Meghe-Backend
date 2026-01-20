@@ -4,7 +4,7 @@
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
-
+{{-- {{ dd(session()->all()) }} --}}
         <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
             @csrf
             <!-- Name -->
@@ -59,6 +59,7 @@
                 </label>
                 <select
                     id="selectField"
+                     name="user_role"
                     wire:model="selectedOption"
                     class="form-select block w-full rounded-md border border-zinc-300 bg-white dark:bg-zinc-800 dark:border-zinc-600 text-zinc-900 dark:text-zinc-200 shadow-sm focus:ring-1 focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
                     required

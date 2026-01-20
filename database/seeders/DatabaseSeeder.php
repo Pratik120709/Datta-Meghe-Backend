@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Database\Seeders\SectionMaster\PageSectionsSeeder;
 use Database\Seeders\SectionMaster\MicroPageSectionsSeeder;
+use Database\Seeders\SectionMaster\NonInstituteSectionSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             PageSectionsSeeder::class,
             MicroPageSectionsSeeder::class,
+            NonInstituteSectionSeeder::class,
         ]);
 
         User::firstOrCreate(

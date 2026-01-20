@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\pagesection;
+use App\Models\PageSection;
 use Illuminate\Database\Eloquent\Model;
 
 class Page extends Model
@@ -21,6 +21,6 @@ class Page extends Model
 
      public function sections()
     {
-        return $this->hasMany(pagesection::class, 'page_id');
+        return $this->hasMany(PageSection::class, 'page_id');
     }
 }

@@ -2,17 +2,18 @@
 
 namespace App\Models;
 
-use App\Models\pagesection;
+use App\Models\PageSection;
 use Illuminate\Database\Eloquent\Model;
 
 class MicroPage extends Model
 {
     protected $table = 'micro_pages';
-    protected $primaryKey = 'mp_id';   // ✅ VERY IMPORTANT
+    protected $primaryKey = 'mp_id';   
     public $incrementing = true;
 
     protected $fillable = [
         'page_section_id',
+        'cta_key',
         'title',
         'slug',
         'content',
@@ -25,6 +26,12 @@ class MicroPage extends Model
 
     public function pageSection()
     {
-        return $this->belongsTo(pagesection::class, 'page_section_id', 'ps_id');
+        return $this->belongsTo(PageSection::class, 'page_section_id', 'ps_id');
     }
+
+    public function microPages()
+    {
+        return $this->hasMany(MicroPage::class, 'page_section_id');
+    }
+
 }
