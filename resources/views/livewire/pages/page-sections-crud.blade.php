@@ -45,7 +45,7 @@
         </div>
 
         {{-- RIGHT DRAWER --}}
-        <div class="position-fixed top-0 end-0 bg-white shadow" style="width:420px; height:100vh; z-index:1050">
+        <div class="position-fixed top-0 end-0 bg-white shadow" style="width:800px; height:100vh; z-index:1050">
 
             {{-- HEADER --}}
             <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
@@ -73,6 +73,10 @@
                 @if (is_array($schema) && count($schema))
 
                     @foreach ($schema as $block)
+                        @php
+                            $group = $block['group'];
+                        @endphp
+
                         @if (!isset($block['group'], $block['fields']))
                             @continue
                         @endif
@@ -111,32 +115,20 @@
                                         @endif
 
                                         {{-- EDITOR (QUILL) --}}
-                                        {{-- @if ($field['type'] === 'editor')
+                                        @if ($field['type'] === 'editor')
                                             <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
                                             <div wire:ignore>
                                                 <input type="hidden"
                                                     id="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
-                                                    data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                                    value="{{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}">
 
                                                 <trix-editor
-                                                    input="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"></trix-editor>
+                                                    input="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
+                                                    data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                                </trix-editor>
                                             </div>
-                                        @endif --}}
-                                        @if ($field['type'] === 'editor')
-    <label class="form-label">{{ $field['label'] ?? '' }}</label>
-
-    <div wire:ignore>
-        <input type="hidden"
-            id="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
-            value="{{ data_get($content, $block['group'].'.'.$index.'.'.$field['name']) }}">
-
-        <trix-editor
-            input="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
-            data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-        </trix-editor>
-    </div>
-@endif
+                                        @endif
 
 
 
@@ -165,9 +157,27 @@
 
                                         {{-- IMAGE --}}
                                         @if ($field['type'] === 'image')
-                                            <input type="file" class="form-control mb-2"
-                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                            {{-- IMAGE PREVIEW --}}
+                                            @if (isset($row[$field['name']]))
+                                                {{-- NEW UPLOAD --}}
+                                                @if ($row[$field['name']] instanceof \Livewire\TemporaryUploadedFile)
+                                                    <img src="{{ $row[$field['name']]->temporaryUrl() }}"
+                                                        width="100" class="mb-2">
+
+                                                    {{-- EXISTING IMAGE --}}
+                                                @elseif (is_string($row[$field['name']]))
+                                                    <img src="{{ asset('storage/' . $row[$field['name']]) }}"
+                                                        width="100" class="mb-2">
+                                                @endif
+                                            @endif
+
+                                            {{-- FILE INPUT --}}
+                                            <input type="file"
+                                                wire:model.defer="content.{{ $group }}.{{ $index }}.{{ $field['name'] }}"
+                                                accept="image/*">
                                         @endif
+
+
 
                                         {{-- COLOR PICKER --}}
                                         @if ($field['type'] === 'color')
@@ -229,31 +239,18 @@
                                 @endif
 
                                 {{-- EDITOR (QUILL) --}}
-                                {{-- @if ($field['type'] === 'editor')
+                                @if ($field['type'] === 'editor')
                                     <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
                                     <div wire:ignore>
                                         <input type="hidden" id="trix-{{ $block['group'] }}-{{ $field['name'] }}"
+                                            value="{{ data_get($content, $block['group'] . '.' . $field['name']) }}">
+
+                                        <trix-editor input="trix-{{ $block['group'] }}-{{ $field['name'] }}"
                                             data-path="content.{{ $block['group'] }}.{{ $field['name'] }}">
-
-                                        <trix-editor
-                                            input="trix-{{ $block['group'] }}-{{ $field['name'] }}"></trix-editor>
+                                        </trix-editor>
                                     </div>
-                                @endif --}}
-                               @if ($field['type'] === 'editor')
-    <label class="form-label">{{ $field['label'] ?? '' }}</label>
-
-    <div wire:ignore>
-        <input type="hidden"
-            id="trix-{{ $block['group'] }}-{{ $field['name'] }}"
-            value="{{ data_get($content, $block['group'].'.'.$field['name']) }}">
-
-        <trix-editor
-            input="trix-{{ $block['group'] }}-{{ $field['name'] }}"
-            data-path="content.{{ $block['group'] }}.{{ $field['name'] }}">
-        </trix-editor>
-    </div>
-@endif
+                                @endif
 
 
 
@@ -280,18 +277,22 @@
 
                                 {{-- IMAGE --}}
                                 @if ($field['type'] === 'image')
-
-                                    @if ($field['type'] === 'repeater' && $field['name'] === 'slides')
-                                        @foreach ($content['slides'] ?? [] as $index => $slide)
-                                            <input type="file"
-                                                wire:model.defer="content.slides.{{ $index }}.img"
-                                                accept="image/*">
-                                        @endforeach
-                                    @elseif($field['type'] === 'image')
-                                        <input type="file" wire:model.defer="content.{{ $field['name'] }}"
-                                            accept="image/*">
+                                    @if (isset($content[$group][$field['name']]))
+                                        @if ($content[$group][$field['name']] instanceof \Livewire\TemporaryUploadedFile)
+                                            <img src="{{ $content[$group][$field['name']]->temporaryUrl() }}"
+                                                width="120">
+                                        @elseif (is_string($content[$group][$field['name']]))
+                                            <img src="{{ asset('storage/' . $content[$group][$field['name']]) }}"
+                                                width="120">
+                                        @endif
                                     @endif
+
+                                    <input type="file"
+                                        wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
+                                        accept="image/*">
                                 @endif
+
+
 
                                 {{-- COLOR PICKER --}}
                                 @if ($field['type'] === 'color')
@@ -410,25 +411,23 @@
 
 {{-- Save data --}}
 <script>
-document.addEventListener('trix-change', function (event) {
-    let path = event.target.getAttribute('data-path');
+    document.addEventListener('trix-change', function(event) {
+        let path = event.target.getAttribute('data-path');
 
-    if (path) {
-        @this.set(path, event.target.innerHTML);
-    }
-});
+        if (path) {
+            @this.set(path, event.target.innerHTML);
+        }
+    });
 </script>
 
 <script>
-document.addEventListener("trix-initialize", function (event) {
-    let editor = event.target;
-    let inputId = editor.getAttribute("input");
-    let hiddenInput = document.getElementById(inputId);
+    document.addEventListener("trix-initialize", function(event) {
+        let editor = event.target;
+        let inputId = editor.getAttribute("input");
+        let hiddenInput = document.getElementById(inputId);
 
-    if (hiddenInput && hiddenInput.value) {
-        editor.editor.loadHTML(hiddenInput.value);
-    }
-});
+        if (hiddenInput && hiddenInput.value) {
+            editor.editor.loadHTML(hiddenInput.value);
+        }
+    });
 </script>
-
-
