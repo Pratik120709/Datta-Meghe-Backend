@@ -348,7 +348,7 @@ class PageSectionsSeeder extends Seeder
                     ],
 
                     [
-                        "group" => "main",
+                        "group" => "dimensions",
                         "repeatable" => true,
                         "fields" => [
                             [

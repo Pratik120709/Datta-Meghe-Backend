@@ -79,7 +79,24 @@ class PageSectionsCrud extends Component
             array_values($this->content['cards'][$cardIndex]['popup_pdfs']);
     }
 
-    // section multi button key manage
+    // CREATE A UNIVERSAL IMAGE HANDLER
+    private function handleImagesRecursively(array &$data, $folder = 'sections')
+    {
+        foreach ($data as $key => &$value) {
+
+            // CASE 1: Direct image
+            if ($value instanceof TemporaryUploadedFile) {
+
+                $value = $value->store($folder, 'public');
+            }
+
+            // CASE 2: Nested array (repeatable / group)
+            elseif (is_array($value)) {
+
+                $this->handleImagesRecursively($value, $folder);
+            }
+        }
+    }
 
 
 
@@ -189,6 +206,7 @@ class PageSectionsCrud extends Component
 
             if ($this->editingSectionId) {
                 //  update
+                $this->handleImagesRecursively($this->content);
                 PageSection::where('ps_id', $this->editingSectionId)->update([
                     'section_content' => $this->content,
                 ]);
@@ -196,6 +214,7 @@ class PageSectionsCrud extends Component
                 session()->flash('success', 'Section updated successfully');
             } else {
                 // create
+                $this->handleImagesRecursively($this->content);
                 PageSection::create([
                     'page_id' => $this->page_id,
                     'section_key' => $this->section_key,
