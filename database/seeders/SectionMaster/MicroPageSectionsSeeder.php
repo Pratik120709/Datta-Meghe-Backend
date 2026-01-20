@@ -54,67 +54,77 @@ class MicroPageSectionsSeeder extends Seeder
         
         // multi micro-pages 
         SectionMaster::updateOrCreate(
-    ['section_key' => 'micro_content_section'],
-    [
-        'section_name' => 'micro – Content Flow (Excel Table)',
-        'form_schema' => json_encode([
-
+            ['section_key' => 'micro_content_section'],
             [
-                "group" => "content_blocks",
-                "repeatable" => true,
-                "label" => "Content Blocks",
-                "fields" => [
+                'section_name' => 'micro – Content Flow (Excel Table)',
+                'form_schema' => json_encode([
 
-                    // BLOCK TYPE
                     [
-                        "type" => "select",
-                        "name" => "type",
-                        "label" => "Block Type",
-                        "options" => [
-                            "heading",
-                            "paragraph",
-                            "table_excel"
-                        ]
-                    ],
+                        "group" => "content_blocks",
+                        "repeatable" => true,
+                        "label" => "Content Blocks",
+                        "fields" => [
 
-                    // HEADING
-                    [
-                        "type" => "text",
-                        "name" => "heading_value",
-                        "label" => "Heading Text",
-                        "show_if" => [
-                            "type" => "heading"
-                        ]
-                    ],
+                            // BLOCK TYPE
+                            [
+                                "type" => "select",
+                                "name" => "type",
+                                "label" => "Block Type",
+                                "options" => [
+                                    "heading",
+                                    "paragraph",
+                                    "table_excel"
+                                ]
+                            ],
 
-                    // PARAGRAPH
-                    [
-                        "type" => "textarea",
-                        "name" => "paragraph_value",
-                        "label" => "Paragraph Content (HTML allowed)",
-                        "show_if" => [
-                            "type" => "paragraph"
-                        ]
-                    ],
+                            // HEADING
+                            [
+                                "type" => "text",
+                                "name" => "heading_value",
+                                "label" => "Heading Text",
+                                "show_if" => [
+                                    "type" => "heading"
+                                ]
+                            ],
 
-                    // TABLE (EXCEL)
-                    [
-                        "type" => "file",
-                        "name" => "excel_file",
-                        "label" => "Upload Excel File (for Table)",
-                        "accept" => ".xlsx,.xls",
-                        "show_if" => [
-                            "type" => "table_excel"
+                            // PARAGRAPH
+                            [
+                                "type" => "textarea",
+                                "name" => "paragraph_value",
+                                "label" => "Paragraph Content (HTML allowed)",
+                                "show_if" => [
+                                    "type" => "paragraph"
+                                ]
+                            ],
+
+                             // img
+                            [
+                                "type" => "image",
+                                "name" => "img",
+                                "label" => "images",
+                                "show_if" => [
+                                    "type" => "image"
+                                ]
+                            ],
+
+                            // TABLE (EXCEL)
+                            [
+                                "type" => "file",
+                                "name" => "excel_file",
+                                "label" => "Upload Excel File (for Table)",
+                                "accept" => ".xlsx,.xls",
+                                "show_if" => [
+                                    "type" => "table_excel"
+                                ]
+                            ]
                         ]
                     ]
-                ]
-            ]
 
-        ]),
-       'view_file' => 'micro-pages.micro-content',
-        'status' => 1
-    ]
-);
+                ]),
+            'view_file' => 'micro-pages.micro-content',
+                'status' => 1
+            ]
+        );
 
 
 

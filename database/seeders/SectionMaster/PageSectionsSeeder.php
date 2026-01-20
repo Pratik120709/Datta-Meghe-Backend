@@ -88,7 +88,7 @@ class PageSectionsSeeder extends Seeder
         );
 
         // why choose us 
-       SectionMaster::updateOrCreate(
+        SectionMaster::updateOrCreate(
             ['section_key' => 'why_choose_jnmc'],
             [
                 'section_name' => 'Why Choose Section',
@@ -118,7 +118,7 @@ class PageSectionsSeeder extends Seeder
                                 "label" => "Title Color"
                             ],
                             [
-                                "type" => "textarea",
+                                "type" => "editor",
                                 "name" => "desc",
                                 "label" => "Card Description"
                             ],
@@ -269,8 +269,7 @@ class PageSectionsSeeder extends Seeder
                         "repeatable" => true,
                         "fields" => [
                             [
-                                "type" => "image",
-                                "name" => "icon",
+                                "type"=>"image","name"=>"img",
                                 "label" => "Icon"
                             ],
                             [
@@ -384,8 +383,7 @@ class PageSectionsSeeder extends Seeder
                                 "label" => "Item Description"
                             ],
                             [
-                                "type" => "image",
-                                "name" => "image",
+                                "type"=>"image","name"=>"img",
                                 "label" => "Item Image"
                             ]
                         ]

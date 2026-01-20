@@ -40,16 +40,12 @@
     @if ($showForm)
 
         {{-- OVERLAY --}}
-        <div
-            class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
-            style="z-index:1040"
+        <div class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50" style="z-index:1040"
             wire:click="closeForm">
         </div>
 
         {{-- RIGHT DRAWER --}}
-        <div
-            class="position-fixed top-0 end-0 bg-white shadow"
-            style="width:420px; height:100vh; z-index:1050">
+        <div class="position-fixed top-0 end-0 bg-white shadow" style="width:420px; height:100vh; z-index:1050">
 
             {{-- HEADER --}}
             <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
@@ -77,7 +73,6 @@
                 @if (is_array($schema) && count($schema))
 
                     @foreach ($schema as $block)
-
                         @if (!isset($block['group'], $block['fields']))
                             @continue
                         @endif
@@ -86,13 +81,11 @@
 
                         {{-- ================= REPEATABLE GROUP ================= --}}
                         @if (!empty($block['repeatable']))
-
                             @php
                                 $rows = $content[$block['group']] ?? [[]];
                             @endphp
 
                             @foreach ($rows as $index => $row)
-
                                 <div class="border p-3 mb-3 rounded">
 
                                     <strong>Item {{ $index + 1 }}</strong>
@@ -106,7 +99,6 @@
 
 
                                     @foreach ($block['fields'] as $field)
-
                                         @if (!isset($field['type'], $field['name']))
                                             @continue
                                         @endif
@@ -115,27 +107,45 @@
                                         @if ($field['type'] === 'text')
                                             <input type="text" class="form-control mb-2"
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
-                                                placeholder="{{ $field['label'] ?? '' }}" >
+                                                placeholder="{{ $field['label'] ?? '' }}">
                                         @endif
 
                                         {{-- EDITOR (QUILL) --}}
-@if ($field['type'] === 'editor')
+                                        {{-- @if ($field['type'] === 'editor')
+                                            <label class="form-label">{{ $field['label'] ?? '' }}</label>
+
+                                            <div wire:ignore>
+                                                <input type="hidden"
+                                                    id="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
+                                                    data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+
+                                                <trix-editor
+                                                    input="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"></trix-editor>
+                                            </div>
+                                        @endif --}}
+                                        @if ($field['type'] === 'editor')
     <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
     <div wire:ignore>
-        <input
-            type="hidden"
+        <input type="hidden"
             id="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
-            data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
-        >
+            value="{{ data_get($content, $block['group'].'.'.$index.'.'.$field['name']) }}">
 
         <trix-editor
             input="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
-        ></trix-editor>
+            data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+        </trix-editor>
     </div>
 @endif
 
 
+
+                                        {{-- QUILL TEXTAREA --}}
+                                        @if ($field['type'] === 'textarea')
+                                            <input type="textarea" class="form-control mb-2"
+                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
+                                                placeholder="{{ $field['label'] ?? '' }}">
+                                        @endif
 
 
 
@@ -147,7 +157,8 @@
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                                 <option value="">-- Select --</option>
                                                 @foreach ($field['options'] ?? [] as $option)
-                                                    <option value="{{ $option }}">{{ ucfirst($option) }}</option>
+                                                    <option value="{{ $option }}">{{ ucfirst($option) }}
+                                                    </option>
                                                 @endforeach
                                             </select>
                                         @endif
@@ -196,20 +207,16 @@
                                     @endforeach
 
                                 </div>
-
                             @endforeach
 
-                            <button type="button"
-                                class="btn btn-sm btn-outline-primary"
+                            <button type="button" class="btn btn-sm btn-outline-primary"
                                 wire:click="addRepeatableItem('{{ $block['group'] }}')">
                                 + Add {{ ucfirst($block['group']) }}
                             </button>
 
-                        {{-- ================= NORMAL GROUP ================= --}}
+                            {{-- ================= NORMAL GROUP ================= --}}
                         @else
-
                             @foreach ($block['fields'] as $field)
-
                                 @if (!isset($field['type'], $field['name']))
                                     @continue
                                 @endif
@@ -222,24 +229,40 @@
                                 @endif
 
                                 {{-- EDITOR (QUILL) --}}
-@if ($field['type'] === 'editor')
+                                {{-- @if ($field['type'] === 'editor')
+                                    <label class="form-label">{{ $field['label'] ?? '' }}</label>
+
+                                    <div wire:ignore>
+                                        <input type="hidden" id="trix-{{ $block['group'] }}-{{ $field['name'] }}"
+                                            data-path="content.{{ $block['group'] }}.{{ $field['name'] }}">
+
+                                        <trix-editor
+                                            input="trix-{{ $block['group'] }}-{{ $field['name'] }}"></trix-editor>
+                                    </div>
+                                @endif --}}
+                                @if ($field['type'] === 'editor')
     <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
     <div wire:ignore>
-        <input
-            type="hidden"
+        <input type="hidden"
             id="trix-{{ $block['group'] }}-{{ $field['name'] }}"
-            data-path="content.{{ $block['group'] }}.{{ $field['name'] }}"
-        >
+            value="{{ data_get($content, $block['group'].'.'.$field['name']) }}">
 
         <trix-editor
             input="trix-{{ $block['group'] }}-{{ $field['name'] }}"
-        ></trix-editor>
+            data-path="content.{{ $block['group'] }}.{{ $field['name'] }}">
+        </trix-editor>
     </div>
 @endif
 
 
 
+                                {{-- QUILL TEXTAREA --}}
+                                @if ($field['type'] === 'textarea')
+                                    <input type="textarea" class="form-control mb-2"
+                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
+                                        placeholder="{{ $field['label'] ?? '' }}">
+                                @endif
 
 
 
@@ -256,8 +279,16 @@
 
                                 {{-- IMAGE --}}
                                 @if ($field['type'] === 'image')
-                                    <input type="file" class="form-control mb-2"
-                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+                                    @if ($field['type'] === 'repeater' && $field['name'] === 'slides')
+                                        @foreach ($content['slides'] ?? [] as $index => $slide)
+                                            <input type="file"
+                                                wire:model.defer="content.slides.{{ $index }}.img"
+                                                accept="image/*">
+                                        @endforeach
+                                    @elseif($field['type'] === 'image')
+                                        <input type="file" wire:model.defer="content.{{ $field['name'] }}"
+                                            accept="image/*">
+                                    @endif
                                 @endif
 
                                 {{-- COLOR PICKER --}}
@@ -295,14 +326,8 @@
                                             wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
                                     </div>
                                 @endif
-
-
-
-
                             @endforeach
-
                         @endif
-
                     @endforeach
 
                 @endif
@@ -322,58 +347,74 @@
 
 {{-- ================= QUILL EDITOR ALPINE JS ================= --}}
 <script>
-document.addEventListener('alpine:init', () => {
-    Alpine.data('quillEditor', (model) => ({
-        quill: null,
-        model: model,
-        initialized: false,
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('quillEditor', (model) => ({
+            quill: null,
+            model: model,
+            initialized: false,
 
-        initOnce() {
-            if (this.initialized) return;
-            this.initialized = true;
+            initOnce() {
+                if (this.initialized) return;
+                this.initialized = true;
 
-            this.quill = new Quill(this.$refs.editor, {
-                theme: 'snow',
-                placeholder: 'Enter content...',
-                modules: {
-                    toolbar: [
-                        ['bold', 'italic', 'underline'],
-                        [{ list: 'ordered' }, { list: 'bullet' }],
-                        ['link'],
-                        ['clean']
-                    ]
-                }
-            });
+                this.quill = new Quill(this.$refs.editor, {
+                    theme: 'snow',
+                    placeholder: 'Enter content...',
+                    modules: {
+                        toolbar: [
+                            ['bold', 'italic', 'underline'],
+                            [{
+                                list: 'ordered'
+                            }, {
+                                list: 'bullet'
+                            }],
+                            ['link'],
+                            ['clean']
+                        ]
+                    }
+                });
 
-            // Livewire → Quill
-            this.$watch('model', value => {
-                if (value !== this.quill.root.innerHTML) {
-                    this.quill.root.innerHTML = value || '';
-                }
-            });
+                // Livewire → Quill
+                this.$watch('model', value => {
+                    if (value !== this.quill.root.innerHTML) {
+                        this.quill.root.innerHTML = value || '';
+                    }
+                });
 
-            // Quill → Livewire
-            this.quill.on('text-change', () => {
-                this.model = this.quill.root.innerHTML;
-            });
-        }
-    }));
-});
-
-
+                // Quill → Livewire
+                this.quill.on('text-change', () => {
+                    this.model = this.quill.root.innerHTML;
+                });
+            }
+        }));
+    });
 
 
-document.addEventListener('trix-change', function (event) {
 
-    let editor = event.target;
-    let input  = document.getElementById(editor.getAttribute('input'));
 
-    if (!input) return;
+    document.addEventListener('trix-change', function(event) {
 
-    let path  = input.dataset.path;
-    let value = editor.innerHTML;
+        let editor = event.target;
+        let input = document.getElementById(editor.getAttribute('input'));
 
-    @this.set(path, value);
-});
+        if (!input) return;
 
+        let path = input.dataset.path;
+        let value = editor.innerHTML;
+
+        @this.set(path, value);
+    });
 </script>
+
+<script>
+document.addEventListener("trix-initialize", function (event) {
+    let editor = event.target;
+    let inputId = editor.getAttribute("input");
+    let hiddenInput = document.getElementById(inputId);
+
+    if (hiddenInput && hiddenInput.value) {
+        editor.editor.loadHTML(hiddenInput.value);
+    }
+});
+</script>
+

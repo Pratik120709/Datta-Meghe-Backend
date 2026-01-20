@@ -106,9 +106,15 @@
                                         @endif
 
                                         {{-- FILE (Image / Excel / PDF) --}}
-                                        @if ($field['type'] === 'file')
+                                        {{-- @if ($field['type'] === 'file')
                                             <input type="file" class="form-control mb-2"
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                        @endif --}}
+                                        {{-- TABLE EXCEL --}}
+                                        @if ($field['type'] === 'file' && $field['name'] === 'excel_file')
+                                            <input type="file"
+                                                wire:model="content.content_blocks.{{ $index }}.excel_file"
+                                                accept=".xlsx,.xls">
                                         @endif
                                     @endif
                                 @endforeach
@@ -145,9 +151,25 @@
                             @endif
 
                             {{-- FILE --}}
-                            @if ($field['type'] === 'file')
+                            {{-- @if ($field['type'] === 'file')
                                 <input type="file" class="form-control mb-2"
                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                            @endif --}}
+                            @if ($field['type'] === 'file' && $field['name'] === 'excel_file')
+                                <input type="file"
+                                    wire:model="content.content_blocks.{{ $index }}.excel_file"
+                                    accept=".xlsx,.xls">
+                            @endif
+
+                            {{-- img --}}
+                            @if ($field['type'] === 'image')
+                                <input type="file" wire:model.defer="content.content_blocks.{{ $index }}.img"
+                                    accept="image/*">
+
+                                @if (isset($content['content_blocks'][$index]['img']) && is_string($content['content_blocks'][$index]['img']))
+                                    <img src="{{ asset('storage/' . $content['content_blocks'][$index]['img']) }}"
+                                        width="80">
+                                @endif
                             @endif
                         @endforeach
                     @endif

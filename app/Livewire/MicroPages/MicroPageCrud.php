@@ -28,6 +28,7 @@ class MicroPageCrud extends Component
         public $ctaButtons = [];
 
         public $editingPageId = null;
+      
         use WithFileUploads;
 
         public function loadMicroPages()
@@ -42,20 +43,10 @@ class MicroPageCrud extends Component
             $this->pageSection = PageSection::findOrFail($pageSectionId);
 
             $content = $this->pageSection->section_content;
-
-            // if (!empty($content['cta'])) {
-            //     $this->ctaButtons = collect($content['cta'])
-            //         ->where('has_micro_page', true)
-            //         ->values()
-            //         ->toArray();
-            // }
             if (!empty($content['cta'])) {
                 $this->ctaButtons = $this->extractCtaButtons($content['cta']);
             }
 
-            // if (count($this->ctaButtons) === 1) {
-            //     $this->cta_key = $this->ctaButtons[0]['cta_key'];
-            // }
             if (count($this->ctaButtons) === 1) {
                 $this->cta_key = $this->ctaButtons[0]['cta_key']; // null allowed
             }
@@ -117,30 +108,70 @@ class MicroPageCrud extends Component
                 $this->loadMicroPages();
         }
 
-
-        // excel upload
-        public function excelToReactTable($filePath)
+       public function updatedContent($value, $key)
         {
-            $collection = Excel::toCollection(null, storage_path('app/' . $filePath))[0];
-
-            if ($collection->isEmpty()) {
-                return null;
+            if (!str_contains($key, 'excel_file')) {
+                return;
             }
 
-            // First row = table header
-            $columns = $collection->first()->values()->toArray();
+            // content.content_blocks.0.excel_file
+            [, $group, $index, ] = explode('.', $key);
 
-            // Remaining rows = table data
-            $rows = $collection->skip(1)->map(function ($row) {
-                return array_values($row->toArray());
-            })->values()->toArray();
+            $file = $this->content[$group][$index]['excel_file'] ?? null;
 
-            return [
-                'type' => 'table',
-                'columns' => $columns,
-                'rows' => $rows
+            if (!$file instanceof TemporaryUploadedFile) {
+                return;
+            }
+
+            $excel = Excel::toArray([], $file);
+            $rows = [];
+
+            foreach ($excel[0] as $i => $row) {
+                if ($i === 0) continue;
+
+                $rows[] = [
+                    'sn' => $row[0] ?? '',
+                    'name' => $row[1] ?? '',
+                    'designation' => $row[2] ?? '',
+                    'post_held' => $row[3] ?? '',
+                ];
+            }
+
+            $this->content[$group][$index]['table'] = [
+                'columns' => ['sn', 'name', 'designation', 'post_held'],
+                'rows' => $rows,
             ];
+
+            // REMOVE excel file
+            unset($this->content[$group][$index]['excel_file']);
         }
+
+
+
+
+        // excel upload
+        // public function excelToReactTable($filePath)
+        // {
+        //     $collection = Excel::toCollection(null, storage_path('app/' . $filePath))[0];
+
+        //     if ($collection->isEmpty()) {
+        //         return null;
+        //     }
+
+        //     // First row = table header
+        //     $columns = $collection->first()->values()->toArray();
+
+        //     // Remaining rows = table data
+        //     $rows = $collection->skip(1)->map(function ($row) {
+        //         return array_values($row->toArray());
+        //     })->values()->toArray();
+
+        //     return [
+        //         'type' => 'table',
+        //         'columns' => $columns,
+        //         'rows' => $rows
+        //     ];
+        // }
 
         // multi button and single button manage 
         private function extractCtaButtons($cta)

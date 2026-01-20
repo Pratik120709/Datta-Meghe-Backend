@@ -8,6 +8,7 @@ use App\Models\PageSection;
 use Livewire\Attributes\On;
 use App\Models\SectionMaster;
 use Livewire\WithFileUploads;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class PageSectionsCrud extends Component
 {
@@ -85,44 +86,108 @@ class PageSectionsCrud extends Component
     public function saveSection()
     {
 
-            if (!empty($this->content['slides'])) {
-                foreach ($this->content['slides'] as $slideIndex => $slide) {
-                    if (!empty($slide['img'])) {
-                        foreach ($slide['img'] as $imgIndex => $imgFile) {
-                            if (is_object($imgFile)) { // Livewire upload object
-                                $path = $imgFile->store('sections', 'public');
-                                $this->content['slides'][$slideIndex]['img'][$imgIndex] = $path;
-                            }
-                        }
+            // if (!empty($this->content['slides'])) {
+            //     foreach ($this->content['slides'] as $slideIndex => $slide) {
+            //         if (!empty($slide['img'])) {
+            //             foreach ($slide['img'] as $imgIndex => $imgFile) {
+            //                 if (is_object($imgFile)) { // Livewire upload object
+            //                     $path = $imgFile->store('sections', 'public');
+            //                     $this->content['slides'][$slideIndex]['img'][$imgIndex] = $path;
+            //                 }
+            //             }
+            //         }
+            //     }
+            // }
+
+            // if (!empty($this->content['gallery'])) {
+            //     foreach ($this->content['gallery'] as $galleryIndex => $gallery) {
+
+            //         if (!empty($gallery['image'])) {
+            //             foreach ($gallery['image'] as $imgIndex => $imgFile) {
+
+            //                 if ($imgFile instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
+
+            //                     $path = $imgFile->store('sections/gallery', 'public');
+
+            //                     // replace object with stored path
+            //                     $this->content['gallery'][$galleryIndex]['image'][$imgIndex] = $path;
+            //                 } else {
+            //                     // remove empty array values
+            //                     unset($this->content['gallery'][$galleryIndex]['image'][$imgIndex]);
+            //                 }
+            //             }
+
+            //             // reindex image array
+            //             $this->content['gallery'][$galleryIndex]['image'] = array_values(
+            //                 $this->content['gallery'][$galleryIndex]['image']
+            //             );
+            //         }
+            //     }
+            // }
+
+            // foreach ($this->content['slides'] as $index => $slide) {
+
+ 
+
+            // if (isset($this->content['slides'])) {
+
+            //     foreach ($this->content['slides'] as $index => $slide) {
+
+            //         // CASE 1: New image uploaded
+            //         if (
+            //             isset($slide['img']) &&
+            //             $slide['img'] instanceof TemporaryUploadedFile
+            //         ) {
+
+            //             $path = $slide['img']->store(
+            //                 'home/slides',
+            //                 'public'
+            //             );
+
+            //             $this->content['slides'][$index]['img'] = $path;
+            //         }
+
+            //         // CASE 2: Image already exists (DO NOTHING)
+            //         elseif (
+            //             isset($slide['img']) &&
+            //             is_string($slide['img'])
+            //         ) {
+            //             // keep existing image
+            //             continue;
+            //         }
+
+            //         // CASE 3: No image ever uploaded (first time only)
+            //         else {
+            //             $this->content['slides'][$index]['img'] = null;
+            //         }
+            //     }
+            // }
+
+
+            foreach ($this->content as $key => $value) {
+
+            // REPEATER (slides)
+            if ($key === 'slides' && is_array($value)) {
+
+                foreach ($value as $index => $slide) {
+                    if (
+                        isset($slide['img']) &&
+                        $slide['img'] instanceof TemporaryUploadedFile
+                    ) {
+                        $this->content['slides'][$index]['img'] =
+                            $slide['img']->store('home/slides', 'public');
                     }
                 }
             }
 
-            if (!empty($this->content['gallery'])) {
-                foreach ($this->content['gallery'] as $galleryIndex => $gallery) {
-
-                    if (!empty($gallery['image'])) {
-                        foreach ($gallery['image'] as $imgIndex => $imgFile) {
-
-                            if ($imgFile instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
-
-                                $path = $imgFile->store('sections/gallery', 'public');
-
-                                // replace object with stored path
-                                $this->content['gallery'][$galleryIndex]['image'][$imgIndex] = $path;
-                            } else {
-                                // remove empty array values
-                                unset($this->content['gallery'][$galleryIndex]['image'][$imgIndex]);
-                            }
-                        }
-
-                        // reindex image array
-                        $this->content['gallery'][$galleryIndex]['image'] = array_values(
-                            $this->content['gallery'][$galleryIndex]['image']
-                        );
-                    }
-                }
+            // NORMAL IMAGE FIELD
+            if ($value instanceof TemporaryUploadedFile) {
+                $this->content[$key] =
+                    $value->store('sections/images', 'public');
             }
+        }
+
+
 
 
             if ($this->editingSectionId) {
