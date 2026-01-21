@@ -218,7 +218,7 @@ class PageSectionsCrud extends Component
                                 $slide['img']->store('home/slides', 'public');
                         }
                     }
-                }
+                } 
 
                 // NORMAL IMAGE FIELD
                 if ($value instanceof TemporaryUploadedFile) {

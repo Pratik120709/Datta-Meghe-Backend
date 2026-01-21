@@ -115,6 +115,8 @@
                                             </select>
                                         @endif
 
+                                        
+
                                         {{-- FILE (Image / Excel / PDF) --}}
                                         {{-- @if ($field['type'] === 'file')
                                             <input type="file" class="form-control mb-2"
@@ -181,6 +183,22 @@
                                         width="80">
                                 @endif
                             @endif --}}
+
+                             {{-- @if ($field['type'] === 'image')
+                                    @if (isset($content[$group][$field['name']]))
+                                        @if ($content[$group][$field['name']] instanceof \Livewire\TemporaryUploadedFile)
+                                            <img src="{{ $content[$group][$field['name']]->temporaryUrl() }}"
+                                                width="120">
+                                        @elseif (is_string($content[$group][$field['name']]))
+                                            <img src="{{ asset('storage/' . $content[$group][$field['name']]) }}"
+                                                width="120">
+                                        @endif
+                                    @endif
+
+                                    <input type="file"
+                                        wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
+                                        accept="image/*">
+                                @endif --}}
                         @endforeach
                     @endif
                 @endforeach

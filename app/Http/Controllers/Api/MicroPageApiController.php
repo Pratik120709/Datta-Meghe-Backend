@@ -52,22 +52,21 @@ class MicroPageApiController extends Controller
 
 
     public function showBySlug($pageSlug, $microSlug)
-    {
-        $page = Page::where('slug', $pageSlug)
-            ->where('status', 1)
-            ->firstOrFail();
+{
+    $microPage = MicroPage::where('slug', $microSlug)
+        ->where('status', 1)
+        ->whereHas('pageSection.page', function ($q) use ($pageSlug) {
+            $q->where('slug', $pageSlug);
+        })
+        ->firstOrFail();
 
-        $microPage = MicroPage::where('page_slug', $pageSlug)
-            ->where('slug', $microSlug)
-            ->where('status', 1)
-            ->firstOrFail();
+    return response()->json([
+        'title'   => $microPage->title,
+        'slug'    => $microPage->slug,
+        'content' => $microPage->content,
+    ]);
+}
 
-        return response()->json([
-            'page_slug' => $pageSlug,
-            'title'     => $microPage->title,
-            'slug'      => $microPage->slug,
-            'content'   => $microPage->content,
-        ]);
-    }
+
     
 }

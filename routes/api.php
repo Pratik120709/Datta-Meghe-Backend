@@ -13,6 +13,6 @@ Route::get('/pages/{slug}', [PageApiController::class, 'show']);
 // );
 
 Route::get(
-  '/pages/{pageSlug}/micro-pages/{microSlug}',
-  [MicroPageApiController::class, 'showBySlug']
+    '/pages/{pageSlug}/micro-pages/{microSlug}',
+    [MicroPageApiController::class, 'showBySlug']
 );

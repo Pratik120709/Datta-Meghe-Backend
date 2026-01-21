@@ -13,6 +13,7 @@ class MicroPage extends Model
 
     protected $fillable = [
         'page_section_id',
+        'page_slug',
         'cta_key',
         'title',
         'slug',

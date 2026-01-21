@@ -325,7 +325,7 @@
                                         wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
                                         accept="image/*">
                                 @endif
-
+ 
 
 
                                 {{-- COLOR PICKER --}}
