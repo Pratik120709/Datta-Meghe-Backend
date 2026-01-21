@@ -230,7 +230,8 @@ class PageSectionsCrud extends Component
             if ($this->editingSectionId) {
                 //  update
                 $this->oldContent = $this->content;
-                $this->handleImagesRecursively($this->content);
+                // $this->handleImagesRecursively($this->content);
+                $this->handleImagesRecursively($this->content, $this->section_key);
                 PageSection::where('ps_id', $this->editingSectionId)->update([
                     'section_content' => $this->content,
                 ]);

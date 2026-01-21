@@ -51,7 +51,17 @@
                     <label>Micro Page Title</label>
                     <input type="text" class="form-control" wire:model="title" placeholder="Enter micro page title">
                 </div>
+                {{-- SLUG --}}
+                <div class="mb-3">
+                    <label>Micro Page Slug (URL)</label>
+                    <input type="text" class="form-control" wire:model.defer="slug" placeholder="e.g. key-officials">
+                    <small class="text-muted">
+                        URL will be: /page-slug/<b>this-slug</b>
+                    </small>
+                </div>
             @endif
+
+
 
 
             @if (is_array($schema) && count($schema))
@@ -162,7 +172,7 @@
                             @endif
 
                             {{-- img --}}
-                            @if ($field['type'] === 'image')
+                            {{-- @if ($field['type'] === 'image')
                                 <input type="file" wire:model.defer="content.content_blocks.{{ $index }}.img"
                                     accept="image/*">
 
@@ -170,7 +180,7 @@
                                     <img src="{{ asset('storage/' . $content['content_blocks'][$index]['img']) }}"
                                         width="80">
                                 @endif
-                            @endif
+                            @endif --}}
                         @endforeach
                     @endif
                 @endforeach

@@ -26,7 +26,6 @@ class MicroPageCrud extends Component
         public $microPages = [];
         public $editId = null;
         public $ctaButtons = [];
-
         public $editingPageId = null;
       
         use WithFileUploads;
@@ -96,7 +95,10 @@ class MicroPageCrud extends Component
                         'page_section_id' => $this->page_section_id,
                         'cta_key'         => $this->cta_key,   // single / multi button handle
                         'title'           => $this->title,
-                        'slug'            => Str::slug($this->title),
+                        // 'slug'            => Str::slug($this->title),
+                        'slug' => $this->slug
+                        ? Str::slug($this->slug)
+                        : Str::slug($this->title),
                         'content'         => $this->content,   // already array
                         'status'          => 1
                     ]

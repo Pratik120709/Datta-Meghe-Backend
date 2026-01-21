@@ -9,42 +9,71 @@ use App\Http\Controllers\Controller;
 
 class PageApiController extends Controller
 {
+    // public function show($slug)
+    // {
+    //     // 1. Page fetch
+    //     $page = Page::where('slug', $slug)
+    //         ->where('status', 1)
+    //         ->firstOrFail();
+
+    //     // 2. Page sections fetch
+    //     $sections = pagesection::where('page_id', $page->id)
+    //         ->where('status', 1)
+    //         ->orderBy('sort_order')
+    //         ->get()
+    //         ->map(function ($section) {
+    //             return [
+    //                 'section_id' => $section->section_key,
+    //                 'data'       => $section->section_content
+    //             ];
+    //         });
+
+    //     // 3. Final response
+    //     return response()->json([
+    //         'slug' => $page->slug,
+    //         'title' => $page->page_title,
+    //         'meta' => [
+    //             'title' => $page->meta_title,
+    //             'keywords' => $page->meta_keywords,
+    //             'description' => $page->meta_description,
+    //         ],
+    //         'sections' => $sections
+    //     ]);
+        
+    //     $sections[] = [
+    //     'section_id' => $section->section_key,
+    //     'page_section_id' => $section->id, // ⭐ VERY IMPORTANT
+    //     'data' => $section->content
+    //     ];
+
+    // }
     public function show($slug)
     {
-        // 1. Page fetch
         $page = Page::where('slug', $slug)
             ->where('status', 1)
             ->firstOrFail();
 
-        // 2. Page sections fetch
-        $sections = pagesection::where('page_id', $page->id)
+        $sections = PageSection::where('page_id', $page->id)
             ->where('status', 1)
             ->orderBy('sort_order')
             ->get()
             ->map(function ($section) {
                 return [
-                    'section_id' => $section->section_key,
-                    'data'       => $section->section_content
+                    'page_section_id' => $section->ps_id, // ⭐ VERY IMPORTANT
+                    'section_id'      => $section->section_key,
+                    'data'            => $section->section_content,
                 ];
             });
 
-        // 3. Final response
         return response()->json([
-            'slug' => $page->slug,
-            'title' => $page->page_title,
-            'meta' => [
-                'title' => $page->meta_title,
-                'keywords' => $page->meta_keywords,
+            'slug'   => $page->slug,
+            'title'  => $page->page_title,
+            'meta'   => [
+                'title'       => $page->meta_title,
+                'keywords'    => $page->meta_keywords,
                 'description' => $page->meta_description,
             ],
-            'sections' => $sections
+            'sections' => $sections,
         ]);
-        
-        $sections[] = [
-        'section_id' => $section->section_key,
-        'page_section_id' => $section->id, // ⭐ VERY IMPORTANT
-        'data' => $section->content
-        ];
-
     }
 }
