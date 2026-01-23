@@ -325,7 +325,7 @@
                                         wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
                                         accept="image/*">
                                 @endif
- 
+
 
 
                                 {{-- COLOR PICKER --}}
@@ -361,7 +361,7 @@
                                         <label class="form-label">{{ $field['label'] }}</label>
                                         <input type="file" class="form-control"
                                             wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
-                                    </div>
+                                    </div>a
                                 @endif
                             @endforeach
                         @endif
