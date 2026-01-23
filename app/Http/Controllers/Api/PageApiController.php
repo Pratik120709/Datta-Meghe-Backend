@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Models\Page;
+use App\Models\MicroPage;
 use App\Models\pagesection;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -58,12 +59,32 @@ class PageApiController extends Controller
             ->orderBy('sort_order')
             ->get()
             ->map(function ($section) {
+            $data = $section->section_content;
+
+                if (!empty($data['cta'][0]['has_micro_page'])) {
+
+                    $microPage = MicroPage::where('page_section_id', $section->ps_id)
+                        ->where('status', 1)
+                        ->first();
+
+                    if ($microPage) {
+                        $data['cta'][0]['micro_slug'] = $microPage->slug;
+                    }
+                }
+
                 return [
-                    'page_section_id' => $section->ps_id, // ⭐ VERY IMPORTANT
+                    'page_section_id' => $section->ps_id,
                     'section_id'      => $section->section_key,
-                    'data'            => $section->section_content,
+                    'data'            => $data,
                 ];
             });
+            // ->map(function ($section) {
+            //     return [
+            //         'page_section_id' => $section->ps_id, 
+            //         'section_id'      => $section->section_key,
+            //         'data'            => $section->section_content,
+            //     ];
+            // });
 
         return response()->json([
             'slug'   => $page->slug,
