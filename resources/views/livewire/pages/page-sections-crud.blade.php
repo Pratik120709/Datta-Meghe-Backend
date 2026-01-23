@@ -57,7 +57,7 @@
             <div class="p-3 overflow-auto" style="height: calc(100vh - 60px)">
 
                 {{-- SECTION SELECT --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <label class="form-label">Select Section</label>
                     <select wire:model="section_key" wire:change="loadSection" class="form-control">
                         <option value="">-- Select Section --</option>
@@ -67,7 +67,41 @@
                             </option>
                         @endforeach
                     </select>
+                </div> --}}
+
+                <div class="mb-3">
+                    <label class="form-label">Section Type</label>
+
+                    <div class="btn-group w-100">
+                        <button type="button"
+                            class="btn {{ $sectionSource === 'page' ? 'btn-primary' : 'btn-outline-primary' }}"
+                            wire:click="$set('sectionSource','page')">
+                            Institute Sections
+                        </button>
+
+                        <button type="button"
+                            class="btn {{ $sectionSource === 'non' ? 'btn-primary' : 'btn-outline-primary' }}"
+                            wire:click="$set('sectionSource','non')">
+                            Non-Institute Sections
+                        </button>
+                    </div>
                 </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label">Select Section</label>
+
+                    <select wire:model="section_key" wire:change="loadSection" class="form-control">
+                        <option value="">-- Select Section --</option>
+
+                        @foreach ($this->sections as $section)
+                            <option value="{{ $section->section_key }}">
+                                {{ $section->section_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
 
                 {{-- ================= DYNAMIC FORM ================= --}}
                 @if (is_array($schema) && count($schema))
@@ -291,7 +325,7 @@
                                         wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
                                         accept="image/*">
                                 @endif
-
+ 
 
 
                                 {{-- COLOR PICKER --}}

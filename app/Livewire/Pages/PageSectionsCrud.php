@@ -8,11 +8,13 @@ use App\Models\PageSection;
 use Livewire\Attributes\On;
 use App\Models\SectionMaster;
 use Livewire\WithFileUploads;
+use App\Support\SectionMap;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class PageSectionsCrud extends Component
 {
     use WithFileUploads;
+   public $sectionSource = 'page'; 
     public $page;
     public $page_id;
     public $page_name;
@@ -24,18 +26,59 @@ class PageSectionsCrud extends Component
     public $showForm = false;
 
 
+    // public function mount($page)
+    // {
+    //     $this->page = Page::findOrFail($page);
+    //     $this->page_id = $this->page->id;
+    //     $this->page_name = $this->page->page_title;
+       
+    // }
     public function mount($page)
-    {
-        $this->page = Page::findOrFail($page);
-        $this->page_id = $this->page->id;
-        $this->page_name = $this->page->page_title;
-    }
+{
+    $this->page = Page::findOrFail($page);
+
+    $this->page_id   = $this->page->id;
+    $this->page_name = $this->page->page_title;
+
+    // ✅ ADD ONLY THIS LINE
+    $this->page_type = $this->page->page_type;
+}
+
+
+    // public function getSectionsProperty()
+    // {
+    //     return SectionMaster::where('status',1)->get();
+    // }
 
     public function getSectionsProperty()
-    {
-        return SectionMaster::where('status',1)->get();
-    }
+{
+    $keys = SectionMap::forSource($this->sectionSource);
 
+    return SectionMaster::where('status', 1)
+        ->whereIn('section_key', $keys)
+        ->get();
+}
+
+
+
+    // public function loadSection()
+    // {
+    //     if (!$this->section_key) {
+    //         $this->schema = [];
+    //         return;
+    //     }
+
+    //     $section = SectionMaster::where('section_key', $this->section_key)->first();
+
+    //     if ($section) {
+    //         $this->schema = is_array($section->form_schema)
+    //             ? $section->form_schema
+    //             : json_decode($section->form_schema, true);
+
+    //         $this->content = [];
+    //     }
+
+    // }
     public function loadSection()
     {
         if (!$this->section_key) {
@@ -52,8 +95,8 @@ class PageSectionsCrud extends Component
 
             $this->content = [];
         }
-
     }
+
 
     public function addRepeatableItem($group)
     {
@@ -175,7 +218,7 @@ class PageSectionsCrud extends Component
                                 $slide['img']->store('home/slides', 'public');
                         }
                     }
-                }
+                } 
 
                 // NORMAL IMAGE FIELD
                 if ($value instanceof TemporaryUploadedFile) {
@@ -187,7 +230,8 @@ class PageSectionsCrud extends Component
             if ($this->editingSectionId) {
                 //  update
                 $this->oldContent = $this->content;
-                $this->handleImagesRecursively($this->content);
+                // $this->handleImagesRecursively($this->content);
+                $this->handleImagesRecursively($this->content, $this->section_key);
                 PageSection::where('ps_id', $this->editingSectionId)->update([
                     'section_content' => $this->content,
                 ]);
@@ -204,7 +248,7 @@ class PageSectionsCrud extends Component
                     'page_id' => $this->page_id,
                     'section_key' => $this->section_key,
                     'section_content' => $this->content,
-                   'sort_order' => $sortOrder,
+                    'sort_order' => $sortOrder,
                     'status' => 1,
                 ]);
 

@@ -13,7 +13,7 @@ use App\Models\SectionMaster;
 class MicroPageCrud extends Component
     {
         public $page_section_id;
-
+        public $page_slug; 
         public $section_key;      
         public $schema = [];      // form_schema
         public $content = [];     // final JSON
@@ -26,7 +26,6 @@ class MicroPageCrud extends Component
         public $microPages = [];
         public $editId = null;
         public $ctaButtons = [];
-
         public $editingPageId = null;
       
         use WithFileUploads;
@@ -38,20 +37,30 @@ class MicroPageCrud extends Component
                 ->get();
         }
         public function mount($pageSectionId)
-        {
-            $this->page_section_id = $pageSectionId;  
-            $this->pageSection = PageSection::findOrFail($pageSectionId);
+{
+    // Load PageSection with Page relation
+    $this->pageSection = PageSection::with('page')
+        ->findOrFail($pageSectionId);
 
-            $content = $this->pageSection->section_content;
-            if (!empty($content['cta'])) {
-                $this->ctaButtons = $this->extractCtaButtons($content['cta']);
-            }
+    // Basic identifiers
+    $this->page_section_id = $this->pageSection->ps_id;
+    $this->page_slug       = $this->pageSection->page->slug; 
 
-            if (count($this->ctaButtons) === 1) {
-                $this->cta_key = $this->ctaButtons[0]['cta_key']; // null allowed
-            }
-            $this->loadMicroPages();
-        }
+    // Handle CTA buttons from section content
+    $content = $this->pageSection->section_content ?? [];
+
+    if (!empty($content['cta'])) {
+        $this->ctaButtons = $this->extractCtaButtons($content['cta']);
+    }
+
+    // If only one CTA exists, auto-select it
+    if (!empty($this->ctaButtons) && count($this->ctaButtons) === 1) {
+        $this->cta_key = $this->ctaButtons[0]['cta_key']; // null allowed
+    }
+
+    // Load existing micro pages
+    $this->loadMicroPages();
+}
 
         
       
@@ -79,30 +88,31 @@ class MicroPageCrud extends Component
             $this->content[$group] = array_values($this->content[$group]);
         }
 
+       
+
 
         public function save()
         {
-            if (isset($this->content['main']['img']) && is_object($this->content['main']['img'])) {
-                $path = $this->content['main']['img']->store('sections', 'public');
-                $this->content['main']['img'] = $path;
-            }
+          
+            
 
            MicroPage::updateOrCreate(
-                    // ✅ WHERE CONDITION
                     ['mp_id' => $this->editingPageId],
-
-                    // ✅ DATA
                     [
                         'page_section_id' => $this->page_section_id,
-                        'cta_key'         => $this->cta_key,   // single / multi button handle
+                        'page_slug'       => $this->page_slug, 
+                        'cta_key'         => $this->cta_key,
                         'title'           => $this->title,
-                        'slug'            => Str::slug($this->title),
-                        'content'         => $this->content,   // already array
+                        'slug'            => $this->slug
+                            ? Str::slug($this->slug)
+                            : Str::slug($this->title),
+                        'content'         => $this->content,
                         'status'          => 1
                     ]
                 );
+
                     // reset only AFTER save
-                $this->reset(['cta_key', 'title', 'content', 'editingPageId']);
+               $this->reset(['cta_key', 'title', 'slug', 'content', 'editingPageId']);
 
                 session()->flash('success', 'Micro Page Saved Successfully');
                 $this->loadMicroPages();

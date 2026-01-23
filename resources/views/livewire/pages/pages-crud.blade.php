@@ -93,6 +93,11 @@
                 </div>
 
                 <div class="mb-3">
+                    <label>Meta Keyword</label>
+                    <input type="text" class="form-control" wire:model.defer="meta_keywords">
+                </div>
+
+                <div class="mb-3">
                     <label>Meta Description</label>
                     <textarea class="form-control" wire:model.defer="meta_description"></textarea>
                 </div>

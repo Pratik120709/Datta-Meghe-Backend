@@ -127,6 +127,171 @@ class MicroPageSectionsSeeder extends Seeder
         );
 
 
+        // Univarsal section
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'training_placement_cell'],
+            [
+                'section_name' => 'Training & Placement Cell',
+                'form_schema' => json_encode([
+                    [
+                        "group" => "sections",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Section Title"
+                            ],
+
+                            // ================= CONTENT FLOW =================
+                            [
+                                "type" => "content_flow",
+                                "name" => "content_flow",
+                                "repeatable" => true,
+                                "label" => "Content Blocks",
+                                "blocks" => [
+
+                                    // ===== DEAN SECTION =====
+                                    [
+                                        "block_type" => "dean_section",
+                                        "label" => "Dean Section",
+                                        "fields" => [
+                                            [
+                                                "type" => "text",
+                                                "name" => "dean_name",
+                                                "label" => "Dean Name"
+                                            ],
+                                            [
+                                                "type" => "text",
+                                                "name" => "designation",
+                                                "label" => "Designation"
+                                            ],
+                                            [
+                                                "type" => "text",
+                                                "name" => "qualification",
+                                                "label" => "Qualifications"
+                                            ],
+                                            [
+                                                "type" => "email",
+                                                "name" => "email",
+                                                "label" => "Email"
+                                            ],
+                                            [
+                                                "type" => "image",
+                                                "name" => "image",
+                                                "label" => "Dean Image"
+                                            ],
+                                            [
+                                                "type" => "textarea",
+                                                "name" => "message",
+                                                "label" => "Dean Message (HTML allowed)"
+                                            ]
+                                        ]
+                                    ],
+
+                                    // ===== HEADING =====
+                                    [
+                                        "block_type" => "heading",
+                                        "label" => "Heading",
+                                        "fields" => [
+                                            [
+                                                "type" => "text",
+                                                "name" => "text",
+                                                "label" => "Heading Text"
+                                            ]
+                                        ]
+                                    ],
+
+                                    // ===== PARAGRAPH =====
+                                    [
+                                        "block_type" => "paragraph",
+                                        "label" => "Paragraph",
+                                        "fields" => [
+                                            [
+                                                "type" => "textarea",
+                                                "name" => "content",
+                                                "label" => "Paragraph Content (HTML allowed)"
+                                            ]
+                                        ]
+                                    ],
+
+                                    // ===== TABLE =====
+                                    [
+                                        "block_type" => "table",
+                                        "label" => "Table",
+                                        "fields" => [
+                                            [
+                                                "type" => "textarea",
+                                                "name" => "thead",
+                                                "label" => "Table Header (comma separated)"
+                                            ],
+                                            [
+                                                "type" => "repeatable",
+                                                "name" => "tbody",
+                                                "label" => "Table Rows",
+                                                "fields" => [
+                                                    [
+                                                        "type" => "text",
+                                                        "name" => "row",
+                                                        "label" => "Row values (comma separated)"
+                                                    ]
+                                                ]
+                                            ]
+                                        ]
+                                    ],
+
+                                    // ===== MANAGEMENT TEAM =====
+                                    [
+                                        "block_type" => "management_team_box",
+                                        "label" => "Management Team",
+                                        "fields" => [
+                                            [
+                                                "type" => "repeatable",
+                                                "name" => "members",
+                                                "label" => "Team Members",
+                                                "fields" => [
+                                                    [
+                                                        "type" => "text",
+                                                        "name" => "name",
+                                                        "label" => "Name"
+                                                    ],
+                                                    [
+                                                        "type" => "text",
+                                                        "name" => "designation",
+                                                        "label" => "Designation"
+                                                    ],
+                                                    [
+                                                        "type" => "text",
+                                                        "name" => "qualification",
+                                                        "label" => "Qualification"
+                                                    ],
+                                                    [
+                                                        "type" => "email",
+                                                        "name" => "email",
+                                                        "label" => "Email"
+                                                    ],
+                                                    [
+                                                        "type" => "image",
+                                                        "name" => "image",
+                                                        "label" => "Profile Image"
+                                                    ]
+                                                ]
+                                            ]
+                                        ]
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]),
+                'view_file' => 'micro-pages.training_placement_cell',
+                'status' => 1
+            
+            ]
+        );
+
+
+
 
     }
 }

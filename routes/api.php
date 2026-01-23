@@ -7,7 +7,12 @@ use App\Http\Controllers\Api\MicroPageApiController;
 
 Route::get('/pages/{slug}', [PageApiController::class, 'show']);
 
+// Route::get(
+//     '/page-sections/{pageSectionId}/micro-pages',
+//     [MicroPageApiController::class, 'index']
+// );
+
 Route::get(
-    '/page-sections/{pageSectionId}/micro-pages',
-    [MicroPageApiController::class, 'index']
+    '/pages/{pageSlug}/micro-pages/{microSlug}',
+    [MicroPageApiController::class, 'showBySlug']
 );

@@ -89,7 +89,7 @@ class PageSectionsSeeder extends Seeder
 
         // why choose us 
         SectionMaster::updateOrCreate(
-            ['section_key' => 'why_choose_jnmc'],
+            ['section_key' => 'why_choose_us'],
             [
                 'section_name' => 'Why Choose Section',
                 'form_schema'  => json_encode([
@@ -249,20 +249,10 @@ class PageSectionsSeeder extends Seeder
                                 "label" => "Section Heading"
                             ],
                             [
-<<<<<<< Updated upstream
-                                "type" => "editor",
-                                "name" => "desc",
-                                "label" => "Left Side Content"
-                            ],
-                            [
-=======
->>>>>>> Stashed changes
                                 "type" => "text",
                                 "name" => "cta_text",
                                 "label" => "CTA Button Text"
                             ],
-<<<<<<< Updated upstream
-=======
                         ]
                     ],
                     [
@@ -270,7 +260,6 @@ class PageSectionsSeeder extends Seeder
                         "repeatable" => true,
                         "fields" => [
                             ["type"=>"textarea","name"=>"text","label"=>"More Paragraph"]
->>>>>>> Stashed changes
                         ]
                     ],
 
@@ -532,58 +521,58 @@ class PageSectionsSeeder extends Seeder
         //     ]
         // );
 
-      SectionMaster::updateOrCreate(
-    ['section_key' => 'institute_announcements'],
-    [
-        'section_name' => 'Institute Announcements',
-        'form_schema' => json_encode([
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'institute_announcements'],
             [
-                "group" => "header",
-                "fields" => [
-                    ["type" => "text", "name" => "heading", "label" => "Heading"]
-                ]
-            ],
-            [
-                "group" => "cards",
-                "repeatable" => true,
-                "fields" => [
-                    ["type" => "text", "name" => "title", "label" => "Card Title"],
-
+                'section_name' => 'Institute Announcements',
+                'form_schema' => json_encode([
                     [
-                        "type" => "select",
-                        "name" => "action_type",
-                        "label" => "Action Type",
-                        "options" => [
-                            "direct_pdf" => "Direct PDF",
-                            "popup_pdf"  => "Popup PDFs"
+                        "group" => "header",
+                        "fields" => [
+                            ["type" => "text", "name" => "heading", "label" => "Heading"]
                         ]
                     ],
-
-                    // Direct PDF
                     [
-                        "type" => "file",
-                        "name" => "pdf",
-                        "label" => "PDF File",
-                        "show_if" => ["action_type" => "direct_pdf"]
-                    ],
-
-                    // Popup PDFs
-                    [
-                        "group" => "popup_pdfs",
+                        "group" => "cards",
                         "repeatable" => true,
-                        "show_if" => ["action_type" => "popup_pdf"],
                         "fields" => [
-                            ["type" => "text", "name" => "label", "label" => "PDF Title"],
-                            ["type" => "file", "name" => "pdf", "label" => "PDF File"]
+                            ["type" => "text", "name" => "title", "label" => "Card Title"],
+
+                            [
+                                "type" => "select",
+                                "name" => "action_type",
+                                "label" => "Action Type",
+                                "options" => [
+                                    "direct_pdf" => "Direct PDF",
+                                    "popup_pdf"  => "Popup PDFs"
+                                ]
+                            ],
+
+                            // Direct PDF
+                            [
+                                "type" => "file",
+                                "name" => "pdf",
+                                "label" => "PDF File",
+                                "show_if" => ["action_type" => "direct_pdf"]
+                            ],
+
+                            // Popup PDFs
+                            [
+                                "group" => "popup_pdfs",
+                                "repeatable" => true,
+                                "show_if" => ["action_type" => "popup_pdf"],
+                                "fields" => [
+                                    ["type" => "text", "name" => "label", "label" => "PDF Title"],
+                                    ["type" => "file", "name" => "pdf", "label" => "PDF File"]
+                                ]
+                            ]
                         ]
                     ]
-                ]
+                ]),
+                'view_file' => 'sections.institute-announcements',
+                'status' => 1
             ]
-        ]),
-        'view_file' => 'sections.institute-announcements',
-        'status' => 1
-    ]
-);
+        );
 
 
 
