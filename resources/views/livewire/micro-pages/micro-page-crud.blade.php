@@ -61,22 +61,19 @@
                 </div>
             @endif
 
-
-
-
-            @if (is_array($schema) && count($schema))
+            {{-- @if (is_array($schema) && count($schema))
 
                 @foreach ($schema as $block)
                     <hr>
                     <h5 class="mb-3">{{ ucfirst(str_replace('_', ' ', $block['group'])) }}</h5>
 
-                    {{-- REPEATABLE GROUP --}}
+                    
                     @if (!empty($block['repeatable']))
                         @foreach ($content[$block['group']] ?? [[]] as $index => $row)
                             <div class="border rounded p-3 mb-3 bg-light">
 
                                 @foreach ($block['fields'] as $field)
-                                    {{-- SHOW_IF CONDITION --}}
+                                  
                                     @php
                                         $show = true;
                                         if (isset($field['show_if'])) {
@@ -89,20 +86,20 @@
                                     @endphp
 
                                     @if ($show)
-                                        {{-- TEXT --}}
+                                        
                                         @if ($field['type'] === 'text')
                                             <input type="text" class="form-control mb-2"
                                                 placeholder="{{ $field['label'] ?? '' }}"
                                                 wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
                                         @endif
 
-                                        {{-- TEXTAREA --}}
+                                      
                                         @if ($field['type'] === 'textarea')
                                             <textarea class="form-control mb-2" placeholder="{{ $field['label'] ?? '' }}"
                                                 wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"></textarea>
                                         @endif
 
-                                        {{-- SELECT --}}
+                                       
                                         @if ($field['type'] === 'select')
                                             <select class="form-control mb-2"
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
@@ -114,24 +111,10 @@
                                                 @endforeach
                                             </select>
                                         @endif
-
-                                        
-
-                                        {{-- FILE (Image / Excel / PDF) --}}
-                                        {{-- @if ($field['type'] === 'file')
-                                            <input type="file" class="form-control mb-2"
-                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-                                        @endif --}}
-                                        {{-- TABLE EXCEL --}}
-                                        @if ($field['type'] === 'file' && $field['name'] === 'excel_file')
-                                            <input type="file"
-                                                wire:model="content.content_blocks.{{ $index }}.excel_file"
-                                                accept=".xlsx,.xls">
-                                        @endif
                                     @endif
                                 @endforeach
 
-                                {{-- REMOVE ITEM --}}
+                                
                                 <button type="button" class="btn btn-sm btn-outline-danger"
                                     wire:click="removeRepeatableItem('{{ $block['group'] }}', {{ $index }})">
                                     Remove
@@ -140,70 +123,138 @@
                             </div>
                         @endforeach
 
-                        {{-- ADD MORE --}}
+                       
                         <button type="button" class="btn btn-sm btn-outline-primary mb-4"
                             wire:click="addRepeatableItem('{{ $block['group'] }}')">
                             + Add {{ ucfirst(str_replace('_', ' ', $block['group'])) }}
                         </button>
 
-                        {{-- NON-REPEATABLE GROUP --}}
+                       
                     @else
                         @foreach ($block['fields'] as $field)
-                            {{-- TEXT --}}
+                           
                             @if ($field['type'] === 'text')
                                 <input type="text" class="form-control mb-2"
                                     placeholder="{{ $field['label'] ?? '' }}"
                                     wire:model.defer="content.{{ $block['group'] }}.{{ $field['name'] }}">
                             @endif
 
-                            {{-- TEXTAREA --}}
+                           
                             @if ($field['type'] === 'textarea')
                                 <textarea class="form-control mb-2" placeholder="{{ $field['label'] ?? '' }}"
                                     wire:model.defer="content.{{ $block['group'] }}.{{ $field['name'] }}"></textarea>
                             @endif
-
-                            {{-- FILE --}}
-                            {{-- @if ($field['type'] === 'file')
-                                <input type="file" class="form-control mb-2"
-                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-                            @endif --}}
-                            @if ($field['type'] === 'file' && $field['name'] === 'excel_file')
-                                <input type="file"
-                                    wire:model="content.content_blocks.{{ $index }}.excel_file"
-                                    accept=".xlsx,.xls">
-                            @endif
-
-                            {{-- img --}}
-                            {{-- @if ($field['type'] === 'image')
-                                <input type="file" wire:model.defer="content.content_blocks.{{ $index }}.img"
-                                    accept="image/*">
-
-                                @if (isset($content['content_blocks'][$index]['img']) && is_string($content['content_blocks'][$index]['img']))
-                                    <img src="{{ asset('storage/' . $content['content_blocks'][$index]['img']) }}"
-                                        width="80">
-                                @endif
-                            @endif --}}
-
-                             {{-- @if ($field['type'] === 'image')
-                                    @if (isset($content[$group][$field['name']]))
-                                        @if ($content[$group][$field['name']] instanceof \Livewire\TemporaryUploadedFile)
-                                            <img src="{{ $content[$group][$field['name']]->temporaryUrl() }}"
-                                                width="120">
-                                        @elseif (is_string($content[$group][$field['name']]))
-                                            <img src="{{ asset('storage/' . $content[$group][$field['name']]) }}"
-                                                width="120">
-                                        @endif
-                                    @endif
-
-                                    <input type="file"
-                                        wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
-                                        accept="image/*">
-                                @endif --}}
                         @endforeach
                     @endif
                 @endforeach
 
+            @endif --}}
+
+            {{-- CONTENT FLOW --}}
+            @if (is_array($schema) && count($schema))
+
+                @foreach ($schema as $block)
+                    <hr>
+                    <h5 class="mb-3">{{ ucfirst(str_replace('_', ' ', $block['group'])) }}</h5>
+
+                    {{-- ================= REPEATABLE GROUP ================= --}}
+                    @if (!empty($block['repeatable']))
+                        @foreach ($content[$block['group']] ?? [[]] as $index => $row)
+                            <div class="border rounded p-3 mb-3 bg-light">
+
+                                {{-- ================= FIELDS LOOP ================= --}}
+                                @foreach ($block['fields'] as $field)
+                                    {{-- ===== TEXT ===== --}}
+                                    @if ($field['type'] === 'text')
+                                        <input type="text" class="form-control mb-2"
+                                            placeholder="{{ $field['label'] ?? '' }}"
+                                            wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                    @endif
+
+
+                                    {{-- ===== TEXTAREA ===== --}}
+                                    @if ($field['type'] === 'textarea')
+                                        <textarea class="form-control mb-2" placeholder="{{ $field['label'] ?? '' }}"
+                                            wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"></textarea>
+                                    @endif
+
+
+                                    {{-- ===== CONTENT FLOW (MUST BE INSIDE BOTH LOOPS) ===== --}}
+                                    {{-- ================= CONTENT FLOW ================= --}}
+                                    @if ($field['type'] === 'content_flow')
+                                        @foreach ($row[$field['name']] ?? [[]] as $cfIndex => $cfRow)
+                                            <div class="border rounded p-3 mb-3 bg-white">
+
+                                                {{-- BLOCK TYPE --}}
+                                                <select class="form-control mb-2"
+                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}.{{ $cfIndex }}.type">
+                                                    <option value="">-- Select Block Type --</option>
+                                                    @foreach ($field['blocks'] as $b)
+                                                        <option value="{{ $b['block_type'] }}">{{ $b['label'] }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+
+                                                @php
+                                                    $selectedBlock = collect($field['blocks'])->firstWhere(
+                                                        'block_type',
+                                                        $cfRow['type'] ?? null,
+                                                    );
+                                                @endphp
+
+                                                {{-- BLOCK VALUE --}}
+                                                @if ($selectedBlock)
+                                                    @include(
+                                                        'livewire.micro-pages.partials.render-fields',
+                                                        [
+                                                            'fields' => $selectedBlock['fields'],
+                                                            'model' =>
+                                                                $block['group'] .
+                                                                '.' .
+                                                                $index .
+                                                                '.' .
+                                                                $field['name'] .
+                                                                '.' .
+                                                                $cfIndex .
+                                                                '.value',
+                                                        ]
+                                                    )
+                                                @endif
+
+                                                <button class="btn btn-sm btn-outline-danger mt-2"
+                                                    wire:click="removeContentFlow('{{ $block['group'] }}', {{ $index }}, '{{ $field['name'] }}', {{ $cfIndex }})">
+                                                    Remove Block
+                                                </button>
+
+                                            </div>
+                                        @endforeach
+
+                                        <button class="btn btn-sm btn-outline-primary"
+                                            wire:click="addContentFlow('{{ $block['group'] }}', {{ $index }}, '{{ $field['name'] }}')">
+                                            + Add Content Block
+                                        </button>
+                                    @endif
+                                @endforeach
+
+                                {{-- REMOVE SECTION --}}
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                    wire:click="removeRepeatableItem('{{ $block['group'] }}', {{ $index }})">
+                                    Remove Section
+                                </button>
+
+                            </div>
+                        @endforeach
+
+                        {{-- ADD SECTION --}}
+                        <button type="button" class="btn btn-sm btn-outline-primary mb-4"
+                            wire:click="addRepeatableItem('{{ $block['group'] }}')">
+                            + Add {{ ucfirst(str_replace('_', ' ', $block['group'])) }}
+                        </button>
+                    @endif
+                @endforeach
             @endif
+
+
 
 
             @if ($schema)

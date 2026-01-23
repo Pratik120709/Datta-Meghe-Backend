@@ -36,35 +36,32 @@ class MicroPageCrud extends Component
                 ->latest()
                 ->get();
         }
-        public function mount($pageSectionId)
-{
-    // Load PageSection with Page relation
-    $this->pageSection = PageSection::with('page')
-        ->findOrFail($pageSectionId);
-
-    // Basic identifiers
-    $this->page_section_id = $this->pageSection->ps_id;
-    $this->page_slug       = $this->pageSection->page->slug; 
-
-    // Handle CTA buttons from section content
-    $content = $this->pageSection->section_content ?? [];
-
-    if (!empty($content['cta'])) {
-        $this->ctaButtons = $this->extractCtaButtons($content['cta']);
-    }
-
-    // If only one CTA exists, auto-select it
-    if (!empty($this->ctaButtons) && count($this->ctaButtons) === 1) {
-        $this->cta_key = $this->ctaButtons[0]['cta_key']; // null allowed
-    }
-
-    // Load existing micro pages
-    $this->loadMicroPages();
-}
-
         
-      
+        public function mount($pageSectionId)
+        {
+            // Load PageSection with Page relation
+            $this->pageSection = PageSection::with('page')
+                ->findOrFail($pageSectionId);
 
+            // Basic identifiers
+            $this->page_section_id = $this->pageSection->ps_id;
+            $this->page_slug       = $this->pageSection->page->slug; 
+
+            // Handle CTA buttons from section content
+            $content = $this->pageSection->section_content ?? [];
+
+            if (!empty($content['cta'])) {
+                $this->ctaButtons = $this->extractCtaButtons($content['cta']);
+            }
+
+            // If only one CTA exists, auto-select it
+            if (!empty($this->ctaButtons) && count($this->ctaButtons) === 1) {
+                $this->cta_key = $this->ctaButtons[0]['cta_key']; // null allowed
+            }
+
+            // Load existing micro pages
+            $this->loadMicroPages();
+        }
 
         public function loadSection()
         {
@@ -88,14 +85,54 @@ class MicroPageCrud extends Component
             $this->content[$group] = array_values($this->content[$group]);
         }
 
-       
+        /**
+ * Add a new content flow block
+ */
+public function addContentFlow($group, $index, $field)
+{
+    if (!isset($this->content[$group][$index][$field])) {
+        $this->content[$group][$index][$field] = [];
+    }
+
+    $this->content[$group][$index][$field][] = [
+        'type'  => '',
+        'value' => []
+    ];
+}
+
+/**
+ * Remove a content flow block
+ */
+public function removeContentFlow($group, $index, $field, $cfIndex)
+{
+    if (isset($this->content[$group][$index][$field][$cfIndex])) {
+        unset($this->content[$group][$index][$field][$cfIndex]);
+        $this->content[$group][$index][$field] =
+            array_values($this->content[$group][$index][$field]);
+    }
+}
+
+
+       public function addNested($path)
+{
+    data_set($this->content, $path, array_merge(
+        data_get($this->content, $path, []),
+        [[]]
+    ));
+}
+
+public function removeNested($path, $index)
+{
+    $data = data_get($this->content, $path, []);
+    unset($data[$index]);
+    data_set($this->content, $path, array_values($data));
+}
+
+
 
 
         public function save()
         {
-          
-            
-
            MicroPage::updateOrCreate(
                     ['mp_id' => $this->editingPageId],
                     [
@@ -118,70 +155,8 @@ class MicroPageCrud extends Component
                 $this->loadMicroPages();
         }
 
-       public function updatedContent($value, $key)
-        {
-            if (!str_contains($key, 'excel_file')) {
-                return;
-            }
+       
 
-            // content.content_blocks.0.excel_file
-            [, $group, $index, ] = explode('.', $key);
-
-            $file = $this->content[$group][$index]['excel_file'] ?? null;
-
-            if (!$file instanceof TemporaryUploadedFile) {
-                return;
-            }
-
-            $excel = Excel::toArray([], $file);
-            $rows = [];
-
-            foreach ($excel[0] as $i => $row) {
-                if ($i === 0) continue;
-
-                $rows[] = [
-                    'sn' => $row[0] ?? '',
-                    'name' => $row[1] ?? '',
-                    'designation' => $row[2] ?? '',
-                    'post_held' => $row[3] ?? '',
-                ];
-            }
-
-            $this->content[$group][$index]['table'] = [
-                'columns' => ['sn', 'name', 'designation', 'post_held'],
-                'rows' => $rows,
-            ];
-
-            // REMOVE excel file
-            unset($this->content[$group][$index]['excel_file']);
-        }
-
-
-
-
-        // excel upload
-        // public function excelToReactTable($filePath)
-        // {
-        //     $collection = Excel::toCollection(null, storage_path('app/' . $filePath))[0];
-
-        //     if ($collection->isEmpty()) {
-        //         return null;
-        //     }
-
-        //     // First row = table header
-        //     $columns = $collection->first()->values()->toArray();
-
-        //     // Remaining rows = table data
-        //     $rows = $collection->skip(1)->map(function ($row) {
-        //         return array_values($row->toArray());
-        //     })->values()->toArray();
-
-        //     return [
-        //         'type' => 'table',
-        //         'columns' => $columns,
-        //         'rows' => $rows
-        //     ];
-        // }
 
         // multi button and single button manage 
         private function extractCtaButtons($cta)
