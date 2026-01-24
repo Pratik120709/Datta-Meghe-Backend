@@ -140,14 +140,6 @@ class MicroPageSectionsSeeder extends Seeder
                         "group" => "sections",
                         "repeatable" => true,
                         "fields" => [
-
-                            // ---------- SECTION TITLE ----------
-                            [
-                                "type"  => "text",
-                                "name"  => "title",
-                                "label" => "Section Title"
-                            ],
-
                             // ================= CONTENT FLOW =================
                             [
                                 "type" => "content_flow",

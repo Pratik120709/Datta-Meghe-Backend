@@ -9,6 +9,7 @@ use App\Models\PageSection;
 use Illuminate\Support\Str;
 use Livewire\WithFileUploads;
 use App\Models\SectionMaster; 
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class MicroPageCrud extends Component
     {
@@ -85,54 +86,69 @@ class MicroPageCrud extends Component
             $this->content[$group] = array_values($this->content[$group]);
         }
 
-        /**
- * Add a new content flow block
- */
-public function addContentFlow($group, $index, $field)
-{
-    if (!isset($this->content[$group][$index][$field])) {
-        $this->content[$group][$index][$field] = [];
-    }
+        // Manage Univarsal filds
+        public function addContentFlow($group, $index, $field)
+        {
+            if (!isset($this->content[$group][$index][$field])) {
+                $this->content[$group][$index][$field] = [];
+            }
 
-    $this->content[$group][$index][$field][] = [
-        'type'  => '',
-        'value' => []
-    ];
-}
-
-/**
- * Remove a content flow block
- */
-public function removeContentFlow($group, $index, $field, $cfIndex)
-{
-    if (isset($this->content[$group][$index][$field][$cfIndex])) {
-        unset($this->content[$group][$index][$field][$cfIndex]);
-        $this->content[$group][$index][$field] =
-            array_values($this->content[$group][$index][$field]);
-    }
-}
+            $this->content[$group][$index][$field][] = [
+                'type'  => '',
+                'value' => []
+            ];
+        }
 
 
-       public function addNested($path)
-{
-    data_set($this->content, $path, array_merge(
-        data_get($this->content, $path, []),
-        [[]]
-    ));
-}
+        public function removeContentFlow($group, $index, $field, $cfIndex)
+        {
+            if (isset($this->content[$group][$index][$field][$cfIndex])) {
+                unset($this->content[$group][$index][$field][$cfIndex]);
+                $this->content[$group][$index][$field] =
+                    array_values($this->content[$group][$index][$field]);
+            }
+        }
 
-public function removeNested($path, $index)
-{
-    $data = data_get($this->content, $path, []);
-    unset($data[$index]);
-    data_set($this->content, $path, array_values($data));
-}
+
+            public function addNested($path)
+        {
+            data_set($this->content, $path, array_merge(
+                data_get($this->content, $path, []),
+                [[]]
+            ));
+        }
+
+        public function removeNested($path, $index)
+        {
+            $data = data_get($this->content, $path, []);
+            unset($data[$index]);
+            data_set($this->content, $path, array_values($data));
+        }
+
+
+        // manage img Uploding
+        private function handleImagesRecursively(array &$data, $folder = 'micropages')
+        {
+            foreach ($data as $key => &$value) {
+
+                // IMAGE FILE
+                if ($value instanceof TemporaryUploadedFile) {
+                    $value = $value->store($folder, 'public');
+                }
+
+                // NESTED ARRAY (group / repeatable)
+                elseif (is_array($value)) {
+                    $this->handleImagesRecursively($value, $folder);
+                }
+            }
+        }
 
 
 
 
         public function save()
         {
+             $this->handleImagesRecursively($this->content);
            MicroPage::updateOrCreate(
                     ['mp_id' => $this->editingPageId],
                     [
@@ -140,9 +156,9 @@ public function removeNested($path, $index)
                         'page_slug'       => $this->page_slug, 
                         'cta_key'         => $this->cta_key,
                         'title'           => $this->title,
-                        'slug'            => $this->slug
-                            ? Str::slug($this->slug)
-                            : Str::slug($this->title),
+                        'slug'            => $this->slug,
+                            //  Str::slug($this->slug),
+                            // : Str::slug($this->title),
                         'content'         => $this->content,
                         'status'          => 1
                     ]
@@ -191,13 +207,14 @@ public function removeNested($path, $index)
         {
             $page = MicroPage::where('mp_id', $id)->firstOrFail();
 
-            // 🔥 MOST IMPORTANT (EDIT MODE ON)
+            // MOST IMPORTANT (EDIT MODE ON)
             $this->editingPageId   = $page->mp_id;
 
             // form fields fill
             $this->page_section_id = $page->page_section_id;
             $this->cta_key         = $page->cta_key;
             $this->title           = $page->title;
+            $this->slug            = $page->slug;
 
             // schema reload (very important)
             $this->loadSection();

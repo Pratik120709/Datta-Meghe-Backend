@@ -84,7 +84,9 @@ public function showBySlug($pageSlug, $microSlug)
         'sections' => [
             [
                 // 👇 THIS IS WHAT YOUR REACT NEEDS
-                'section_id' => $microPage->pageSection->section_key,
+                // 'section_id' => $microPage->pageSection->section_key,
+                'section_id' => $microPage->pageSection->ps_id,
+
 
                 'data' => [
                     [
