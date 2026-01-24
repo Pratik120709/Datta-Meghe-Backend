@@ -204,12 +204,23 @@
                         </ul>
                         <ul class="nav-second-level">
                             @if (auth()->user()->role === 'super_admin')
-                                <a href="{{ route('super.pages') }}" class="tp-link">
+                                <a href="{{ route('super.menus') }}" class="tp-link">
                                     <i class="ti ti-point"></i> Menus
                                 </a>
                             @elseif(auth()->user()->role === 'admin')
                                 <a href="{{ route('admin.pages') }}" class="tp-link">
                                     <i class="ti ti-point"></i> Menus
+                                </a>
+                            @endif
+                        </ul>
+                         <ul class="nav-second-level">
+                            @if (auth()->user()->role === 'super_admin')
+                                <a href="{{ route('super.independent-pages') }}" class="tp-link">
+                                    <i class="ti ti-point"></i> Independent Pages
+                                </a>
+                            @elseif(auth()->user()->role === 'admin')
+                                <a href="{{ route('admin.independent-pages') }}" class="tp-link">
+                                    <i class="ti ti-point"></i> Independent Pages
                                 </a>
                             @endif
                         </ul>

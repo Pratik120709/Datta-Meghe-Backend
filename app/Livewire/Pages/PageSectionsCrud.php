@@ -23,62 +23,29 @@ class PageSectionsCrud extends Component
     public $content = [];
     public $sectionsList = [];
     public $editingSectionId = null;
-    public $showForm = false;
+    public $showForm = false; 
 
 
-    // public function mount($page)
-    // {
-    //     $this->page = Page::findOrFail($page);
-    //     $this->page_id = $this->page->id;
-    //     $this->page_name = $this->page->page_title;
-       
-    // }
     public function mount($page)
-{
-    $this->page = Page::findOrFail($page);
+    {
+        $this->page = Page::findOrFail($page);
 
-    $this->page_id   = $this->page->id;
-    $this->page_name = $this->page->page_title;
+        $this->page_id   = $this->page->id;
+        $this->page_name = $this->page->page_title;
+        $this->page_type = $this->page->page_type;
+    }
 
-    // ✅ ADD ONLY THIS LINE
-    $this->page_type = $this->page->page_type;
-}
-
-
-    // public function getSectionsProperty()
-    // {
-    //     return SectionMaster::where('status',1)->get();
-    // }
 
     public function getSectionsProperty()
-{
-    $keys = SectionMap::forSource($this->sectionSource);
+    {
+        $keys = SectionMap::forSource($this->sectionSource);
 
-    return SectionMaster::where('status', 1)
-        ->whereIn('section_key', $keys)
-        ->get();
-}
+        return SectionMaster::where('status', 1)
+            ->whereIn('section_key', $keys)
+            ->get();
+    }
 
 
-
-    // public function loadSection()
-    // {
-    //     if (!$this->section_key) {
-    //         $this->schema = [];
-    //         return;
-    //     }
-
-    //     $section = SectionMaster::where('section_key', $this->section_key)->first();
-
-    //     if ($section) {
-    //         $this->schema = is_array($section->form_schema)
-    //             ? $section->form_schema
-    //             : json_decode($section->form_schema, true);
-
-    //         $this->content = [];
-    //     }
-
-    // }
     public function loadSection()
     {
         if (!$this->section_key) {

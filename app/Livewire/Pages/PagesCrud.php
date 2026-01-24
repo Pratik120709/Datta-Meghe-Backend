@@ -23,9 +23,17 @@ class PagesCrud extends Component
         $this->loadPages();
     }
 
-    public function loadPages()
+    // public function loadPages()
+    // {
+    //     $this->pages = page::latest()->get();
+    // }
+
+     public function loadPages()
     {
-        $this->pages = page::latest()->get();
+        $this->pages = page::whereIn('page_type', [
+            'institute',
+            'non_institute'
+        ])->latest()->get();
     }
 
     public function resetForm()

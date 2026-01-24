@@ -274,7 +274,57 @@ class MicroPageSectionsSeeder extends Seeder
         );
 
 
+        // Tab menu
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'tab_menu'],
+            [
+                'section_name' => 'Top Tab Menu',
+                'form_schema' => json_encode([
+                    [
+                        "group" => "tabs",
+                        "repeatable" => true,
+                        "fields" => [
 
+                            // TAB TITLE
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Tab Title"
+                            ],
 
+                            // TAB TYPE
+                            [
+                                "type" => "select",
+                                "name" => "type",
+                                "label" => "Tab Type",
+                                "options" => ["page", "dropdown", "pdf"]
+                            ],
+
+                            // PAGE SELECT (ONLY IF TYPE = page)
+                            [
+                                "type" => "page_select",
+                                "name" => "page_id",
+                                "label" => "Select Page",
+                                "show_if" => [
+                                    "type" => "page"
+                                ]
+                            ],
+
+                            // PDF UPLOAD (ONLY IF TYPE = pdf)
+                            [
+                                "type" => "file",
+                                "name" => "pdf",
+                                "label" => "Upload PDF",
+                                "show_if" => [
+                                    "type" => "pdf"
+                                ]
+                            ]
+                        ]
+                    ]
+                ]),
+                'view_file' => 'micro-pages.tab_menu',
+                'status' => 1
+            ]
+        );
     }
 }

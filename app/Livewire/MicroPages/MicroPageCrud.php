@@ -2,10 +2,11 @@
 
 namespace App\Livewire\MicroPages;
 
+use App\Models\page;
 use Livewire\Component;
 use App\Models\MicroPage;
-use App\Models\PageSection;
 
+use App\Models\PageSection;
 use Illuminate\Support\Str;
 use Livewire\WithFileUploads;
 use App\Models\SectionMaster; 
@@ -23,6 +24,8 @@ class MicroPageCrud extends Component
         public $slug;
         public $cta_key;
         public $pageSection;
+        public $pages;
+        public $showForm = false;
 
         public $microPages = [];
         public $editId = null;
@@ -40,6 +43,9 @@ class MicroPageCrud extends Component
         
         public function mount($pageSectionId)
         {
+            // tab menu
+            $this->pages = page::where('status', 1)->get();
+            
             // Load PageSection with Page relation
             $this->pageSection = PageSection::with('page')
                 ->findOrFail($pageSectionId);
@@ -74,7 +80,18 @@ class MicroPageCrud extends Component
                 $this->schema = json_decode($section->form_schema, true);
                 $this->content = []; // reset when section changes
             }
+           $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
+            if ($schemaModel) {
+
+                $this->schema = is_array($schemaModel->form_schema)
+                    ? $schemaModel->form_schema
+                    : json_decode($schemaModel->form_schema, true);
+            } else {
+                $this->schema = [];
+            }
+             $this->showForm = true;
         }
+        
         public function addRepeatableItem($group)
         {
             $this->content[$group][] = [];
@@ -110,7 +127,7 @@ class MicroPageCrud extends Component
         }
 
 
-            public function addNested($path)
+        public function addNested($path)
         {
             data_set($this->content, $path, array_merge(
                 data_get($this->content, $path, []),
@@ -143,13 +160,32 @@ class MicroPageCrud extends Component
             }
         }
 
-
-
-
         public function save()
         {
-             $this->handleImagesRecursively($this->content);
-           MicroPage::updateOrCreate(
+            // STEP 2: tab menu
+            if (isset($this->content['tabs'])) {
+                foreach ($this->content['tabs'] as &$tab) {
+
+                    if (($tab['type'] ?? '') === 'page') {
+                        unset($tab['pdf'], $tab['items']);
+                    }
+
+                    if (($tab['type'] ?? '') === 'pdf') {
+                        unset($tab['page_id'], $tab['items']);
+
+                        if (isset($tab['pdf']) && is_object($tab['pdf'])) {
+                            $tab['pdf'] = $tab['pdf']->store('micro-pages', 'public');
+                        }
+                    }
+
+                   if (($tab['type'] ?? '') === 'dropdown') {
+                        unset($tab['page_id'], $tab['pdf']);
+                        $tab['items'] = array_values($tab['items'] ?? []);
+                    }
+                }
+            }
+            $this->handleImagesRecursively($this->content);
+            MicroPage::updateOrCreate(
                     ['mp_id' => $this->editingPageId],
                     [
                         'page_section_id' => $this->page_section_id,
@@ -165,13 +201,28 @@ class MicroPageCrud extends Component
                 );
 
                     // reset only AFTER save
-               $this->reset(['cta_key', 'title', 'slug', 'content', 'editingPageId']);
+                $this->reset(['cta_key', 'title', 'slug', 'content', 'editingPageId']);
 
                 session()->flash('success', 'Micro Page Saved Successfully');
                 $this->loadMicroPages();
         }
 
-       
+        // tab menu
+        public function addTab()
+        {
+            $this->content['tabs'][] = [
+                'title' => '',
+                'type' => ''
+            ];
+        }
+
+        public function addDropdownItem($index)
+        {
+            $this->content['tabs'][$index]['items'][] = [
+                'title' => '',
+                'page_id' => ''
+            ];
+        }
 
 
         // multi button and single button manage 
@@ -238,6 +289,17 @@ class MicroPageCrud extends Component
             $this->schema = [];
             $this->content = [];
             $this->editId  = null;
+        }
+
+        public function openForm()
+        {
+            $this->resetForm();
+            $this->showForm = true;
+        }
+
+        public function closeForm()
+        {
+            $this->showForm = false;
         }
 
         public function render()

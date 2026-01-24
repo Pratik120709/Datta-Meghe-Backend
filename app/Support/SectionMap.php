@@ -66,6 +66,12 @@
                 'about_VisionMission_Section',
             ],
 
+            // MicroPagesSectionSeeder
+            'mp' => [
+              'training_placement_cell',
+              'tab_menu',  
+            ],
+
             default => [],
         };
     }
