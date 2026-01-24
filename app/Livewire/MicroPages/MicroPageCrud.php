@@ -140,9 +140,9 @@ public function removeNested($path, $index)
                         'page_slug'       => $this->page_slug, 
                         'cta_key'         => $this->cta_key,
                         'title'           => $this->title,
-                        'slug'            => $this->slug
-                            ? Str::slug($this->slug)
-                            : Str::slug($this->title),
+                        'slug'            => $this->slug,
+                            // ? Str::slug($this->slug)
+                            // : Str::slug($this->title),
                         'content'         => $this->content,
                         'status'          => 1
                     ]
@@ -198,6 +198,7 @@ public function removeNested($path, $index)
             $this->page_section_id = $page->page_section_id;
             $this->cta_key         = $page->cta_key;
             $this->title           = $page->title;
+            $this->slug            = $page->slug;
 
             // schema reload (very important)
             $this->loadSection();
