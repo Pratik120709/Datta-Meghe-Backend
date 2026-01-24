@@ -75,8 +75,13 @@
 
     {{-- ================= IMAGE ================= --}}
     @if ($field['type'] === 'image')
-        <input type="file" class="form-control mb-2"
-            wire:model="content.{{ $model }}.{{ $field['name'] }}">
+        {{-- <input type="file" class="form-control mb-2"
+            wire:model="content.{{ $model }}.{{ $field['name'] }}"> --}}
+            <input type="file"
+    class="form-control mb-2"
+    wire:key="img-{{ $model }}-{{ $field['name'] }}"
+    wire:model="content.{{ $model }}.{{ $field['name'] }}">
+
     @endif
 
 @endforeach
