@@ -9,14 +9,19 @@ use App\Models\MicroPage;
 use App\Models\PageSection;
 use Illuminate\Support\Str;
 use Livewire\WithFileUploads;
-use App\Models\SectionMaster; 
+use App\Models\SectionMaster;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Facades\Image;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class MicroPageCrud extends Component
     {
         public $page_section_id;
-        public $page_slug; 
-        public $section_key;      
+        public $page_slug;
+        public $section_key;
         public $schema = [];      // form_schema
         public $content = [];     // final JSON
 
@@ -31,7 +36,7 @@ class MicroPageCrud extends Component
         public $editId = null;
         public $ctaButtons = [];
         public $editingPageId = null;
-      
+
         use WithFileUploads;
 
         public function loadMicroPages()
@@ -40,19 +45,19 @@ class MicroPageCrud extends Component
                 ->latest()
                 ->get();
         }
-        
+
         public function mount($pageSectionId)
         {
             // tab menu
             $this->pages = page::where('status', 1)->get();
-            
+
             // Load PageSection with Page relation
             $this->pageSection = PageSection::with('page')
                 ->findOrFail($pageSectionId);
 
             // Basic identifiers
             $this->page_section_id = $this->pageSection->ps_id;
-            $this->page_slug       = $this->pageSection->page->slug; 
+            $this->page_slug       = $this->pageSection->page->slug;
 
             // Handle CTA buttons from section content
             $content = $this->pageSection->section_content ?? [];
@@ -91,7 +96,7 @@ class MicroPageCrud extends Component
             }
              $this->showForm = true;
         }
-        
+
         public function addRepeatableItem($group)
         {
             $this->content[$group][] = [];
@@ -144,21 +149,54 @@ class MicroPageCrud extends Component
 
 
         // manage img Uploding
-        private function handleImagesRecursively(array &$data, $folder = 'micropages')
-        {
-            foreach ($data as $key => &$value) {
+private function handleImagesRecursively(array &$data, $folder = 'micropages')
+{
+    $manager = new ImageManager(new Driver());
 
-                // IMAGE FILE
-                if ($value instanceof TemporaryUploadedFile) {
-                    $value = $value->store($folder, 'public');
-                }
+    foreach ($data as $key => &$value) {
 
-                // NESTED ARRAY (group / repeatable)
-                elseif (is_array($value)) {
-                    $this->handleImagesRecursively($value, $folder);
-                }
+        if ($value instanceof TemporaryUploadedFile) {
+
+            // 🔹 EXCEL FILE
+            if ($key === 'excel-file') {
+
+                $excelData = Excel::toArray([], $value);
+
+                $value = [
+                    'file_name' => $value->getClientOriginalName(),
+                    'rows'      => $excelData[0] ?? []
+                ];
+
+            } else {
+
+                // 🔹 IMAGE COMPRESS
+                $extension = $value->getClientOriginalExtension();
+                $fileName  = Str::uuid() . '.' . $extension;
+                $path      = $folder . '/' . $fileName;
+
+                $image = $manager->read($value->getRealPath());
+
+                // resize (optional)
+                $image->resize(1200, null, function ($constraint) {
+                    $constraint->aspectRatio();
+                    $constraint->upsize();
+                });
+
+                // compress & save
+                Storage::disk('public')->put(
+                    $path,
+                    (string) $image->encodeByExtension($extension, 70)
+                );
+
+                $value = $path;
             }
+
+        } elseif (is_array($value)) {
+            $this->handleImagesRecursively($value, $folder);
         }
+    }
+}
+
 
         public function save()
         {
@@ -189,7 +227,7 @@ class MicroPageCrud extends Component
                     ['mp_id' => $this->editingPageId],
                     [
                         'page_section_id' => $this->page_section_id,
-                        'page_slug'       => $this->page_slug, 
+                        'page_slug'       => $this->page_slug,
                         'cta_key'         => $this->cta_key,
                         'title'           => $this->title,
                         'slug'            => $this->slug,
@@ -225,7 +263,7 @@ class MicroPageCrud extends Component
         }
 
 
-        // multi button and single button manage 
+        // multi button and single button manage
         private function extractCtaButtons($cta)
         {
             $buttons = [];
@@ -247,7 +285,7 @@ class MicroPageCrud extends Component
             if (is_array($cta) && isset($cta['has_micro_page']) && $cta['has_micro_page'] === true) {
                 $buttons[] = [
                     'label'   => $cta['cta_label'] ?? 'View More',
-                    'cta_key' => null, 
+                    'cta_key' => null,
                 ];
             }
 
@@ -313,4 +351,3 @@ class MicroPageCrud extends Component
     }
 
 
-    
