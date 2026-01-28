@@ -51,8 +51,8 @@ class MicroPageSectionsSeeder extends Seeder
         //         'status' => 1
         //     ]
         // );
-        
-        // multi micro-pages 
+
+        // multi micro-pages
         // SectionMaster::updateOrCreate(
         //     ['section_key' => 'micro_content_section'],
         //     [
@@ -164,7 +164,7 @@ class MicroPageSectionsSeeder extends Seeder
                                                     ["type"=>"text","name"=>"designation","label"=>"Designation"],
                                                     ["type"=>"text","name"=>"qualifications","label"=>"Qualifications"],
                                                     ["type"=>"email","name"=>"email","label"=>"Email"],
-                                                    ["type"=>"image","name"=>"image","label"=>"Dean Image"]
+                                                    ["type"=>"image","name"=>"image","label"=>"Dean Image"],
                                                 ]
                                             ],
 
@@ -219,7 +219,8 @@ class MicroPageSectionsSeeder extends Seeder
                                                 "name" => "thead",
                                                 "label" => "Table Header",
                                                 "fields" => [
-                                                    ["type"=>"text","name"=>"value","label"=>"Header Column"]
+                                                    ["type"=>"text","name"=>"value","label"=>"Header Column"],
+                                                    ["type"=>"image","name"=>"excel-file","label"=>"Excel File"]
                                                 ]
                                             ],
                                             [
@@ -269,7 +270,7 @@ class MicroPageSectionsSeeder extends Seeder
 
                 'view_file' => 'micro-pages.training_placement_cell',
                 'status' => 1
-            
+
             ]
         );
 
