@@ -71,26 +71,29 @@ class MicroPageCrud extends Component
         }
 
         public function loadSection()
-        {
-            $section = SectionMaster::where('section_key', $this->section_key)
-                ->where('view_file', 'like', 'micro-pages.%')
-                ->first();
+{
+    if (!$this->section_key) {
+        $this->schema = [];
+        return;
+    }
 
-            if ($section) {
-                $this->schema = json_decode($section->form_schema, true);
-                $this->content = []; // reset when section changes
-            }
-           $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
-            if ($schemaModel) {
+    $schemaModel = SectionMaster::where('section_key', $this->section_key)
+        ->where('view_file', 'like', 'micro-pages.%')
+        ->first();
 
-                $this->schema = is_array($schemaModel->form_schema)
-                    ? $schemaModel->form_schema
-                    : json_decode($schemaModel->form_schema, true);
-            } else {
-                $this->schema = [];
-            }
-             $this->showForm = true;
-        }
+    if (!$schemaModel) {
+        $this->schema = [];
+        return;
+    }
+
+    $this->schema = is_array($schemaModel->form_schema)
+        ? $schemaModel->form_schema
+        : json_decode($schemaModel->form_schema, true);
+
+    $this->showForm = true;
+}
+
+
         
         public function addRepeatableItem($group)
         {
@@ -258,24 +261,30 @@ class MicroPageCrud extends Component
         {
             $page = MicroPage::where('mp_id', $id)->firstOrFail();
 
-            // MOST IMPORTANT (EDIT MODE ON)
-            $this->editingPageId   = $page->mp_id;
+            $this->editingPageId = $page->mp_id;
 
-            // form fields fill
             $this->page_section_id = $page->page_section_id;
-            $this->cta_key         = $page->cta_key;
-            $this->title           = $page->title;
-            $this->slug            = $page->slug;
+            $this->cta_key = $page->cta_key;
+            $this->title = $page->title;
+            $this->slug  = $page->slug;
 
-            // schema reload (very important)
+            // 🔥 MOST IMPORTANT FIX
+            $pageSection = PageSection::find($page->page_section_id);
+            $this->section_key = $pageSection?->section_key;
+
+            // load schema AFTER section_key
             $this->loadSection();
 
-            // content (NO json_decode)
-            $this->content = $page->content ?? [];
+            // decode content properly
+            $this->content = is_array($page->content)
+                ? $page->content
+                : json_decode($page->content, true);
 
-            // optional: UX helper
-            // $this->dispatch('scrollToTop');
+            $this->showForm = true;
         }
+
+
+
 
         public function deletePage($id)
         {

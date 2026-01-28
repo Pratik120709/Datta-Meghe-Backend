@@ -36,11 +36,12 @@
 
                                 <button wire:click="delete({{ $page->id }})"
                                     class="btn btn-sm btn-danger">Delete</button>
+                               <a href="{{ route('super.independent.sections', $page->id) }}"
+   class="btn btn-sm btn-primary">
+   Add Sections
+</a>
 
-                                <a href="{{ route('super.page.sections', $page->id) }}"
-                                    class="btn btn-sm btn-primary">
-                                    Add Sections
-                                </a>
+
                             </td>
                         </tr>
                     @endforeach

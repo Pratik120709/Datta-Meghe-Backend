@@ -6,6 +6,7 @@ use App\Livewire\Post\AllCards;
 use App\Livewire\Menus\MenusCrud;
 use App\Livewire\Pages\PagesCrud;
 use App\Livewire\Post\SubPageForm;
+use App\Livewire\MicroPages\Sections;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Pages\PageSectionsCrud;
 use App\Livewire\MicroPages\MicroPageCrud;
@@ -61,27 +62,22 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
     Route::get('/super-admin/dashboard', function () {
         return view('super-admin.dashboard');
     })->name('super.dashboard');
-
-    
-
-
-
-
-
-
-
     
     Route::get('/super-admin/pages', PagesCrud::class)->name('super.pages');
 
     Route::get('/super-admin/pages/{page}/sections', PageSectionsCrud::class)->name('super.page.sections');
 
     Route::get('/super-admin/pages/{pageSectionId}/micro-pages',MicroPageCrud::class)->name('super.micro.pages');
-
-    
         
     Route::get('/super-admin/menus', MenusCrud::class)->name('super.menus');
 
     Route::get('/super-admin/independet-micro-pages', IndependentMicroPages::class)->name('super.independent-pages');
+    // Route::get('/super-admin/page/{page}/independent-page-section', Sections::class)->name('super.independent.sections');
+     Route::get(
+        '/super-admin/page/{page}/independent-page-section',
+       Sections::class
+    )->name('super.independent.sections');
+
 
 
 
