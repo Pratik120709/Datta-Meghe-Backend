@@ -4,39 +4,104 @@ namespace App\Livewire\Menus;
 
 use Livewire\Component;
 use App\Models\Menu;
+use App\Models\Page; // Assuming you have a Page model
+use Livewire\WithFileUploads;
+use Illuminate\Support\Facades\Storage;
 
 class MenusCrud extends Component
 {
-    public $showForm = false;
+    use WithFileUploads;
 
+    public $showForm = false;
     public $menu_id;
-    public $bar_type;
-    public $title;
-    public $link_type;
-    public $custom_url;
-    public $position;
-    public $parent_id;
-    public $sort_order;
-    public $status = 1;
-    public $menus;
+
+    // Form fields
+    public $bar_type = 'header';
+    public $title = '';
+    public $link_type = 'none';
+    public $page_id = null;
+    public $section_id = '';
+    public $custom_url = '';
+    public $position = 'main';
+    public $parent_id = null;
+    public $campus_type = 'main';
+    public $icon = null;
+    public $image = null;
+    public $description = '';
+    public $sort_order = 0;
+    public $status = 'active';
+    public $micro_page_id = null;
+    public $column_position = null;
+
+    // For file uploads
+    public $icon_file = null;
+    public $image_file = null;
+
+    // Data lists
+    public $menus = [];
+    public $pages = [];
+    public $parentMenus = [];
+    public $microPages = [];
 
     protected $rules = [
-        'bar_type'   => 'required',
-        'title'      => 'required|string|max:255',
-        'link_type'  => 'required',
-        'custom_url' => 'nullable|string|max:255',
-        'position'   => 'nullable',
-        'sort_order' => 'nullable|integer',
+    //     'bar_type' => 'required|in:header,footer',
+    //     'title' => 'required|string|max:255',
+    //     'link_type' => 'required|in:none,page,section,custom,micro_page',
+    //     'page_id' => 'nullable|required_if:link_type,page|exists:pages,id',
+    //     'section_id' => 'nullable|string|max:255',
+    //     'custom_url' => 'nullable|required_if:link_type,custom|url|max:500',
+    //     'position' => 'required|in:top,main,footer,bottom',
+    //     'parent_id' => 'nullable|exists:menus,bar_id',
+    //     'campus_type' => 'required|in:main,off,none',
+    //     'icon_file' => 'nullable|image|max:2048',
+    //     'image_file' => 'nullable|image|max:2048',
+    //     'description' => 'nullable|string|max:500',
+    //     'sort_order' => 'required|integer',
+    //     'status' => 'required|in:active,inactive',
+    //     'micro_page_id' => 'nullable|required_if:link_type,micro_page|exists:pages,id',
+    //     'column_position' => 'nullable|in:column1,column2,column3,bottom',
     ];
 
-       public function mount()
+    public function mount()
     {
-        $this->loadMenus();
+        $this->loadData();
     }
 
-    public function loadMenus()
+    public function loadData()
     {
-        $this->menus = Menu::latest()->get();
+        $this->menus = Menu::orderBy('sort_order')->get();
+        $this->pages = Page::where('status', 1)->get(); // Load active pages
+         $this->microPages = Page::where('status', 1)
+        ->where('page_type', 'independent_pages')
+        ->get();
+        $this->loadParentMenus();
+    }
+
+    public function loadParentMenus()
+    {
+        // Load parent menus based on bar_type and position
+        $this->parentMenus = Menu::where('bar_type', $this->bar_type)
+            ->where('position', $this->position)
+            ->whereNull('parent_id')
+            ->orderBy('sort_order')
+            ->get();
+    }
+    public function updatedLinkType()
+{
+    if ($this->link_type !== 'micro_page') {
+        $this->micro_page_id = null;
+    }
+}
+
+
+    public function updatedBarType()
+    {
+        $this->loadParentMenus();
+    }
+
+    public function updatedPosition()
+    {
+        $this->loadParentMenus();
     }
 
     public function openForm()
@@ -48,23 +113,47 @@ class MenusCrud extends Component
     public function closeForm()
     {
         $this->showForm = false;
+        $this->resetForm();
     }
 
     public function store()
     {
-        $this->validate();
+
+        // $this->validate();
+
+        // Handle file uploads
+        $iconPath = $this->icon;
+        $imagePath = $this->image;
+
+        if ($this->icon_file) {
+            $iconPath = $this->icon_file->store('menu-icons', 'public');
+        }
+
+        if ($this->image_file) {
+            $imagePath = $this->image_file->store('menu-images', 'public');
+        }
 
         Menu::create([
-            'bar_type'   => $this->bar_type,
-            'title'      => $this->title,
-            'link_type'  => $this->link_type,
-            'custom_url' => $this->custom_url,
-            'position'   => $this->position,
-            'parent_id'  => $this->parent_id,
+            'bar_type' => $this->bar_type,
+            'title' => $this->title,
+            'link_type' => $this->link_type,
+            'page_id' => $this->link_type === 'page' ? $this->page_id : null,
+            'section_id' => $this->link_type === 'section' ? $this->section_id : null,
+            'custom_url' => $this->link_type === 'custom' ? $this->custom_url : null,
+            'position' => $this->position,
+            'parent_id' => $this->parent_id,
+            'campus_type' => $this->campus_type,
+            'icon' => $iconPath,
+            'image' => $imagePath,
+            'description' => $this->description,
             'sort_order' => $this->sort_order,
+            'status' => $this->status,
+            'micro_page_id' => $this->link_type === 'micro_page' ? $this->micro_page_id : null,
+            'column_position' => $this->column_position,
         ]);
 
         $this->closeForm();
+        $this->loadData();
         session()->flash('success', 'Menu added successfully.');
     }
 
@@ -72,39 +161,91 @@ class MenusCrud extends Component
     {
         $menu = Menu::findOrFail($id);
 
-        $this->menu_id   = $menu->id;
-        $this->bar_type  = $menu->bar_type;
-        $this->title     = $menu->title;
+        $this->menu_id = $menu->id;
+        $this->bar_type = $menu->bar_type;
+        $this->title = $menu->title;
         $this->link_type = $menu->link_type;
+        $this->page_id = $menu->page_id;
+        $this->section_id = $menu->section_id;
         $this->custom_url = $menu->custom_url;
-        $this->position  = $menu->position;
+        $this->position = $menu->position;
         $this->parent_id = $menu->parent_id;
+        $this->campus_type = $menu->campus_type;
+        $this->icon = $menu->icon;
+        $this->image = $menu->image;
+        $this->description = $menu->description;
         $this->sort_order = $menu->sort_order;
+        $this->status = $menu->status;
+        $this->micro_page_id = $menu->micro_page_id;
+        $this->column_position = $menu->column_position;
 
+        $this->loadParentMenus();
         $this->showForm = true;
     }
 
     public function update()
     {
-        $this->validate();
+        // $this->validate();
 
-        Menu::where('id', $this->menu_id)->update([
-            'bar_type'   => $this->bar_type,
-            'title'      => $this->title,
-            'link_type'  => $this->link_type,
-            'custom_url' => $this->custom_url,
-            'position'   => $this->position,
-            'parent_id'  => $this->parent_id,
+        $menu = Menu::findOrFail($this->menu_id);
+
+        // Handle file uploads
+        $iconPath = $menu->icon;
+        $imagePath = $menu->image;
+
+        if ($this->icon_file) {
+            // Delete old icon if exists
+            if ($menu->icon && Storage::disk('public')->exists($menu->icon)) {
+                Storage::disk('public')->delete($menu->icon);
+            }
+            $iconPath = $this->icon_file->store('menu-icons', 'public');
+        }
+
+        if ($this->image_file) {
+            // Delete old image if exists
+            if ($menu->image && Storage::disk('public')->exists($menu->image)) {
+                Storage::disk('public')->delete($menu->image);
+            }
+            $imagePath = $this->image_file->store('menu-images', 'public');
+        }
+        $menu->update([
+            'bar_type' => $this->bar_type,
+            'title' => $this->title,
+            'link_type' => $this->link_type,
+            'page_id' => $this->link_type === 'page' ? $this->page_id : null,
+            'section_id' => $this->link_type === 'section' ? $this->section_id : null,
+            'custom_url' => $this->link_type === 'custom' ? $this->custom_url : null,
+            'position' => $this->position,
+            'parent_id' => $this->parent_id,
+            'campus_type' => $this->campus_type,
+            'icon' => $iconPath,
+            'image' => $imagePath,
+            'description' => $this->description,
             'sort_order' => $this->sort_order,
+            'status' => $this->status,
+            'micro_page_id' => $this->link_type === 'micro_page' ? $this->micro_page_id : null,
+            'column_position' => $this->column_position,
         ]);
 
         $this->closeForm();
+        $this->loadData();
         session()->flash('success', 'Menu updated successfully.');
     }
 
     public function delete($id)
     {
-        Menu::findOrFail($id)->delete();
+        $menu = Menu::findOrFail($id);
+
+        // Delete associated files
+        if ($menu->icon && Storage::disk('public')->exists($menu->icon)) {
+            Storage::disk('public')->delete($menu->icon);
+        }
+        if ($menu->image && Storage::disk('public')->exists($menu->image)) {
+            Storage::disk('public')->delete($menu->image);
+        }
+
+        $menu->delete();
+        $this->loadData();
         session()->flash('success', 'Menu deleted successfully.');
     }
 
@@ -115,15 +256,34 @@ class MenusCrud extends Component
             'bar_type',
             'title',
             'link_type',
+            'page_id',
+            'section_id',
             'custom_url',
             'position',
             'parent_id',
+            'campus_type',
+            'icon_file',
+            'image_file',
+            'description',
             'sort_order',
+            'status',
+            'micro_page_id',
+            'column_position',
         ]);
+
+        // Reset file inputs
+        $this->icon = null;
+        $this->image = null;
+        $this->bar_type = 'header';
+        $this->link_type = 'none';
+        $this->position = 'main';
+        $this->campus_type = 'main';
+        $this->status = 'active';
+        $this->sort_order = 0;
     }
 
-  public function render()
+    public function render()
     {
-        return view('livewire.menus.menus-crud')->layout('components.layouts.app');
+        return view('livewire.menus.menus-crud');
     }
 }
