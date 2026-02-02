@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\PageApiController;
 use App\Http\Controllers\Api\MicroPageApiController;
 
@@ -16,3 +17,7 @@ Route::get(
     '/pages/{pageSlug}/micro-pages/{microSlug}',
     [MicroPageApiController::class, 'showBySlug']
 );
+
+Route::get('/menus', [MenuController::class, 'index']);
+Route::get('/menus/Header', [MenuController::class, 'Header']);
+Route::get('/menus/Footer', [MenuController::class, 'Footer']);

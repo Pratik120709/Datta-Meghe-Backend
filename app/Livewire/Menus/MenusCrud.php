@@ -40,7 +40,7 @@ class MenusCrud extends Component
     // Data lists
     public $menus = [];
     public $pages = [];
-    public $parentMenus = [];
+    // public $parentMenus = [];
     public $microPages = [];
 
     protected $rules = [
@@ -64,7 +64,7 @@ class MenusCrud extends Component
 
     public function mount()
     {
-        $this->loadData();
+        $this->loadData(); 
     }
 
     public function loadData()
@@ -74,35 +74,35 @@ class MenusCrud extends Component
          $this->microPages = Page::where('status', 1)
         ->where('page_type', 'independent_pages')
         ->get();
-        $this->loadParentMenus();
+        // $this->loadParentMenus();
     }
 
-    public function loadParentMenus()
-    {
-        // Load parent menus based on bar_type and position
-        $this->parentMenus = Menu::where('bar_type', $this->bar_type)
-            ->where('position', $this->position)
-            ->whereNull('parent_id')
-            ->orderBy('sort_order')
-            ->get();
-    }
+    // public function loadParentMenus()
+    // {
+    //     // Load parent menus based on bar_type and position
+    //     $this->parentMenus = Menu::where('bar_type', $this->bar_type)
+    //         ->where('position', $this->position)
+    //         ->whereNull('parent_id')
+    //         ->orderBy('sort_order')
+    //         ->get();
+    // }
     public function updatedLinkType()
-{
-    if ($this->link_type !== 'micro_page') {
-        $this->micro_page_id = null;
-    }
-}
-
-
-    public function updatedBarType()
     {
-        $this->loadParentMenus();
+        if ($this->link_type !== 'micro_page') {
+            $this->micro_page_id = null;
+        }
     }
 
-    public function updatedPosition()
-    {
-        $this->loadParentMenus();
-    }
+
+    // public function updatedBarType()
+    // {
+    //     $this->loadParentMenus();
+    // }
+
+    // public function updatedPosition()
+    // {
+    //     $this->loadParentMenus();
+    // }
 
     public function openForm()
     {
@@ -179,7 +179,7 @@ class MenusCrud extends Component
         $this->micro_page_id = $menu->micro_page_id;
         $this->column_position = $menu->column_position;
 
-        $this->loadParentMenus();
+        // $this->loadParentMenus();
         $this->showForm = true;
     }
 

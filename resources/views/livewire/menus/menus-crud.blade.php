@@ -126,7 +126,7 @@
                         @error('position') <span class="text-danger">{{ $message }}</span> @enderror
                     </div>
 
-                    <div class="col-md-6 mb-3">
+                    {{-- <div class="col-md-6 mb-3">
                         <label class="form-label">Parent Menu</label>
                         <select class="form-select" wire:model="parent_id">
                             <option value="">None (Top Level)</option>
@@ -134,7 +134,20 @@
                                 <option value="{{ $parent->id }}">{{ $parent->title }}</option>
                             @endforeach
                         </select>
+                    </div> --}}
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Parent Menu</label>
+                        <select class="form-select" wire:model="parent_id">
+                            <option value="">None (Top Level)</option>
+                            <option value="academics">Academics</option>
+                            <option value="admission">Admission</option>
+                            <option value="programs">Programs</option>
+                            <option value="college">College</option>
+                            <option value="important_links">Important Links</option>
+                        </select>
                     </div>
+
 
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Campus Type</label>

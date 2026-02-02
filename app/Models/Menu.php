@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Menu extends Model
 {
-    protected $fillable = [
+     protected $fillable = [
         'bar_type',
         'title',
         'link_type',
@@ -14,7 +14,7 @@ class Menu extends Model
         'section_id',
         'custom_url',
         'position',
-        'parent_id',
+        'parent_menu',
         'campus_type',
         'icon',
         'image',
@@ -24,4 +24,3 @@ class Menu extends Model
         'column_position',
     ];
 }
-

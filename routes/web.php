@@ -13,6 +13,7 @@ use App\Livewire\MicroPages\MicroPageCrud;
 use App\Livewire\Post\ProgramDepatmentCard;
 use App\Http\Controllers\Api\PageApiController;
 use App\Livewire\MicroPages\IndependentMicroPages;
+use App\Livewire\AnnouncementsBulletin\AnnouncementBulletinCrud; 
 
 Route::get('/', function () {
     return view('livewire.auth.login');
@@ -72,11 +73,12 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
     Route::get('/super-admin/menus', MenusCrud::class)->name('super.menus');
 
     Route::get('/super-admin/independet-micro-pages', IndependentMicroPages::class)->name('super.independent-pages');
-    // Route::get('/super-admin/page/{page}/independent-page-section', Sections::class)->name('super.independent.sections');
-     Route::get(
-        '/super-admin/page/{page}/independent-page-section',
-       Sections::class
-    )->name('super.independent.sections');
+
+    Route::get('/super-admin/page/{page}/independent-page-section',Sections::class)->name('super.independent.sections');
+
+    Route::get('/super-admin/announcements-bulletin',AnnouncementBulletinCrud::class)->name('super.announcements-bulletin');
+
+     
 
 
 

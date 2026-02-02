@@ -169,6 +169,20 @@ class PageSectionsCrud extends Component
         }
     }
 
+    public function addNestedItem($group, $index, $field)
+{
+    $this->content[$group][$index][$field][] = [];
+}
+
+public function removeNestedItem($group, $index, $field, $nIndex)
+{
+    unset($this->content[$group][$index][$field][$nIndex]);
+    $this->content[$group][$index][$field] = array_values(
+        $this->content[$group][$index][$field]
+    );
+}
+
+
     public function saveSection()
     {
             foreach ($this->content as $key => $value) {

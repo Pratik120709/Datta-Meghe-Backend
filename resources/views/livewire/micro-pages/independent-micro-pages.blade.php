@@ -36,10 +36,10 @@
 
                                 <button wire:click="delete({{ $page->id }})"
                                     class="btn btn-sm btn-danger">Delete</button>
-                               <a href="{{ route('super.independent.sections', $page->id) }}"
-   class="btn btn-sm btn-primary">
-   Add Sections
-</a>
+                                <a href="{{ route('super.independent.sections', $page->id) }}"
+                                    class="btn btn-sm btn-primary">
+                                    Add Sections
+                                </a>
 
 
                             </td>
@@ -75,7 +75,7 @@
             <form wire:submit.prevent="{{ $page_id ? 'update' : 'store' }}">
 
                 <div class="mb-3">
-                    <label>Institute Name</label>
+                    <label>Page Name</label>
                     <input type="text" class="form-control" wire:model.defer="page_title">
                 </div>
 

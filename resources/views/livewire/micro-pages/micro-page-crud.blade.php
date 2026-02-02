@@ -119,6 +119,8 @@
                                                         wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"></textarea>
                                                 @endif
 
+                                                
+
 
                                                 {{-- ===== CONTENT FLOW (MUST BE INSIDE BOTH LOOPS) ===== --}}
                                                 {{-- ================= CONTENT FLOW ================= --}}

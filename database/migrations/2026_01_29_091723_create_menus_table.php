@@ -25,7 +25,7 @@ return new class extends Migration
 
             $table->enum('position', ['Top', 'Main', 'Footer'])->nullable();
 
-            $table->unsignedBigInteger('parent_id')->nullable();
+            $table->string('parent_menu')->nullable();
 
             $table->enum('campus_type', ['MAIN', 'OFF', 'NONE'])->nullable();
 
