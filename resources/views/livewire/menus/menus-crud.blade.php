@@ -138,8 +138,8 @@
 
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Parent Menu</label>
-                        <select class="form-select" wire:model="parent_id">
-                            <option value="">None (Top Level)</option>
+                        <select class="form-select" wire:model="parent_menu">
+                            <option value="none">None </option>
                             <option value="academics">Academics</option>
                             <option value="admission">Admission</option>
                             <option value="programs">Programs</option>

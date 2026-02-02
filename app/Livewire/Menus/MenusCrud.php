@@ -23,7 +23,7 @@ class MenusCrud extends Component
     public $section_id = '';
     public $custom_url = '';
     public $position = 'main';
-    public $parent_id = null;
+    public $parent_menu = null;
     public $campus_type = 'main';
     public $icon = null;
     public $image = null;
@@ -141,7 +141,7 @@ class MenusCrud extends Component
             'section_id' => $this->link_type === 'section' ? $this->section_id : null,
             'custom_url' => $this->link_type === 'custom' ? $this->custom_url : null,
             'position' => $this->position,
-            'parent_id' => $this->parent_id,
+            'parent_menu' => $this->parent_menu,
             'campus_type' => $this->campus_type,
             'icon' => $iconPath,
             'image' => $imagePath,
@@ -169,7 +169,7 @@ class MenusCrud extends Component
         $this->section_id = $menu->section_id;
         $this->custom_url = $menu->custom_url;
         $this->position = $menu->position;
-        $this->parent_id = $menu->parent_id;
+        $this->parent_menu = $menu->parent_menu;
         $this->campus_type = $menu->campus_type;
         $this->icon = $menu->icon;
         $this->image = $menu->image;
@@ -216,7 +216,7 @@ class MenusCrud extends Component
             'section_id' => $this->link_type === 'section' ? $this->section_id : null,
             'custom_url' => $this->link_type === 'custom' ? $this->custom_url : null,
             'position' => $this->position,
-            'parent_id' => $this->parent_id,
+            'parent_menu' => $this->parent_menu,
             'campus_type' => $this->campus_type,
             'icon' => $iconPath,
             'image' => $imagePath,
@@ -260,7 +260,7 @@ class MenusCrud extends Component
             'section_id',
             'custom_url',
             'position',
-            'parent_id',
+            'parent_menu',
             'campus_type',
             'icon_file',
             'image_file',
