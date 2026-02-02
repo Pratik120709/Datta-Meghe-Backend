@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\page;
 use Illuminate\Database\Eloquent\Model;
 
 class Menu extends Model
@@ -23,4 +24,10 @@ class Menu extends Model
         'micro_page_id',
         'column_position',
     ];
+
+    public function page()
+{
+    return $this->belongsTo(page::class, 'page_id');
+}
+
 }

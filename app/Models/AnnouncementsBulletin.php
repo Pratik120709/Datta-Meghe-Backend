@@ -22,4 +22,9 @@ class AnnouncementsBulletin extends Model
     {
         return $this->belongsTo(page::class);
     }
+
+    protected $casts = [
+        'date' => 'date',
+    ];
+
 }
