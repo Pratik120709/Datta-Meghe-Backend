@@ -69,7 +69,7 @@
                                 <button wire:click="delete({{ $row->id }})">Delete</button>
                             </td>
                         </tr>
-                    @endforeach
+                    @endforeach 
                 </tbody>
             </table>
         </div>

@@ -43,7 +43,7 @@
                                     class="btn btn-sm btn-primary">
                                     Add Sections
                                 </a>
-                            </td>
+                            </td> 
                         </tr>
                     @endforeach
                 </tbody>

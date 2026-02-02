@@ -20,7 +20,7 @@ class PagesCrud extends Component
     ];
 
     public function mount()
-    {
+    { 
         $this->loadPages();
     }
 

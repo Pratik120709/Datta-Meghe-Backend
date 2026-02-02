@@ -66,6 +66,7 @@ class AnnouncementBulletinCrud extends Component
         $this->date = $data->date;
 
         $this->isEdit = true;
+        $this->showForm = true;
     }
 
     public function update()
@@ -89,6 +90,7 @@ class AnnouncementBulletinCrud extends Component
         ]);
 
         $this->resetForm();
+        $this->showForm = true;
         session()->flash('success', 'Record updated successfully');
     }
 
@@ -128,7 +130,7 @@ class AnnouncementBulletinCrud extends Component
     }
 
 
-
+ 
     
     public function render()
     {

@@ -265,9 +265,10 @@
                         <label class="form-label">Column Position</label>
                         <select class="form-select" wire:model="column_position">
                             <option value="">Select Column</option>
-                            <option value="column1">Column 1</option>
-                            <option value="column2">Column 2</option>
-                            <option value="column3">Column 3</option>
+                            <option value="COL1">Column 1</option>
+                            <option value="COL2">Column 2</option>
+                            <option value="COL3">Column 3</option>
+                             <option value="COL4">Column 4</option>
                             <option value="bottom">Bottom</option>
                         </select>
                     </div>
