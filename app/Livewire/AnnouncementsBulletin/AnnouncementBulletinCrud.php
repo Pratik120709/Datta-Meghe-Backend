@@ -21,6 +21,8 @@ class AnnouncementBulletinCrud extends Component
     public $filterType = '';
     public $filterCategory = '';
 
+    public $rows = [];
+
 
 
     protected $rules = [
@@ -32,27 +34,82 @@ class AnnouncementBulletinCrud extends Component
         'pdf'       => 'nullable|file|mimes:pdf|max:5120',
     ];
 
+    public function mount()
+    {
+        $this->rows = [
+            [
+                'title'   => '',
+                'pdf'     => null,
+                'date'    => '',
+                'page_id' => '',
+            ]
+        ];
+    }
+
+    public function addRow()
+    {
+        $this->rows[] = [
+            'title'   => '',
+            'pdf'     => null,
+            'date'    => '',
+            'page_id' => '',
+        ];
+    }
+
+    public function removeRow($index)
+    {
+        unset($this->rows[$index]);
+        $this->rows = array_values($this->rows);
+    }
+
+
+
+    // public function save()
+    // {
+    //     $this->validate();
+
+    //     $pdfPath = null;
+    //     if ($this->pdf) {
+    //         $pdfPath = $this->pdf->store('announcements', 'public');
+    //     }
+
+    //     AnnouncementsBulletin::create([
+    //         'page_type' => $this->page_type,
+    //         'category'  => $this->category,
+    //         'title'     => $this->title,
+    //         'page_id'   => $this->page_id,
+    //         'date'      => $this->date,
+    //         'pdf'       => $pdfPath,
+    //     ]);
+
+    //     $this->resetForm();
+    //     session()->flash('success', 'Record added successfully');
+    // }
+
     public function save()
     {
         $this->validate();
 
-        $pdfPath = null;
-        if ($this->pdf) {
-            $pdfPath = $this->pdf->store('announcements', 'public');
+        foreach ($this->rows as $row) {
+
+            $pdfPath = $row['pdf']->store('announcements', 'public');
+
+            AnnouncementsBulletin::create([
+                'page_type' => $this->page_type,
+                'category'  => $this->category,
+                'title'     => $row['title'],
+                'pdf'       => $pdfPath,
+                'date'      => $row['date'],
+                'page_id'   => $row['page_id'],
+            ]);
         }
 
-        AnnouncementsBulletin::create([
-            'page_type' => $this->page_type,
-            'category'  => $this->category,
-            'title'     => $this->title,
-            'page_id'   => $this->page_id,
-            'date'      => $this->date,
-            'pdf'       => $pdfPath,
-        ]);
+        session()->flash('success', 'All PDFs uploaded successfully');
 
-        $this->resetForm();
-        session()->flash('success', 'Record added successfully');
+        $this->reset();
+        $this->mount();
     }
+
 
     public function edit($id)
     {

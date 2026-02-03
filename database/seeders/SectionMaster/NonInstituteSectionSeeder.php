@@ -182,55 +182,32 @@ class NonInstituteSectionSeeder extends Seeder
                                 "name" => "title",
                                 "label" => "Section Title (Example: THE BULLETIN)"
                             ],
-                            [
-                                "type" => "number",
-                                "name" => "items_per_page",
-                                "label" => "Items Per Page"
-                            ]
                         ]
                     ],
+                ])
+            ]
+        );
 
-                    // ================= TABS =================
-                    [
-                        "group" => "tabs",
-                        "repeatable" => true,
-                        "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "name",
-                                "label" => "Tab Name (Example: News, Events, Career)"
-                            ]
-                        ]
-                    ],
 
-                    // ================= CONTENT =================
+        //home_ANNOUNCEMENTS_section 
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'home_ANNOUNCEMENTS_section'],
+            [
+                'section_name' => 'Home ANNOUNCEMENTS Section',
+                'form_schema' => json_encode([
+
+                    // ================= HEADER =================
                     [
-                        "group" => "content",
-                        "repeatable" => true,
+                        "group" => "header",
+                        "repeatable" => false,
                         "fields" => [
                             [
                                 "type" => "text",
                                 "name" => "title",
-                                "label" => "Bulletin Title"
+                                "label" => "Section Title (Example: THE ANNOUNCEMENTS)"
                             ],
-                            [
-                                "type" => "date",
-                                "name" => "date",
-                                "label" => "Date"
-                            ],
-                            [
-                                "type" => "text",
-                                "name" => "college",
-                                "label" => "College Name"
-                            ],
-                            [
-                                "type" => "file",
-                                "name" => "file",
-                                "label" => "PDF / Document Upload"
-                            ]
                         ]
-                    ]
-
+                    ],
                 ])
             ]
         );

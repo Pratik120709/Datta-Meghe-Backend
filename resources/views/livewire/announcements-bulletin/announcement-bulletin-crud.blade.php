@@ -69,7 +69,7 @@
                                 <button wire:click="delete({{ $row->id }})">Delete</button>
                             </td>
                         </tr>
-                    @endforeach 
+                    @endforeach
                 </tbody>
             </table>
         </div>
@@ -97,7 +97,9 @@
 
         <!-- Drawer Body -->
         <div class="p-3 overflow-auto" style="height: calc(100vh - 60px)">
-            <form wire:submit.prevent="{{ $isEdit ? 'update' : 'save' }}">
+            
+                <form wire:submit.prevent="{{ $isEdit ? 'update' : 'save' }}" enctype="multipart/form-data">
+
 
                 <div class="mb-3">
                     <label>Type</label>
@@ -122,7 +124,7 @@
                     </select>
                 </div>
 
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <label>Pdf Title</label>
                     <input type="text" class="form-control" wire:model="title" placeholder="Title">
                 </div>
@@ -138,7 +140,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label>page</label>
+                    <label>Collage</label>
 
                     <select class="form-control" wire:model="page_id">
                         <option value="">Select Page</option>
@@ -146,10 +148,47 @@
                             <option value="{{ $page->id }}">{{ $page->page_title }}</option>
                         @endforeach
                     </select>
-                </div>
+                </div> --}}
+
+                {{-- REPEATABLE ROWS --}}
+                @foreach ($rows as $index => $row)
+                    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+
+                         {{-- REMOVE --}}
+                        @if (count($rows) > 1)
+                            <button type="button" wire:click="removeRow({{ $index }})" class="justify-content-right">
+                                ❌ 
+                            </button>
+                        @endif
+
+                        <input type="text" class="form-control mb-2" wire:model="rows.{{ $index }}.title" placeholder="PDF Title">
+
+                        <input type="file" class="form-control mb-2" wire:model="rows.{{ $index }}.pdf">
+
+                        <input type="date" class="form-control mb-2" wire:model="rows.{{ $index }}.date">
+
+                        <select class="form-control mb-2" wire:model="rows.{{ $index }}.page_id">
+                            <option value="">Select Page</option>
+                            @foreach ($pages as $page)
+                                <option value="{{ $page->id }}">{{ $page->page_title }}</option>
+                            @endforeach
+                        </select>
+
+                       
+
+                    </div>
+                @endforeach
+
+                {{-- ADD ROW --}}
+                <button type="button" wire:click="addRow">
+                    ➕ Add More PDF
+                </button>
+
+                <br><br>
+
 
                 <button type="submit" class="btn btn-success w-100">
-                    {{ $isEdit ? 'Update' : 'Save' }}
+                    {{ $isEdit ? 'Update' : 'Save' }}  
                 </button>
 
             </form>

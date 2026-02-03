@@ -45,7 +45,8 @@ class HomeNoticeController extends Controller
             $announcementContent[$category] = $items->take($itemsPerPage)->map(function ($item) {
                 return [
                     'title' => $item->title,
-                    'date'  => $item->date->format('F Y'),
+                    'date'    => $item->date->format('jS F Y'),
+                    'college' => optional($item->page)->page_title,
                     'url'   => $item->pdf ? asset('storage/' . $item->pdf) : null,
                 ];
             })->values();

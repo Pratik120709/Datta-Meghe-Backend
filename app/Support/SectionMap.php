@@ -23,6 +23,7 @@
             'non' => [
                 'home_steps_section',
                 'home_BULLETIN_section',
+                'home_ANNOUNCEMENTS_section',
                 'About_Excellence_Section',
                 'about_VisionMission_Section',
                 'about_SDGSection',
