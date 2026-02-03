@@ -138,11 +138,16 @@
                         <label class="form-label">Parent Menu</label>
                         <select class="form-select" wire:model="parent_menu">
                             <option value="none">None </option>
-                            <option value="academics">Academics</option>
                             <option value="admission">Admission</option>
+                            <option value="academics">Academics</option>
                             <option value="programs">Programs</option>
                             <option value="college">College</option>
                             <option value="important_links">Important Links</option>
+                            <option value="contact">Contact</option>
+                            <option value="email">Email</option>
+                            <option value="T&C">Terms & Conditions</option>
+
+
                         </select>
                     </div>
 
@@ -165,6 +170,7 @@
                             <option value="section">Section</option>
                             <option value="custom">Custom URL</option>
                             <option value="micro_page">Micro Page</option>
+                            <option value="subpages">Programs</option>
                         </select>
                         @error('link_type')
                             <span class="text-danger">{{ $message }}</span>
@@ -227,6 +233,25 @@
                         </div>
                     @endif
 
+                    @if ($link_type === 'subpages')
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Select Sub Page *</label>
+
+                            <select class="form-select" wire:model.live="subpages_id">
+                                <option value="">Select programs Page</option>
+                                @foreach ($subPages as $page)
+                                    <option value="{{ $page->id }}">
+                                        {{ $page->page_title }}
+                                    </option>
+                                @endforeach
+                            </select>
+
+                            @error('subpages_id')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    @endif
+
 
                     <!-- Media Uploads -->
                     <div class="col-md-6 mb-3">
@@ -277,7 +302,7 @@
                         @error('status') <span class="text-danger">{{ $message }}</span> @enderror
                     </div> --}}
 
-                    @if ($bar_type == 'footer')
+                    {{-- @if ($bar_type == 'footer') --}}
                         <div class="col-12 mb-3">
                             <label class="form-label">Column Position</label>
                             <select class="form-select" wire:model="column_position">
@@ -289,7 +314,7 @@
                                 <option value="bottom">Bottom</option>
                             </select>
                         </div>
-                    @endif
+                    {{-- @endif --}}
                 </div>
 
                 <div class="d-grid gap-2 mt-4">

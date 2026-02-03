@@ -31,6 +31,7 @@ class MenusCrud extends Component
     // public $sort_order = 0;
     public $status = 'active';
     public $micro_page_id = null;
+    public $subpages_id = null;
     public $column_position = null;
     public $sort_order = null;
 
@@ -43,6 +44,7 @@ class MenusCrud extends Component
     public $pages = [];
     // public $parentMenus = [];
     public $microPages = [];
+    public $subPages = [];
 
     protected $rules = [
     //     'bar_type' => 'required|in:header,footer',
@@ -76,6 +78,11 @@ class MenusCrud extends Component
         ->where('page_type', 'independent_pages')
         ->get();
         // $this->loadParentMenus();
+
+
+        $this->subPages = Page::where('status', 1)
+        ->where('page_type', 'subpages')
+        ->get();
     }
 
     // public function loadParentMenus()
@@ -91,6 +98,10 @@ class MenusCrud extends Component
     {
         if ($this->link_type !== 'micro_page') {
             $this->micro_page_id = null;
+        }
+
+        if ($this->link_type !== 'subpages') {
+            $this->subpages_id = null;
         }
     }
 
@@ -159,6 +170,7 @@ class MenusCrud extends Component
             'sort_order' => $this->sort_order,
             'status' => $this->status,
             'micro_page_id' => $this->link_type === 'micro_page' ? $this->micro_page_id : null,
+            'subpages_id' => $this->link_type === 'subpages' ? $this->subpages_id : null,
             'column_position' => $this->column_position,
         ]);
 
@@ -284,6 +296,7 @@ class MenusCrud extends Component
             'sort_order',
             'status',
             'micro_page_id',
+            'subpages_id',
             'column_position',
         ]);
 
