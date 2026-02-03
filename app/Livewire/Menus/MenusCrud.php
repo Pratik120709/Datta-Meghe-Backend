@@ -28,10 +28,11 @@ class MenusCrud extends Component
     public $icon = null;
     public $image = null;
     public $description = '';
-    public $sort_order = 0;
+    // public $sort_order = 0;
     public $status = 'active';
     public $micro_page_id = null;
     public $column_position = null;
+    public $sort_order = null;
 
     // For file uploads
     public $icon_file = null;
@@ -132,8 +133,17 @@ class MenusCrud extends Component
         if ($this->image_file) {
             $imagePath = $this->image_file->store('menu-images', 'public');
         }
+        // Auto sort order if empty
+            if ($this->sort_order === null || $this->sort_order === '') {
+                $this->sort_order = Menu::where('position', $this->position)
+                    ->where('bar_type', $this->bar_type)
+                    ->max('sort_order') + 1;
+            }
 
         Menu::create([
+
+            
+    
             'bar_type' => $this->bar_type,
             'title' => $this->title,
             'link_type' => $this->link_type,
@@ -188,6 +198,12 @@ class MenusCrud extends Component
         // $this->validate();
 
         $menu = Menu::findOrFail($this->menu_id);
+
+        if ($this->sort_order === null || $this->sort_order === '') {
+        $this->sort_order = Menu::where('id', '!=', $this->menu_id)
+            ->where('position', $this->position)
+            ->max('sort_order') + 1;
+    }
 
         // Handle file uploads
         $iconPath = $menu->icon;

@@ -140,14 +140,52 @@
 
     <!-- Head CSS -->
     {{-- <script src="{{ asset('assets/js/head.js') }}"></script> --}}
-    {{-- Quill CSS --}}
-    {{-- <link href="{{ asset('assets/libs/quill/quill.core.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/libs/quill/quill.snow.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/libs/quill/quill.bubble.css') }}" rel="stylesheet" type="text/css" /> --}}
 
-    {{-- <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet"> --}}
+    <link rel="stylesheet" href="https://unpkg.com/trix@2.0.0/dist/trix.css">
+    {{-- <link rel="stylesheet" href="https://cdn.ckeditor.com/4.22.1/standard/contents.css"> --}}
 
-<link rel="stylesheet" href="https://unpkg.com/trix@2.0.0/dist/trix.css">
+    <style>
+        /* ========= CKEDITOR HARD FIX FOR ADMIN TEMPLATE ========= */
+
+        .cke {
+            display: block !important;
+            visibility: visible !important;
+            height: auto !important;
+            min-height: 300px !important;
+        }
+
+        .cke_contents {
+            display: block !important;
+            height: 260px !important;
+            min-height: 260px !important;
+        }
+
+        .cke_top {
+            display: block !important;
+            visibility: visible !important;
+        }
+
+        .cke_toolbar,
+        .cke_toolgroup {
+            display: inline-block !important;
+        }
+
+        .cke_inner {
+            display: block !important;
+        }
+
+        .cke iframe {
+            min-height: 250px !important;
+        }
+
+        /* REMOVE bootstrap/form-control interference */
+        .form-control.cke_editable,
+        textarea.cke_source {
+            height: auto !important;
+        }
+    </style>
+
+
     @livewireStyles
 </head>
 
@@ -326,18 +364,16 @@
         <!-- Widgets Init Js -->
         <script src="{{ asset('assets/js/pages/crm-dashboard.init.js') }}"></script>
 
+
+
+        <script src="https://unpkg.com/trix@2.0.0/dist/trix.umd.min.js"></script>
+        {{-- <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script> --}}
+        <!-- FORCE CACHE BUST -->
+        {{-- <script src="https://cdn.ckeditor.com/4.25.1-lts/standard/ckeditor.js?v=1"></script> --}}
+
+
         <!-- App js-->
         <script src="{{ asset('assets/js/app.js') }}"></script>
-
-
-        <!-- Quill Editor Js -->
-        {{-- <script src="{{ asset('assets/libs/quill/quill.core.js') }}"></script>
-        <script src="{{ asset('assets/libs/quill/quill.js') }}"></script> --}}
-
-        <!-- Quill Demo Js -->
-        {{-- <script src="{{ asset('assets/js/pages/quilljs.init.js') }}"></script> --}}
-        {{-- <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script> --}}
-        <script src="https://unpkg.com/trix@2.0.0/dist/trix.umd.min.js"></script>
 
 
         @livewireScripts

@@ -185,6 +185,8 @@ class Sections extends Component
                 $this->resetForm();
                 $this->showForm = false;
                 $this->loadPageSections();
+                $data = $this->content;
+
 
                 session()->flash('success', 'Section added successfully');
         }
@@ -255,11 +257,21 @@ class Sections extends Component
         $this->reset(['section_key', 'content', 'editId']);
     }
 
-     public function openForm()
-        {
-            $this->resetForm();
-            $this->showForm = true;
-        }
+    //  public function openForm()
+    //     {
+    //         $this->resetForm();
+    //         $this->showForm = true;
+    //     }
+
+    public function openForm()
+    {
+        $this->showForm = true;
+
+        // 🔥 Browser ko bolo CKEditor init karo
+        $this->dispatch('init-ckeditors');
+
+    }
+
 
         public function closeForm()
         {

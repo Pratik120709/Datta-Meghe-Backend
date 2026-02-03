@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Menu;
-use Illuminate\Support\Str;
 
 class MenuController extends Controller
 {
@@ -13,122 +12,134 @@ class MenuController extends Controller
         return Menu::orderBy('sort_order')->get();
     }
 
+    public function header()
+    {
+        $menus = Menu::with('page')
+            ->where('bar_type', 'Header')
+            ->orderBy('sort_order', 'asc') // 🔥 MAIN ORDER
+            ->get();
 
+        $response = [];
+        $parentBuckets = [];
 
+        foreach ($menus as $menu) {
 
+            /** ================= NORMAL MENU (NO PARENT) ================= */
+            if (empty($menu->parent_menu)) {
 
+                $response[] = [
+                    'id' => $menu->id,
+                    'type' => 'normal',
+                    'title' => $menu->title,
+                    'slug' => $menu->custom_url
+                        ?? ($menu->page?->slug ? '/' . $menu->page->slug : '#'),
+                    'position' => $menu->position,
+                    'sort_order' => $menu->sort_order,
+                    'image' => $menu->image
+                        ? asset('storage/' . $menu->image)
+                        : null,
+                ];
 
+                continue;
+            }
 
+            /** ================= PARENT MENU ================= */
+            $parentKey = $menu->parent_menu;
 
-public function header()
-{
-    $menus = Menu::with('page')
-        ->where('bar_type', 'Header')
-        ->orderBy('sort_order')
-        ->get();
+            if (!isset($parentBuckets[$parentKey])) {
+                $parentBuckets[$parentKey] = [
+                    'id' => $parentKey,
+                    'type' => 'parent_menu',
+                    'title' => ucfirst(str_replace('_', ' ', $parentKey)),
+                    'position' => $menu->position,
+                    'sort_order' => $menu->sort_order,
+                    'children' => [],
+                    'direct_items' => [],
+                ];
+            }
 
-    $response = [];
-    $parentBuckets = [];
+            /** ================= NO CAMPUS (DIRECT ITEMS) ================= */
+            if (empty($menu->campus_type) || strtoupper($menu->campus_type) === 'NONE') {
 
-    foreach ($menus as $menu) {
+                $parentBuckets[$parentKey]['direct_items'][] = [
+                    'id' => $menu->id,
+                    'title' => $menu->title,
+                    'slug' => $menu->custom_url
+                        ?? ($menu->page?->slug ? '/' . $menu->page->slug : '#'),
+                    'sort_order' => $menu->sort_order,
+                    'image' => $menu->image
+                        ? asset('storage/' . $menu->image)
+                        : null,
+                    'description' => $menu->description ?? '',
+                ];
 
-        /** ================= NORMAL MENU ================= */
-        if (is_null($menu->parent_menu)) {
-            $response[] = [
+                continue;
+            }
+
+            /** ================= CAMPUS BASED ITEMS ================= */
+            $campusLabel = strtoupper($menu->campus_type) === 'MAIN'
+                ? 'Main Campus - Wardha'
+                : 'Off Campus - Nagpur';
+
+            if (!isset($parentBuckets[$parentKey]['children'][$campusLabel])) {
+                $parentBuckets[$parentKey]['children'][$campusLabel] = [
+                    'campus' => $campusLabel,
+                    'items' => [],
+                ];
+            }
+
+            $parentBuckets[$parentKey]['children'][$campusLabel]['items'][] = [
                 'id' => $menu->id,
-                'type' => 'normal',
                 'title' => $menu->title,
                 'slug' => $menu->custom_url
-                    ?? ($menu->page?->slug ? '/'.$menu->page->slug : '#'),
-                'position' => $menu->position, // ✅ ADDED
-            ];
-            continue;
-        }
-
-        /** ================= PARENT MENU ================= */
-        $parentKey = $menu->parent_menu;
-
-        if (!isset($parentBuckets[$parentKey])) {
-            $parentBuckets[$parentKey] = [
-                'id' => $parentKey,
-                'type' => 'parent_menu',
-                'title' => ucfirst($parentKey),
-                'position' => $menu->position, // ✅ ADDED
-                'children' => [],
-                'direct_items' => []
-            ];
-        }
-
-        /** ================= campus_type = NONE ================= */
-        if (empty($menu->campus_type) || $menu->campus_type === 'NONE') {
-
-            $parentBuckets[$parentKey]['direct_items'][] = [
-                'id' => $menu->page?->slug,
-                'title' => $menu->title,
-                'slug' => $menu->custom_url
-                    ?? ($menu->page?->slug ? '/'.$menu->page->slug : '#'),
+                    ?? ($menu->page?->slug ? '/' . $menu->page->slug : '#'),
+                'sort_order' => $menu->sort_order,
                 'image' => $menu->image
-                    ? asset('storage/'.$menu->image)
+                    ? asset('storage/' . $menu->image)
                     : null,
                 'description' => $menu->description ?? '',
             ];
-            continue;
         }
 
-        /** ================= MAIN / OFF ================= */
-        $campusLabel = $menu->campus_type === 'MAIN'
-            ? 'Main Campus - Wardha'
-            : 'Off Campus - Nagpur';
+        /** ================= SORT CHILD ITEMS ================= */
+        foreach ($parentBuckets as &$parent) {
 
-        if (!isset($parentBuckets[$parentKey]['children'][$campusLabel])) {
-            $parentBuckets[$parentKey]['children'][$campusLabel] = [
-                'campus' => $campusLabel,
-                'items' => []
-            ];
+            // Sort direct items
+            usort($parent['direct_items'], fn ($a, $b) =>
+                $a['sort_order'] <=> $b['sort_order']
+            );
+
+            // Sort campus items
+            foreach ($parent['children'] as &$campus) {
+                usort($campus['items'], fn ($a, $b) =>
+                    $a['sort_order'] <=> $b['sort_order']
+                );
+            }
+
+            $parent['children'] = array_values($parent['children']);
+
+            // Direct items first
+            if (!empty($parent['direct_items'])) {
+                array_unshift($parent['children'], [
+                    'campus' => null,
+                    'items' => $parent['direct_items'],
+                ]);
+            }
+
+            unset($parent['direct_items']);
+
+            $response[] = $parent;
         }
 
-        $parentBuckets[$parentKey]['children'][$campusLabel]['items'][] = [
-            'id' => $menu->page?->slug,
-            'title' => $menu->title,
-            'slug' => $menu->custom_url
-                ?? ($menu->page?->slug ? '/'.$menu->page->slug : '#'),
-            'image' => $menu->image
-                ? asset('storage/'.$menu->image)
-                : null,
-            'description' => $menu->description ?? '',
-        ];
+        /** ================= FINAL SORT (PARENT LEVEL) ================= */
+        usort($response, fn ($a, $b) =>
+            ($a['sort_order'] ?? 0) <=> ($b['sort_order'] ?? 0)
+        );
+
+        return response()->json([
+            'menu' => $response,
+        ]);
     }
-
-    /** ================= FINAL SHAPING ================= */
-    foreach ($parentBuckets as $parent) {
-
-        $parent['children'] = array_values($parent['children']);
-
-        if (!empty($parent['direct_items'])) {
-            array_unshift($parent['children'], [
-                'campus' => null,
-                'items' => $parent['direct_items']
-            ]);
-        }
-
-        unset($parent['direct_items']);
-
-        $response[] = $parent;
-    }
-
-    return response()->json([
-        'menu' => $response
-    ]);
-}
-
-
-
-
- 
-
-
-
-
 
 
     public function footer()
@@ -140,7 +151,7 @@ public function header()
 
         return response()->json([
             'success' => true,
-            'data' => $menus
+            'data' => $menus,
         ]);
     }
 }

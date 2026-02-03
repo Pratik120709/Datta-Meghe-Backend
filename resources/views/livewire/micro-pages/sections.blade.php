@@ -15,8 +15,13 @@
     @if ($showForm)
 
         {{-- OVERLAY --}}
-        <div class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50" style="z-index:1040"
-            wire:click="closeForm">
+        <div 
+        {{-- class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50" style="z-index:1040"
+            wire:click="closeForm" --}}
+            class="position-fixed top-0 end-0 bg-white shadow"
+    style="width:800px; height:100vh; z-index:1050"
+    wire:ignore.self
+            >
         </div>
 
         {{-- RIGHT DRAWER --}}
@@ -44,7 +49,7 @@
                     </select>
                 </div>
 
-                
+
 
                 {{-- CONTENT FLOW --}}
                 @if (is_array($schema) && count($schema))
@@ -178,15 +183,15 @@
                         {{ $editId ? 'Update Micro Page' : 'Save Micro Page' }}
                     </button> --}}
 
-                    @if($editId)
-    <button class="btn btn-success w-100" wire:click="update">
-        Update Section
-    </button>
-@else
-    <button class="btn btn-success w-100" wire:click="save">
-        Save Section
-    </button>
-@endif
+                    @if ($editId)
+                        <button class="btn btn-success w-100" wire:click="update">
+                            Update Section
+                        </button>
+                    @else
+                        <button class="btn btn-success w-100" wire:click="save">
+                            Save Section
+                        </button>
+                    @endif
 
                 @endif
             </div>
@@ -244,5 +249,42 @@
         @endif
 
     </div>
+
+    <!-- CKEditor CDN -->
+    
+
+
+<script>
+    function initCKEditors() {
+
+        if (typeof CKEDITOR === 'undefined') return;
+
+        document.querySelectorAll('textarea.ck-editor').forEach(el => {
+
+            if (CKEDITOR.instances[el.id]) return;
+
+            const editor = CKEDITOR.replace(el.id);
+
+            editor.on('change', function () {
+                Livewire.find(
+                    el.closest('[wire\\:id]').getAttribute('wire:id')
+                ).set(el.dataset.model, editor.getData());
+            });
+        });
+    }
+
+    // ✅ Livewire v3 browser event (IMPORTANT)
+    window.addEventListener('init-ckeditors', () => {
+        setTimeout(initCKEditors, 500);
+    });
+
+    // repeatable add/remove
+    Livewire.hook('message.processed', () => {
+        initCKEditors();
+    });
+</script>
+
+
+
 
 </div>

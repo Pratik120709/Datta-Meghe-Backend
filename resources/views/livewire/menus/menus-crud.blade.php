@@ -54,8 +54,7 @@
                                 <button wire:click="edit({{ $menu->id }})"
                                     class="btn btn-sm btn-warning">Edit</button>
 
-                                <button wire:click="delete({{ $menu->id }})"
-                                    class="btn btn-sm btn-danger"
+                                <button wire:click="delete({{ $menu->id }})" class="btn btn-sm btn-danger"
                                     onclick="return confirm('Delete this menu?')">
                                     Delete
                                 </button>
@@ -72,22 +71,15 @@
     </div>
 
     <!-- ================= OVERLAY ================= -->
-    <div x-show="open"
-        x-transition.opacity
-        class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
-        style="z-index:1040"
-        @click="open = false">
+    <div x-show="open" x-transition.opacity class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
+        style="z-index:1040" @click="open = false">
     </div>
 
     <!-- ================= RIGHT DRAWER ================= -->
-    <div x-show="open"
-        x-transition:enter="transition transform duration-300"
-        x-transition:enter-start="translate-x-full"
-        x-transition:enter-end="translate-x-0"
-        x-transition:leave="transition transform duration-300"
-        x-transition:leave-start="translate-x-0"
-        x-transition:leave-end="translate-x-full"
-        class="position-fixed top-0 end-0 bg-white shadow"
+    <div x-show="open" x-transition:enter="transition transform duration-300"
+        x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+        x-transition:leave="transition transform duration-300" x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="translate-x-full" class="position-fixed top-0 end-0 bg-white shadow"
         style="width:500px; height:100vh; z-index:1050; overflow-y: auto;">
 
         <div class="d-flex justify-content-between align-items-center p-3 border-bottom sticky-top bg-white">
@@ -103,7 +95,9 @@
                     <div class="col-12 mb-3">
                         <label class="form-label">Menu Title *</label>
                         <input type="text" class="form-control" placeholder="Enter Title" wire:model="title">
-                        @error('title') <span class="text-danger">{{ $message }}</span> @enderror
+                        @error('title')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="col-md-6 mb-3">
@@ -112,7 +106,9 @@
                             <option value="header">Header</option>
                             <option value="footer">Footer</option>
                         </select>
-                        @error('bar_type') <span class="text-danger">{{ $message }}</span> @enderror
+                        @error('bar_type')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="col-md-6 mb-3">
@@ -123,14 +119,16 @@
                             <option value="footer">Footer</option>
                             <option value="bottom">Bottom</option>
                         </select>
-                        @error('position') <span class="text-danger">{{ $message }}</span> @enderror
+                        @error('position')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     {{-- <div class="col-md-6 mb-3">
                         <label class="form-label">Parent Menu</label>
                         <select class="form-select" wire:model="parent_id">
                             <option value="">None (Top Level)</option>
-                            @foreach($parentMenus as $parent)
+                            @foreach ($parentMenus as $parent)
                                 <option value="{{ $parent->id }}">{{ $parent->title }}</option>
                             @endforeach
                         </select>
@@ -168,45 +166,55 @@
                             <option value="custom">Custom URL</option>
                             <option value="micro_page">Micro Page</option>
                         </select>
-                        @error('link_type') <span class="text-danger">{{ $message }}</span> @enderror
+                        @error('link_type')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
 
-                    @if($link_type == 'page')
-                    <div class="col-12 mb-3">
-                        <label class="form-label">Select Page *</label>
-                        <select class="form-select" wire:model="page_id">
-                            <option value="">Select Page</option>
-                            @foreach($pages as $page)
-                                <option value="{{ $page->id }}">{{ $page->page_title }}</option>
-                            @endforeach
-                        </select>
-                        @error('page_id') <span class="text-danger">{{ $message }}</span> @enderror
-                    </div>
+                    @if ($link_type == 'page')
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Select Page *</label>
+                            <select class="form-select" wire:model="page_id">
+                                <option value="">Select Page</option>
+                                @foreach ($pages as $page)
+                                    <option value="{{ $page->id }}">{{ $page->page_title }}</option>
+                                @endforeach
+                            </select>
+                            @error('page_id')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
                     @endif
 
-                    @if($link_type == 'section')
-                    <div class="col-12 mb-3">
-                        <label class="form-label">Section ID *</label>
-                        <input type="text" class="form-control" wire:model="section_id" placeholder="e.g., announcements">
-                        @error('section_id') <span class="text-danger">{{ $message }}</span> @enderror
-                    </div>
+                    @if ($link_type == 'section')
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Section ID *</label>
+                            <input type="text" class="form-control" wire:model="section_id"
+                                placeholder="e.g., announcements">
+                            @error('section_id')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
                     @endif
 
-                    @if($link_type == 'custom')
-                    <div class="col-12 mb-3">
-                        <label class="form-label">Custom URL *</label>
-                        <input type="url" class="form-control" wire:model="custom_url" placeholder="https://example.com">
-                        @error('custom_url') <span class="text-danger">{{ $message }}</span> @enderror
-                    </div>
+                    @if ($link_type == 'custom')
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Custom URL *</label>
+                            <input type="url" class="form-control" wire:model="custom_url"
+                                placeholder="https://example.com">
+                            @error('custom_url')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
                     @endif
 
-                     @if($link_type === 'micro_page')
+                    @if ($link_type === 'micro_page')
                         <div class="col-12 mb-3">
                             <label class="form-label">Select Micro Page *</label>
 
                             <select class="form-select" wire:model.live="micro_page_id">
                                 <option value="">Select Micro Page</option>
-                                @foreach($microPages as $page)
+                                @foreach ($microPages as $page)
                                     <option value="{{ $page->id }}">
                                         {{ $page->page_title }}
                                     </option>
@@ -217,26 +225,30 @@
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
                         </div>
-                        @endif
+                    @endif
 
 
                     <!-- Media Uploads -->
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Icon</label>
                         <input type="file" class="form-control" wire:model="icon_file" accept="image/*">
-                        @if($icon)
+                        @if ($icon)
                             <small class="text-muted">Current: {{ basename($icon) }}</small>
                         @endif
-                        @error('icon_file') <span class="text-danger">{{ $message }}</span> @enderror
+                        @error('icon_file')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Image</label>
                         <input type="file" class="form-control" wire:model="image_file" accept="image/*">
-                        @if($image)
+                        @if ($image)
                             <small class="text-muted">Current: {{ basename($image) }}</small>
                         @endif
-                        @error('image_file') <span class="text-danger">{{ $message }}</span> @enderror
+                        @error('image_file')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <!-- Additional Fields -->
@@ -247,8 +259,13 @@
 
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Sort Order *</label>
-                        <input type="number" class="form-control" wire:model="sort_order" min="0">
-                        @error('sort_order') <span class="text-danger">{{ $message }}</span> @enderror
+                        {{-- <input type="number" class="form-control" wire:model="sort_order" min="0"> --}}
+                        <input type="number" class="form-control" wire:model="sort_order" placeholder="Auto"
+                            min="1">
+
+                        @error('sort_order')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     {{-- <div class="col-md-6 mb-3">
@@ -260,18 +277,18 @@
                         @error('status') <span class="text-danger">{{ $message }}</span> @enderror
                     </div> --}}
 
-                    @if($bar_type == 'footer')
-                    <div class="col-12 mb-3">
-                        <label class="form-label">Column Position</label>
-                        <select class="form-select" wire:model="column_position">
-                            <option value="">Select Column</option>
-                            <option value="COL1">Column 1</option>
-                            <option value="COL2">Column 2</option>
-                            <option value="COL3">Column 3</option>
-                             <option value="COL4">Column 4</option>
-                            <option value="bottom">Bottom</option>
-                        </select>
-                    </div>
+                    @if ($bar_type == 'footer')
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Column Position</label>
+                            <select class="form-select" wire:model="column_position">
+                                <option value="">Select Column</option>
+                                <option value="COL1">Column 1</option>
+                                <option value="COL2">Column 2</option>
+                                <option value="COL3">Column 3</option>
+                                <option value="COL4">Column 4</option>
+                                <option value="bottom">Bottom</option>
+                            </select>
+                        </div>
                     @endif
                 </div>
 
@@ -291,16 +308,37 @@
 </div>
 
 @push('styles')
-<style>
-    .position-fixed {
-        position: fixed;
-    }
-    .top-0 { top: 0; }
-    .start-0 { left: 0; }
-    .end-0 { right: 0; }
-    .z-index-1040 { z-index: 1040; }
-    .z-index-1050 { z-index: 1050; }
-    .bg-opacity-50 { --bs-bg-opacity: 0.5; }
-    .overflow-auto { overflow: auto; }
-</style>
+    <style>
+        .position-fixed {
+            position: fixed;
+        }
+
+        .top-0 {
+            top: 0;
+        }
+
+        .start-0 {
+            left: 0;
+        }
+
+        .end-0 {
+            right: 0;
+        }
+
+        .z-index-1040 {
+            z-index: 1040;
+        }
+
+        .z-index-1050 {
+            z-index: 1050;
+        }
+
+        .bg-opacity-50 {
+            --bs-bg-opacity: 0.5;
+        }
+
+        .overflow-auto {
+            overflow: auto;
+        }
+    </style>
 @endpush

@@ -39,7 +39,7 @@ return new class extends Migration
 
             $table->unsignedBigInteger('micro_page_id')->nullable();
 
-            $table->enum('column_position', ['COL1', 'COL2', 'COL3', 'COL4'])->nullable();
+            $table->enum('column_position', ['COL1', 'COL2', 'COL3', 'COL4', 'bottom'])->nullable();
 
             $table->timestamps();
         });
