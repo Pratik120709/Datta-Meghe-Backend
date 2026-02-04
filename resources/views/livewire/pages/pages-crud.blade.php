@@ -15,6 +15,7 @@
                     <tr>
                         <th>ID</th>
                         <th>Title</th>
+                        <th>Code</th>
                         <th>Slug</th>
                         <th>Type</th>
                         <th>Status</th>
@@ -27,6 +28,7 @@
                         <tr>
                             <td>{{ $page->id }}</td>
                             <td>{{ $page->page_title }}</td>
+                            <td>{{ $page->page_title_code }}</td>
                             <td>{{ $page->slug }}</td>
                             <td>{{ $page->page_type }}</td>
                             <td>{{ $page->status ? 'Active' : 'Inactive' }}</td>
@@ -41,7 +43,7 @@
                                     class="btn btn-sm btn-primary">
                                     Add Sections
                                 </a>
-                            </td>
+                            </td> 
                         </tr>
                     @endforeach
                 </tbody>
@@ -76,6 +78,10 @@
                 <div class="mb-3">
                     <label>Institute Name</label>
                     <input type="text" class="form-control" wire:model.defer="page_title">
+                </div>
+                <div class="mb-3">
+                    <label>Institute Code</label>
+                    <input type="text" class="form-control" wire:model.defer="page_title_code">
                 </div>
 
                 <div class="mb-3">

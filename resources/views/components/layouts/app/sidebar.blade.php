@@ -204,12 +204,23 @@
                         </ul>
                         <ul class="nav-second-level">
                             @if (auth()->user()->role === 'super_admin')
-                                <a href="{{ route('super.pages') }}" class="tp-link">
+                                <a href="{{ route('super.menus') }}" class="tp-link">
                                     <i class="ti ti-point"></i> Menus
                                 </a>
                             @elseif(auth()->user()->role === 'admin')
                                 <a href="{{ route('admin.pages') }}" class="tp-link">
                                     <i class="ti ti-point"></i> Menus
+                                </a>
+                            @endif
+                        </ul>
+                         <ul class="nav-second-level">
+                            @if (auth()->user()->role === 'super_admin')
+                                <a href="{{ route('super.independent-pages') }}" class="tp-link">
+                                    <i class="ti ti-point"></i> Independent Pages
+                                </a>
+                            @elseif(auth()->user()->role === 'admin')
+                                <a href="{{ route('admin.independent-pages') }}" class="tp-link">
+                                    <i class="ti ti-point"></i> Independent Pages
                                 </a>
                             @endif
                         </ul>
@@ -242,6 +253,38 @@
                                         <i class="ti ti-point"></i> Department and Programs
                                     </a>
                                 </li>
+                            @endif
+
+                        </ul>
+
+                    </div>
+
+                </li>
+
+                <li>
+                    <a href="#sidebarAnnouncements" data-bs-toggle="collapse">
+                        <span class="nav-icon">
+                            <iconify-icon icon="solar:fire-minimalistic-bold-duotone"></iconify-icon>
+                        </span>
+                        <span class="sidebar-text"> Announcements & Bulletin </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+
+                   <div class="collapse" id="sidebarAnnouncements">
+                        <ul class="nav-second-level">
+
+                            @if (auth()->user()->role === 'super_admin')
+                                <li>
+                                    <a href="{{ route('super.announcements-bulletin') }}" class="tp-link">
+                                        <i class="ti ti-point"></i> Announcements & Bulletin
+                                    </a>
+                                </li>
+                            @elseif (auth()->user()->role === 'admin')
+                                {{-- <li>
+                                    <a href="{{ route('post.index') }}" class="tp-link">
+                                        <i class="ti ti-point"></i> Department and Programs
+                                    </a>
+                                </li> --}}
                             @endif
 
                         </ul>

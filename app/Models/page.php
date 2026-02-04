@@ -11,6 +11,7 @@ class Page extends Model
 
     protected $fillable = [
         'page_title',
+        'page_title_code',
         'slug',
         'page_type',
         'meta_title',

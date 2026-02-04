@@ -56,19 +56,6 @@
             {{-- BODY --}}
             <div class="p-3 overflow-auto" style="height: calc(100vh - 60px)">
 
-                {{-- SECTION SELECT --}}
-                {{-- <div class="mb-3">
-                    <label class="form-label">Select Section</label>
-                    <select wire:model="section_key" wire:change="loadSection" class="form-control">
-                        <option value="">-- Select Section --</option>
-                        @foreach ($this->sections as $section)
-                            <option value="{{ $section->section_key }}">
-                                {{ $section->section_name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div> --}}
-
                 <div class="mb-3">
                     <label class="form-label">Section Type</label>
 
@@ -164,17 +151,12 @@
                                             </div>
                                         @endif
 
-
-
                                         {{-- QUILL TEXTAREA --}}
                                         @if ($field['type'] === 'textarea')
                                             <input type="textarea" class="form-control mb-2"
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
                                                 placeholder="{{ $field['label'] ?? '' }}">
                                         @endif
-
-
-
 
 
                                         {{-- SELECT --}}
@@ -233,6 +215,48 @@
                                                 </label>
                                             </div>
                                         @endif
+
+                                        {{-- NESTED REPEATABLE GROUP (items) --}}
+                                        @if ($field['type'] === 'group')
+                                            <div class="border p-3 mt-3 bg-light rounded">
+                                                <strong>{{ $field['label'] ?? ucfirst($field['name']) }}</strong>
+
+                                                @php
+                                                    $nestedName = $field['name'];
+                                                    $nestedRows = $row[$nestedName] ?? [[]];
+                                                @endphp
+
+                                                @foreach ($nestedRows as $nIndex => $nestedRow)
+                                                    <div class="border p-2 mt-2 rounded bg-white">
+
+                                                        <small class="text-muted">Item {{ $nIndex + 1 }}</small>
+
+                                                        {{-- REMOVE BUTTON --}}
+                                                        @if (count($nestedRows) > 1)
+                                                            <button type="button" class="btn btn-sm float-end"
+                                                                wire:click="removeNestedItem('{{ $block['group'] }}', {{ $index }}, '{{ $nestedName }}', {{ $nIndex }})">
+                                                                ✕
+                                                            </button>
+                                                        @endif
+
+                                                        @foreach ($field['fields'] as $subField)
+                                                            {{-- TEXT --}}
+                                                            @if ($subField['type'] === 'text')
+                                                                <input type="text" class="form-control mb-2"
+                                                                    placeholder="{{ $subField['label'] ?? '' }}"
+                                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $nestedName }}.{{ $nIndex }}.{{ $subField['name'] }}">
+                                                            @endif
+                                                        @endforeach
+                                                    </div>
+                                                @endforeach
+
+                                                <button type="button" class="btn btn-sm btn-outline-success mt-2"
+                                                    wire:click="addNestedItem('{{ $block['group'] }}', {{ $index }}, '{{ $nestedName }}')">
+                                                    + Add {{ $field['label'] ?? 'Item' }}
+                                                </button>
+                                            </div>
+                                        @endif
+
 
                                         {{-- date --}}
                                         @if ($field['type'] === 'date')
@@ -325,7 +349,7 @@
                                         wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
                                         accept="image/*">
                                 @endif
- 
+
 
 
                                 {{-- COLOR PICKER --}}

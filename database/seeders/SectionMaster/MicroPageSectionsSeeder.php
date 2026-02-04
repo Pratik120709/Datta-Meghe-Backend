@@ -51,8 +51,8 @@ class MicroPageSectionsSeeder extends Seeder
         //         'status' => 1
         //     ]
         // );
-        
-        // multi micro-pages 
+
+        // multi micro-pages
         // SectionMaster::updateOrCreate(
         //     ['section_key' => 'micro_content_section'],
         //     [
@@ -164,7 +164,7 @@ class MicroPageSectionsSeeder extends Seeder
                                                     ["type"=>"text","name"=>"designation","label"=>"Designation"],
                                                     ["type"=>"text","name"=>"qualifications","label"=>"Qualifications"],
                                                     ["type"=>"email","name"=>"email","label"=>"Email"],
-                                                    ["type"=>"image","name"=>"image","label"=>"Dean Image"]
+                                                    ["type"=>"image","name"=>"image","label"=>"Dean Image"],
                                                 ]
                                             ],
 
@@ -219,7 +219,8 @@ class MicroPageSectionsSeeder extends Seeder
                                                 "name" => "thead",
                                                 "label" => "Table Header",
                                                 "fields" => [
-                                                    ["type"=>"text","name"=>"value","label"=>"Header Column"]
+                                                    ["type"=>"text","name"=>"value","label"=>"Header Column"],
+                                                    ["type"=>"image","name"=>"excel-file","label"=>"Excel File"]
                                                 ]
                                             ],
                                             [
@@ -269,12 +270,62 @@ class MicroPageSectionsSeeder extends Seeder
 
                 'view_file' => 'micro-pages.training_placement_cell',
                 'status' => 1
-            
+
             ]
         );
 
 
+        // Tab menu
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'tab_menu'],
+            [
+                'section_name' => 'Top Tab Menu',
+                'form_schema' => json_encode([
+                    [
+                        "group" => "tabs",
+                        "repeatable" => true,
+                        "fields" => [
 
+                            // TAB TITLE
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Tab Title"
+                            ],
 
+                            // TAB TYPE
+                            [
+                                "type" => "select",
+                                "name" => "type",
+                                "label" => "Tab Type",
+                                "options" => ["page", "dropdown", "pdf"]
+                            ],
+
+                            // PAGE SELECT (ONLY IF TYPE = page)
+                            [
+                                "type" => "page_select",
+                                "name" => "page_id",
+                                "label" => "Select Page",
+                                "show_if" => [
+                                    "type" => "page"
+                                ]
+                            ],
+
+                            // PDF UPLOAD (ONLY IF TYPE = pdf)
+                            [
+                                "type" => "file",
+                                "name" => "pdf",
+                                "label" => "Upload PDF",
+                                "show_if" => [
+                                    "type" => "pdf"
+                                ]
+                            ]
+                        ]
+                    ]
+                ]),
+                'view_file' => 'micro-pages.tab_menu',
+                'status' => 1
+            ]
+        );
     }
 }

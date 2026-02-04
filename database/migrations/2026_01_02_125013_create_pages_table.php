@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('page_title');
             $table->string('slug')->unique();
             $table->enum('page_type', ['institute', 'non_institute', 'none']);
-            $table->string('institute_code')->nullable();
+            // $table->string('institute_code')->nullable();
             // SEO fields
             $table->string('meta_title')->nullable();
             $table->text('meta_description')->nullable();
