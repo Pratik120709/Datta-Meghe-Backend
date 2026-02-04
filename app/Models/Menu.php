@@ -26,8 +26,13 @@ class Menu extends Model
     ];
 
     public function page()
-{
-    return $this->belongsTo(page::class, 'page_id');
-}
+    {
+        return $this->belongsTo(page::class, 'page_id');
+    }
+
+    public function microPage()
+    {
+        return $this->belongsTo(page::class, 'micro_page_id');
+    }
 
 }

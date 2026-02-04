@@ -2,87 +2,107 @@
 
 namespace App\Livewire\Menus;
 
-use Livewire\Component;
 use App\Models\Menu;
-use App\Models\Page; // Assuming you have a Page model
+use App\Models\Page;
+use Illuminate\Support\Facades\Storage; // Assuming you have a Page model
+use Livewire\Component;
 use Livewire\WithFileUploads;
-use Illuminate\Support\Facades\Storage;
 
 class MenusCrud extends Component
 {
     use WithFileUploads;
 
     public $showForm = false;
+
     public $menu_id;
 
     // Form fields
     public $bar_type = 'header';
+
     public $title = '';
+
     public $link_type = 'none';
+
     public $page_id = null;
+
     public $section_id = '';
+
     public $custom_url = '';
+
     public $position = 'main';
+
     public $parent_menu = null;
+
     public $campus_type = 'main';
+
     public $icon = null;
+
     public $image = null;
+
     public $description = '';
+
     // public $sort_order = 0;
     public $status = 'active';
+
     public $micro_page_id = null;
+
     public $subpages_id = null;
+
     public $column_position = null;
+
     public $sort_order = null;
 
     // For file uploads
     public $icon_file = null;
+
     public $image_file = null;
 
     // Data lists
     public $menus = [];
+
     public $pages = [];
+
     // public $parentMenus = [];
     public $microPages = [];
+
     public $subPages = [];
 
     protected $rules = [
-    //     'bar_type' => 'required|in:header,footer',
-    //     'title' => 'required|string|max:255',
-    //     'link_type' => 'required|in:none,page,section,custom,micro_page',
-    //     'page_id' => 'nullable|required_if:link_type,page|exists:pages,id',
-    //     'section_id' => 'nullable|string|max:255',
-    //     'custom_url' => 'nullable|required_if:link_type,custom|url|max:500',
-    //     'position' => 'required|in:top,main,footer,bottom',
-    //     'parent_id' => 'nullable|exists:menus,bar_id',
-    //     'campus_type' => 'required|in:main,off,none',
-    //     'icon_file' => 'nullable|image|max:2048',
-    //     'image_file' => 'nullable|image|max:2048',
-    //     'description' => 'nullable|string|max:500',
-    //     'sort_order' => 'required|integer',
-    //     'status' => 'required|in:active,inactive',
-    //     'micro_page_id' => 'nullable|required_if:link_type,micro_page|exists:pages,id',
-    //     'column_position' => 'nullable|in:column1,column2,column3,bottom',
+        //     'bar_type' => 'required|in:header,footer',
+        //     'title' => 'required|string|max:255',
+        //     'link_type' => 'required|in:none,page,section,custom,micro_page',
+        //     'page_id' => 'nullable|required_if:link_type,page|exists:pages,id',
+        //     'section_id' => 'nullable|string|max:255',
+        //     'custom_url' => 'nullable|required_if:link_type,custom|url|max:500',
+        //     'position' => 'required|in:top,main,footer,bottom',
+        //     'parent_id' => 'nullable|exists:menus,bar_id',
+        //     'campus_type' => 'required|in:main,off,none',
+        //     'icon_file' => 'nullable|image|max:2048',
+        //     'image_file' => 'nullable|image|max:2048',
+        //     'description' => 'nullable|string|max:500',
+        //     'sort_order' => 'required|integer',
+        //     'status' => 'required|in:active,inactive',
+        //     'micro_page_id' => 'nullable|required_if:link_type,micro_page|exists:pages,id',
+        //     'column_position' => 'nullable|in:column1,column2,column3,bottom',
     ];
 
     public function mount()
     {
-        $this->loadData(); 
+        $this->loadData();
     }
 
     public function loadData()
     {
         $this->menus = Menu::orderBy('sort_order')->get();
         $this->pages = Page::where('status', 1)->get(); // Load active pages
-         $this->microPages = Page::where('status', 1)
-        ->where('page_type', 'independent_pages')
-        ->get();
+        $this->microPages = Page::where('status', 1)
+            ->where('page_type', 'independent_pages')
+            ->get();
         // $this->loadParentMenus();
 
-
         $this->subPages = Page::where('status', 1)
-        ->where('page_type', 'subpages')
-        ->get();
+            ->where('page_type', 'subpages')
+            ->get();
     }
 
     // public function loadParentMenus()
@@ -104,7 +124,6 @@ class MenusCrud extends Component
             $this->subpages_id = null;
         }
     }
-
 
     // public function updatedBarType()
     // {
@@ -145,24 +164,22 @@ class MenusCrud extends Component
             $imagePath = $this->image_file->store('menu-images', 'public');
         }
         // Auto sort order if empty
-            if ($this->sort_order === null || $this->sort_order === '') {
-                $this->sort_order = Menu::where('position', $this->position)
-                    ->where('bar_type', $this->bar_type)
-                    ->max('sort_order') + 1;
-            }
+        if ($this->sort_order === null || $this->sort_order === '') {
+            $this->sort_order = Menu::where('position', $this->position)
+                ->where('bar_type', $this->bar_type)
+                ->max('sort_order') + 1;
+        }
 
         Menu::create([
 
-            
-    
             'bar_type' => $this->bar_type,
             'title' => $this->title,
             'link_type' => $this->link_type,
-            'page_id' => $this->link_type === 'page' ? $this->page_id : null,
+            'page_id' => in_array($this->link_type, ['page', 'subpages'])? $this->page_id: null,
             'section_id' => $this->link_type === 'section' ? $this->section_id : null,
             'custom_url' => $this->link_type === 'custom' ? $this->custom_url : null,
             'position' => $this->position,
-            'parent_menu' => $this->parent_menu,
+            'parent_menu' => $this->parent_menu === 'none' ? null : $this->parent_menu,
             'campus_type' => $this->campus_type,
             'icon' => $iconPath,
             'image' => $imagePath,
@@ -170,7 +187,6 @@ class MenusCrud extends Component
             'sort_order' => $this->sort_order,
             'status' => $this->status,
             'micro_page_id' => $this->link_type === 'micro_page' ? $this->micro_page_id : null,
-            'subpages_id' => $this->link_type === 'subpages' ? $this->subpages_id : null,
             'column_position' => $this->column_position,
         ]);
 
@@ -199,6 +215,7 @@ class MenusCrud extends Component
         $this->sort_order = $menu->sort_order;
         $this->status = $menu->status;
         $this->micro_page_id = $menu->micro_page_id;
+        $this->subpages_id = $menu->page_id;
         $this->column_position = $menu->column_position;
 
         // $this->loadParentMenus();
@@ -212,10 +229,10 @@ class MenusCrud extends Component
         $menu = Menu::findOrFail($this->menu_id);
 
         if ($this->sort_order === null || $this->sort_order === '') {
-        $this->sort_order = Menu::where('id', '!=', $this->menu_id)
-            ->where('position', $this->position)
-            ->max('sort_order') + 1;
-    }
+            $this->sort_order = Menu::where('id', '!=', $this->menu_id)
+                ->where('position', $this->position)
+                ->max('sort_order') + 1;
+        }
 
         // Handle file uploads
         $iconPath = $menu->icon;

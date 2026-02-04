@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\MenuController;
+use App\Http\Controllers\Api\TestController;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\PageApiController;
 use App\Http\Controllers\Api\HomeNoticeController;
 use App\Http\Controllers\Api\MicroPageApiController;
@@ -28,3 +30,7 @@ Route::get('/menus/Footer', [MenuController::class, 'Footer']);
 
 // Announcement and bulletin API
 Route::get('/home-notices', [HomeNoticeController::class, 'index']);
+
+// Swagger API routes
+// Route::get('/users', [UserController::class, 'index']);
+Route::get('/test', [TestController::class, 'index']);

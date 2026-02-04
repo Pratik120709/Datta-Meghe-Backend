@@ -24,7 +24,7 @@
                         <th>Bar Type</th>
                         <th>Position</th>
                         <th>Link Type</th>
-                        <th>Sort</th>
+                        <th>Order Sort</th>
                         {{-- <th>Status</th> --}}
                         <th width="200">Action</th>
                     </tr>
@@ -36,13 +36,34 @@
                             <td>{{ $menu->id }}</td>
                             <td>{{ $menu->title }}</td>
                             <td>
-                                <span class="badge bg-{{ $menu->bar_type == 'header' ? 'primary' : 'secondary' }}">
+                                <span
+                                    class=" 
+                                        @if ($menu->bar_type == 'Header') badge bg-warning-subtle text-warning
+                                        @elseif($menu->bar_type == 'Footer')
+                                            badge bg-info-subtle text-info
+                                        @else
+                                            bg-secondary @endif">
                                     {{ ucfirst($menu->bar_type) }}
                                 </span>
                             </td>
+
                             <td>
-                                <span class="badge bg-info">{{ ucfirst($menu->position) }}</span>
+                                <span
+                                    class=" 
+                                            @if ($menu->position == 'Top') badge bg-light-subtle text-dark
+                                            @elseif($menu->position == 'Main')
+                                               badge bg-info-subtle text-info
+                                            @elseif($menu->position == 'Footer')
+                                               badge bg-secondary-subtle text-secondary
+                                            @elseif($menu->position == 'Bottom')
+                                              badge bg-warning-subtle text-warning
+                                            @else
+                                                bg-info @endif
+                                        ">
+                                    {{ ucfirst($menu->position) }}
+                                </span>
                             </td>
+
                             <td>{{ ucfirst($menu->link_type) }}</td>
                             <td>{{ $menu->sort_order }}</td>
                             {{-- <td>
@@ -237,7 +258,7 @@
                         <div class="col-12 mb-3">
                             <label class="form-label">Select Sub Page *</label>
 
-                            <select class="form-select" wire:model.live="subpages_id">
+                            <select class="form-select" wire:model.live="page_id">
                                 <option value="">Select programs Page</option>
                                 @foreach ($subPages as $page)
                                     <option value="{{ $page->id }}">
@@ -303,17 +324,17 @@
                     </div> --}}
 
                     {{-- @if ($bar_type == 'footer') --}}
-                        <div class="col-12 mb-3">
-                            <label class="form-label">Column Position</label>
-                            <select class="form-select" wire:model="column_position">
-                                <option value="">Select Column</option>
-                                <option value="COL1">Column 1</option>
-                                <option value="COL2">Column 2</option>
-                                <option value="COL3">Column 3</option>
-                                <option value="COL4">Column 4</option>
-                                <option value="bottom">Bottom</option>
-                            </select>
-                        </div>
+                    <div class="col-12 mb-3">
+                        <label class="form-label">Column Position</label>
+                        <select class="form-select" wire:model="column_position">
+                            <option value="">Select Column</option>
+                            <option value="COL1">Column 1</option>
+                            <option value="COL2">Column 2</option>
+                            <option value="COL3">Column 3</option>
+                            <option value="COL4">Column 4</option>
+                            <option value="bottom">Bottom</option>
+                        </select>
+                    </div>
                     {{-- @endif --}}
                 </div>
 
