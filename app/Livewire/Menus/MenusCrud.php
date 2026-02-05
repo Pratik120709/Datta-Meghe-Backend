@@ -13,60 +13,49 @@ class MenusCrud extends Component
     use WithFileUploads;
 
     public $showForm = false;
-
     public $menu_id;
 
     // Form fields
     public $bar_type = 'header';
-
     public $title = '';
-
     public $link_type = 'none';
-
     public $page_id = null;
-
     public $section_id = '';
-
     public $custom_url = '';
-
     public $position = 'main';
-
     public $parent_menu = null;
-
     public $campus_type = 'main';
-
     public $icon = null;
-
     public $image = null;
-
     public $description = '';
 
     // public $sort_order = 0;
     public $status = 'active';
-
     public $micro_page_id = null;
-
     public $subpages_id = null;
-
     public $column_position = null;
-
     public $sort_order = null;
 
     // For file uploads
     public $icon_file = null;
-
     public $image_file = null;
 
     // Data lists
     public $menus = [];
-
     public $pages = [];
-
     // public $parentMenus = [];
     public $microPages = [];
-
     public $subPages = [];
 
+    // filter
+    public $barTypeTemp = '';
+    public $positionTemp = '';
+    public $parentMenuTemp = '';
+
+    public $filterBarType = '';
+    public $filterPosition = '';
+    public $filterParentMenu = '';
+    
     protected $rules = [
         //     'bar_type' => 'required|in:header,footer',
         //     'title' => 'required|string|max:255',
@@ -86,6 +75,51 @@ class MenusCrud extends Component
         //     'column_position' => 'nullable|in:column1,column2,column3,bottom',
     ];
 
+    // filter
+    public function getMenusProperty()
+    {
+        return Menu::query()
+            ->when($this->filterBarType !== '', function ($q) {
+                $q->whereRaw('LOWER(bar_type) = ?', [strtolower($this->filterBarType)]);
+            })
+            ->when($this->filterPosition !== '', function ($q) {
+                $q->whereRaw('LOWER(position) = ?', [strtolower($this->filterPosition)]);
+            })
+            ->when($this->filterParentMenu !== '', function ($q) {
+                if ($this->filterParentMenu === 'none') {
+                    $q->whereNull('parent_menu');
+                } else {
+                    $q->where('parent_menu', $this->filterParentMenu);
+                }
+            })
+            ->orderBy('sort_order')
+            ->get();
+    }
+
+
+    public function applyFilters()
+    {
+        $this->filterBarType = $this->barTypeTemp;
+        $this->filterPosition = $this->positionTemp;
+        $this->filterParentMenu = $this->parentMenuTemp;
+    }
+
+
+    public function resetFilters()
+    {
+        $this->barTypeTemp = '';
+        $this->positionTemp = '';
+        $this->parentMenuTemp = '';
+
+        $this->filterBarType = '';
+        $this->filterPosition = '';
+        $this->filterParentMenu = '';
+    }
+
+
+
+   
+
     public function mount()
     {
         $this->loadData();
@@ -104,16 +138,6 @@ class MenusCrud extends Component
             ->where('page_type', 'subpages')
             ->get();
     }
-
-    // public function loadParentMenus()
-    // {
-    //     // Load parent menus based on bar_type and position
-    //     $this->parentMenus = Menu::where('bar_type', $this->bar_type)
-    //         ->where('position', $this->position)
-    //         ->whereNull('parent_id')
-    //         ->orderBy('sort_order')
-    //         ->get();
-    // }
     public function updatedLinkType()
     {
         if ($this->link_type !== 'micro_page') {
@@ -124,16 +148,6 @@ class MenusCrud extends Component
             $this->subpages_id = null;
         }
     }
-
-    // public function updatedBarType()
-    // {
-    //     $this->loadParentMenus();
-    // }
-
-    // public function updatedPosition()
-    // {
-    //     $this->loadParentMenus();
-    // }
 
     public function openForm()
     {
@@ -175,7 +189,7 @@ class MenusCrud extends Component
             'bar_type' => $this->bar_type,
             'title' => $this->title,
             'link_type' => $this->link_type,
-            'page_id' => in_array($this->link_type, ['page', 'subpages'])? $this->page_id: null,
+            'page_id' => in_array($this->link_type, ['page', 'subpages']) ? $this->page_id : null,
             'section_id' => $this->link_type === 'section' ? $this->section_id : null,
             'custom_url' => $this->link_type === 'custom' ? $this->custom_url : null,
             'position' => $this->position,

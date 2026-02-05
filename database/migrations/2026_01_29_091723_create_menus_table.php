@@ -23,7 +23,7 @@ return new class extends Migration
 
             $table->string('custom_url', 100)->nullable();
 
-            $table->enum('position', ['Top', 'Main', 'Footer'])->nullable();
+            $table->enum('position', ['Top', 'Main', 'Footer', 'Bottom'])->nullable();
 
             $table->string('parent_menu')->nullable();
 
@@ -39,7 +39,7 @@ return new class extends Migration
 
             $table->unsignedBigInteger('micro_page_id')->nullable();
 
-            $table->enum('column_position', ['COL1', 'COL2', 'COL3', 'COL4', 'bottom'])->nullable();
+            $table->enum('column_position', ['COL1', 'COL2', 'COL3', 'COL4', 'Bottom'])->nullable();
 
             $table->timestamps();
         });

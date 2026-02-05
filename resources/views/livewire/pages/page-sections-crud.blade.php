@@ -135,21 +135,44 @@
                                                 placeholder="{{ $field['label'] ?? '' }}">
                                         @endif
 
-                                        {{-- EDITOR (QUILL) --}}
+                                        {{-- EDITOR (TinyMCE) --}}
                                         @if ($field['type'] === 'editor')
+                                            @php
+                                                $editorId =
+                                                    'editor_' . $block['group'] . '_' . $index . '_' . $field['name'];
+                                            @endphp
+
                                             <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
-                                            <div wire:ignore>
-                                                <input type="hidden"
-                                                    id="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
-                                                    value="{{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}">
-
-                                                <trix-editor
-                                                    input="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
-                                                    data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-                                                </trix-editor>
+                                            <div wire:ignore x-data x-init="tinymce.init({
+                                                selector: '#{{ $editorId }}',
+                                                height: 300,
+                                                license_key: 'gpl',
+                                                menubar: true,
+                                                plugins: [
+                                                    'advlist autolink lists link image charmap',
+                                                    'preview anchor searchreplace visualblocks',
+                                                    'code fullscreen insertdatetime table help wordcount'
+                                                ],
+                                                toolbar: 'undo redo | fontfamily fontsize | ' +
+                                                    'bold italic underline strikethrough | ' +
+                                                    'forecolor backcolor | alignleft aligncenter alignright alignjustify | ' +
+                                                    'bullist numlist outdent indent | table | link image | code',
+                                                setup: function(editor) {
+                                                    editor.on('change keyup', function() {
+                                                        $wire.set(
+                                                            'content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}',
+                                                            editor.getContent()
+                                                        );
+                                                    });
+                                                }
+                                            });">
+                                                <textarea id="{{ $editorId }}">
+        {{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}
+    </textarea>
                                             </div>
                                         @endif
+
 
                                         {{-- QUILL TEXTAREA --}}
                                         @if ($field['type'] === 'textarea')
@@ -296,19 +319,44 @@
                                         placeholder="{{ $field['label'] ?? '' }}">
                                 @endif
 
-                                {{-- EDITOR (QUILL) --}}
+                                {{-- EDITOR (TinyMCE) --}}
                                 @if ($field['type'] === 'editor')
+                                    @php
+                                        $editorId = 'editor_' . $block['group'] . '_' . $field['name'];
+                                    @endphp
+
                                     <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
-                                    <div wire:ignore>
-                                        <input type="hidden" id="trix-{{ $block['group'] }}-{{ $field['name'] }}"
-                                            value="{{ data_get($content, $block['group'] . '.' . $field['name']) }}">
-
-                                        <trix-editor input="trix-{{ $block['group'] }}-{{ $field['name'] }}"
-                                            data-path="content.{{ $block['group'] }}.{{ $field['name'] }}">
-                                        </trix-editor>
+                                    <div wire:ignore x-data x-init="tinymce.init({
+                                        selector: '#{{ $editorId }}',
+                                        height: 300,
+                                        license_key: 'gpl',
+                                        menubar: true,
+                                        plugins: [
+                                            'advlist autolink lists link image charmap',
+                                            'preview anchor searchreplace visualblocks',
+                                            'code fullscreen insertdatetime table help wordcount'
+                                        ],
+                                        toolbar: 'undo redo | fontfamily fontsize | ' +
+                                            'bold italic underline strikethrough | ' +
+                                            'forecolor backcolor | alignleft aligncenter alignright alignjustify | ' +
+                                            'bullist numlist outdent indent | table | link image | code',
+                                        setup: function(editor) {
+                                            editor.on('change keyup', function() {
+                                                $wire.set(
+                                                    'content.{{ $block['group'] }}.{{ $field['name'] }}',
+                                                    editor.getContent()
+                                                );
+                                            });
+                                        }
+                                    });">
+                                        <textarea id="{{ $editorId }}">
+        {{ data_get($content, $block['group'] . '.' . $field['name']) }}
+    </textarea>
                                     </div>
                                 @endif
+
+
 
 
 
