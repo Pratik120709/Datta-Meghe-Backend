@@ -236,6 +236,11 @@
         <script src="{{ asset('assets/js/tinymce/tinymce.min.js') }}"></script>
         {{-- <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script> --}}
 
+        {{-- alert --}}
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="{{ asset('assets/js/sweetalert-global.js') }}"></script>
+
+
 
         <!-- App js-->
         <script src="{{ asset('assets/js/app.js') }}"></script>
