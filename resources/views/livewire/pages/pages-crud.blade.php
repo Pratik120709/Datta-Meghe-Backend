@@ -1,6 +1,6 @@
 <div class="content" x-data="{ open: @entangle('showForm') }">
 
-    <div class="card">
+    <div class="card mt-3">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Institute Pages</h5>
 
@@ -34,16 +34,24 @@
                             <td>{{ $page->status ? 'Active' : 'Inactive' }}</td>
                             <td>
                                 <button wire:click="edit({{ $page->id }})"
-                                    class="btn btn-sm btn-warning">Edit</button>
+                                    class="btn btn-icon btn-sm border shadow-sm me-1" data-bs-toggle="tooltip"
+                                    title="Edit">
+                                    <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
+                                </button>
+
 
                                 <button wire:click="delete({{ $page->id }})"
-                                    class="btn btn-sm btn-danger">Delete</button>
+                                     class="btn btn-icon btn-sm border shadow-sm" data-bs-toggle="tooltip" title="Delete">
+                                                                <i class="mdi mdi-delete fs-14 text-danger"></i>
+                                                            
+                                </button>
 
-                                <a href="{{ route('super.page.sections', $page->id) }}"
-                                    class="btn btn-sm btn-primary">
+
+
+                                <a href="{{ route('super.page.sections', $page->id) }}" class="btn btn-sm btn-primary">
                                     Add Sections
                                 </a>
-                            </td> 
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>

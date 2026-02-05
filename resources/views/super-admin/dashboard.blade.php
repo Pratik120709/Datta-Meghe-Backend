@@ -1,7 +1,7 @@
 <x-layouts.app>
-    <h3 class="mb-3">Super Admin Dashboard</h3>
+    {{-- <h3 class="mb-3">Super Admin Dashboard</h3> --}}
 
-    <div class="card">
+    <div class="card mt-2">
         <div class="card-body">
             Welcome Super Admin 🎉
         </div>

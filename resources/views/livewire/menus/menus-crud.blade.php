@@ -15,8 +15,62 @@
                     {{ session('success') }}
                 </div>
             @endif
+            <div class="card mb-3">
+    <div class="card-body">
+        <div class="row g-2">
 
-            <table class="table table-bordered align-middle">
+            <div class="col-md-3">
+                <select class="form-select" wire:model.defer="barTypeTemp">
+                    <option value="">All Bar Types</option>
+                    <option value="Header">Header</option>
+                    <option value="Footer">Footer</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select class="form-select" wire:model.defer="positionTemp">
+                    <option value="">All Positions</option>
+                    <option value="Top">Top</option>
+                    <option value="Main">Main</option>
+                    <option value="Footer">Footer</option>
+                    <option value="Bottom">Bottom</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select class="form-select" wire:model.defer="parentMenuTemp">
+                    <option value="">All Menus</option>
+                    <option value="none">Normal Menu</option>
+                    <option value="academics">Academics</option>
+                    <option value="admission">Admission</option>
+                    <option value="programs">Programs</option>
+                    <option value="college">College</option>
+                    <option value="important_links">Important Links</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="button"
+                        class="btn btn-primary w-50"
+                        wire:click="applyFilters">
+                    Apply
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline-secondary w-50"
+                        wire:click="resetFilters">
+                    Reset
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+            <table class="table table-bordered align-middle table-hover">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -25,13 +79,13 @@
                         <th>Position</th>
                         <th>Link Type</th>
                         <th>Order Sort</th>
-                        {{-- <th>Status</th> --}}
+                        <th>parent Menu</th>
                         <th width="200">Action</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    @forelse ($menus as $menu)
+                    @foreach ($this->menus as $menu)
                         <tr>
                             <td>{{ $menu->id }}</td>
                             <td>{{ $menu->title }}</td>
@@ -66,26 +120,31 @@
 
                             <td>{{ ucfirst($menu->link_type) }}</td>
                             <td>{{ $menu->sort_order }}</td>
-                            {{-- <td>
-                                <span class="badge bg-{{ $menu->status == 'active' ? 'success' : 'danger' }}">
-                                    {{ ucfirst($menu->status) }}
-                                </span>
-                            </td> --}}
                             <td>
-                                <button wire:click="edit({{ $menu->id }})"
-                                    class="btn btn-sm btn-warning">Edit</button>
+                                <span class="badge bg-dark-subtle text-dark">
+                                    {{ ucfirst($menu->parent_menu) }}
+                                </span>
+                            </td>
+                            <td>
+                                 <button wire:click="edit({{ $menu->id }})"
+                                    class="btn btn-icon btn-sm border shadow-sm me-1" data-bs-toggle="tooltip"
+                                    title="Edit">
+                                    <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
+                                </button>
 
-                                <button wire:click="delete({{ $menu->id }})" class="btn btn-sm btn-danger"
-                                    onclick="return confirm('Delete this menu?')">
-                                    Delete
+
+                                <button wire:click="delete({{ $menu->id }})" onclick="return confirm('Delete this menu?')"
+                                     class="btn btn-icon btn-sm border shadow-sm" data-bs-toggle="tooltip" title="Delete">
+                                                                <i class="mdi mdi-delete fs-14 text-danger"></i>
+                                                            
                                 </button>
                             </td>
                         </tr>
-                    @empty
+                        {{-- @empty
                         <tr>
                             <td colspan="8" class="text-center">No menus found</td>
-                        </tr>
-                    @endforelse
+                        </tr> --}}
+                    @endforeach
                 </tbody>
             </table>
         </div>

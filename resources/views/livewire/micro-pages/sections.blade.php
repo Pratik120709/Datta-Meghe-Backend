@@ -15,13 +15,9 @@
     @if ($showForm)
 
         {{-- OVERLAY --}}
-        <div 
-        {{-- class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50" style="z-index:1040"
-            wire:click="closeForm" --}}
-            class="position-fixed top-0 end-0 bg-white shadow"
-    style="width:800px; height:100vh; z-index:1050"
-    wire:ignore.self
-            >
+        <div {{-- class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50" style="z-index:1040"
+            wire:click="closeForm" --}} class="position-fixed top-0 end-0 bg-white shadow"
+            style="width:800px; height:100vh; z-index:1050" wire:ignore.self>
         </div>
 
         {{-- RIGHT DRAWER --}}
@@ -231,13 +227,17 @@
                                 @endif
                             </td>
                             <td>
-                                <button class="btn btn-sm btn-primary" wire:click="edit({{ $section->ps_id }})">
-                                    Edit
+                                 <button wire:click="edit({{ $section->ps_id }})"
+                                    class="btn btn-icon btn-sm border shadow-sm me-1" data-bs-toggle="tooltip"
+                                    title="Edit">
+                                    <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
                                 </button>
 
-                                <button class="btn btn-sm btn-danger" wire:click="delete({{ $section->ps_id }})"
-                                    onclick="return confirm('Delete this section?')">
-                                    Delete
+
+                                <button wire:click="delete({{ $section->ps_id }})" onclick="return confirm('Delete this section?')"
+                                     class="btn btn-icon btn-sm border shadow-sm" data-bs-toggle="tooltip" title="Delete">
+                                                                <i class="mdi mdi-delete fs-14 text-danger"></i>
+                                                            
                                 </button>
                             </td>
                         </tr>
@@ -251,38 +251,42 @@
     </div>
 
     <!-- CKEditor CDN -->
-    
 
 
-<script>
-    function initCKEditors() {
 
-        if (typeof CKEDITOR === 'undefined') return;
+    {{-- <script>
+        function initCKEditors() {
 
-        document.querySelectorAll('textarea.ck-editor').forEach(el => {
+            if (typeof CKEDITOR === 'undefined') return;
 
-            if (CKEDITOR.instances[el.id]) return;
+            document.querySelectorAll('textarea.ck-editor').forEach(el => {
 
-            const editor = CKEDITOR.replace(el.id);
+                if (CKEDITOR.instances[el.id]) return;
 
-            editor.on('change', function () {
-                Livewire.find(
-                    el.closest('[wire\\:id]').getAttribute('wire:id')
-                ).set(el.dataset.model, editor.getData());
+                const editor = CKEDITOR.replace(el.id);
+
+                editor.on('change', function() {
+                    Livewire.find(
+                        el.closest('[wire\\:id]').getAttribute('wire:id')
+                    ).set(el.dataset.model, editor.getData());
+                });
             });
+        }
+
+        // ✅ Livewire v3 browser event (IMPORTANT)
+        window.addEventListener('init-ckeditors', () => {
+            setTimeout(initCKEditors, 500);
         });
-    }
 
-    // ✅ Livewire v3 browser event (IMPORTANT)
-    window.addEventListener('init-ckeditors', () => {
-        setTimeout(initCKEditors, 500);
-    });
+        // repeatable add/remove
+        Livewire.hook('message.processed', () => {
+            initCKEditors();
+        });
+    </script> --}}
 
-    // repeatable add/remove
-    Livewire.hook('message.processed', () => {
-        initCKEditors();
-    });
-</script>
+
+
+
 
 
 

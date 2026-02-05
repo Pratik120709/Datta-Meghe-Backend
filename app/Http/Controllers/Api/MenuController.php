@@ -16,7 +16,7 @@ class MenuController extends Controller
     {
         $menus = Menu::with('page')
             ->where('bar_type', 'Header')
-            ->orderBy('sort_order', 'asc') // 🔥 MAIN ORDER
+            ->orderBy('sort_order', 'asc')
             ->get();
 
         $response = [];
@@ -24,9 +24,8 @@ class MenuController extends Controller
 
         foreach ($menus as $menu) {
 
-            /** ================= NORMAL MENU (NO PARENT) ================= */
+            /** ================= NORMAL MENU ================= */
             if (empty($menu->parent_menu)) {
-
                 $response[] = [
                     'id' => $menu->id,
                     'type' => 'normal',
@@ -58,8 +57,18 @@ class MenuController extends Controller
                 ];
             }
 
-            /** ================= NO CAMPUS (DIRECT ITEMS) ================= */
-            if (empty($menu->campus_type) || strtoupper($menu->campus_type) === 'NONE') {
+            /**
+             * =====================================================
+             * DIRECT ITEMS
+             * - Non-academics parents
+             * - OR campus_type NONE / empty
+             * =====================================================
+             */
+            if (
+                $parentKey !== 'academics' ||
+                empty($menu->campus_type) ||
+                strtoupper($menu->campus_type) === 'NONE'
+            ) {
 
                 $parentBuckets[$parentKey]['direct_items'][] = [
                     'id' => $menu->id,
@@ -76,7 +85,11 @@ class MenuController extends Controller
                 continue;
             }
 
-            /** ================= CAMPUS BASED ITEMS ================= */
+            /**
+             * =====================================================
+             * CAMPUS BASED ITEMS (ONLY FOR ACADEMICS)
+             * =====================================================
+             */
             $campusLabel = strtoupper($menu->campus_type) === 'MAIN'
                 ? 'Main Campus - Wardha'
                 : 'Off Campus - Nagpur';
@@ -101,14 +114,14 @@ class MenuController extends Controller
             ];
         }
 
-        /** ================= SORT CHILD ITEMS ================= */
+        /** ================= SORT & FINAL SHAPING ================= */
         foreach ($parentBuckets as &$parent) {
 
-            // Sort direct items
+            // sort direct items
             usort($parent['direct_items'], fn ($a, $b) => $a['sort_order'] <=> $b['sort_order']
             );
 
-            // Sort campus items
+            // sort campus items (academics only)
             foreach ($parent['children'] as &$campus) {
                 usort($campus['items'], fn ($a, $b) => $a['sort_order'] <=> $b['sort_order']
                 );
@@ -116,10 +129,9 @@ class MenuController extends Controller
 
             $parent['children'] = array_values($parent['children']);
 
-            // Direct items first
+            // direct items first (no campus key)
             if (! empty($parent['direct_items'])) {
                 array_unshift($parent['children'], [
-                    'campus' => null,
                     'items' => $parent['direct_items'],
                 ]);
             }
@@ -129,7 +141,7 @@ class MenuController extends Controller
             $response[] = $parent;
         }
 
-        /** ================= FINAL SORT (PARENT LEVEL) ================= */
+        /** ================= FINAL PARENT SORT ================= */
         usort($response, fn ($a, $b) => ($a['sort_order'] ?? 0) <=> ($b['sort_order'] ?? 0)
         );
 
@@ -164,21 +176,19 @@ class MenuController extends Controller
 
             $position = $menu->position ?? 'Footer';
             $column = $menu->column_position ?? 'COL1';
-            $parent = $menu->parent_menu ?? 'general';
+            $parent = $menu->parent_menu; // can be null
 
             $response[$position] ??= [];
-            $response[$position][$column] ??= [
-                'title' => $column === 'COL1'
-                    ? null
-                    : ucwords(str_replace('_', ' ', $parent)),
-            ];
+            $response[$position][$column] ??= [];
 
-            /** ===== SLUG ===== */
+            /** ---------- SLUG ---------- */
             $slug = '#';
             if (! empty($menu->custom_url)) {
                 $slug = $menu->custom_url;
             } elseif (! empty($menu->page_id) && $menu->page) {
                 $slug = '/'.$menu->page->slug;
+            } elseif ($menu->link_type === 'micro_page' && $menu->microPage) {
+                $slug = '/'.$menu->microPage->slug;
             }
 
             $item = [
@@ -189,59 +199,67 @@ class MenuController extends Controller
                 'image' => $menu->image
                     ? asset('storage/'.$menu->image)
                     : null,
-                'icon' => $menu->icon
-                    ? asset('storage/'.$menu->icon)
-                    : null,
+                'icon' => $menu->icon ?? null,
                 'description' => $menu->description ?? '',
+                'page_type' => $menu->page?->page_type ?? null,
             ];
 
-            /** ===== COL1 (multiple parent blocks) ===== */
-            if ($column === 'COL1') {
-
-                $response[$position][$column]['sections'][$parent][] = $item;
-
-            }
-            /** ===== COL3 (campus wise – Colleges) ===== */
-            elseif (
+            /**
+             * ================= CASE 3
+             * Column + Parent + Campus
+             */
+            if (
+                $parent &&
                 ! empty($menu->campus_type) &&
                 strtoupper($menu->campus_type) !== 'NONE'
             ) {
+
+                $response[$position][$column][$parent]['title']
+                    ??= ucwords(str_replace('_', ' ', $parent));
 
                 $campusLabel = strtoupper($menu->campus_type) === 'MAIN'
                     ? 'Main Campus - Wardha'
                     : 'Off Campus - Nagpur';
 
-                $response[$position][$column]['campus'][$campusLabel][] = $item;
-
+                $response[$position][$column][$parent]['campus'][$campusLabel][] = $item;
             }
-            /** ===== COL2 / COL4 (simple list) ===== */
+
+            /**
+             * ================= CASE 1
+             * Column + Parent
+             */
+            elseif ($parent) {
+
+                $response[$position][$column][$parent]['title']
+                    ??= ucwords(str_replace('_', ' ', $parent));
+
+                $response[$position][$column][$parent]['items'][] = $item;
+            }
+
+            /**
+             * ================= CASE 2
+             * Only Column
+             */
             else {
-
                 $response[$position][$column]['items'][] = $item;
-
             }
         }
 
-        /** ===== SORTING ===== */
+        /** ---------- SORTING ---------- */
         foreach ($response as &$positions) {
             foreach ($positions as &$columns) {
+                foreach ($columns as &$blocks) {
 
-                if (isset($columns['sections'])) {
-                    foreach ($columns['sections'] as &$group) {
-                        usort($group, fn ($a, $b) => $a['sort_order'] <=> $b['sort_order']
+                    if (isset($blocks['items'])) {
+                        usort($blocks['items'], fn ($a, $b) => $a['sort_order'] <=> $b['sort_order']
                         );
                     }
-                }
 
-                if (isset($columns['items'])) {
-                    usort($columns['items'], fn ($a, $b) => $a['sort_order'] <=> $b['sort_order']
-                    );
-                }
-
-                if (isset($columns['campus'])) {
-                    foreach ($columns['campus'] as &$campusItems) {
-                        usort($campusItems, fn ($a, $b) => $a['sort_order'] <=> $b['sort_order']
-                        );
+                    if (isset($blocks['campus'])) {
+                        foreach ($blocks['campus'] as &$campusItems) {
+                            usort($campusItems, fn ($a, $b) => $a['sort_order'] <=> $b['sort_order']
+                            );
+                        }
                     }
                 }
             }
