@@ -39,17 +39,22 @@ class AnnouncementBulletinCrud extends Component
     public $rows = [];
 
     public $pages = [];
+
     public $records;
 
     protected function rules()
     {
         return [
             'page_type' => 'required|in:announcements,bulletins',
-            'category' => 'required',
+            'category' => 'required|exists:announcement_categories,id',
             'rows.*.title' => 'required|string',
             'rows.*.date' => 'required|date',
-            'rows.*.page_id' => 'nullable|exists:pages,id', //  optional
-            'rows.*.pdf' => 'required|file|mimes:pdf|max:5120',
+            'rows.*.page_id' => 'nullable|exists:pages,id',
+
+            // 🔥 PDF rule conditional
+            'rows.*.pdf' => $this->isEdit
+                                    ? 'nullable|file|mimes:pdf|max:5120'
+                                    : 'required|file|mimes:pdf|max:5120',
         ];
     }
 
@@ -132,8 +137,7 @@ class AnnouncementBulletinCrud extends Component
 
         $this->reset();
         $this->mount();
-       
-        
+        $this->showForm = false;
     }
 
     public function edit($id)
@@ -147,11 +151,9 @@ class AnnouncementBulletinCrud extends Component
 
         $this->rows = [[
             'title' => $data->title,
-
             'pdf' => null,
             'existing_pdf' => $data->pdf,   //  add this
             'date' => optional($data->date)->format('Y-m-d'),
-
             'page_id' => $data->page_id,
         ]];
 
@@ -174,7 +176,7 @@ class AnnouncementBulletinCrud extends Component
 
         $data->update([
             'page_type' => $this->page_type,
-            'category' => $this->category,
+            'category_id' => $this->category,
             'title' => $row['title'],
             'date' => $row['date'],
 
@@ -228,25 +230,45 @@ class AnnouncementBulletinCrud extends Component
         $this->reset(['tempType', 'tempCategory', 'filterType', 'filterCategory']);
     }
 
+    // public function render()
+    // {
+    //     $query = AnnouncementsBulletin::query();
+
+    //     if ($this->filterType) {
+    //         $query->where('page_type', $this->filterType);
+    //     }
+
+    //     if ($this->filterCategory) {
+    //         $query->where('category', $this->filterCategory);
+    //     }
+
+    //     return view('livewire.announcements-bulletin.announcement-bulletin-crud', [
+    //         'pages' => Page::where('page_type', 'institute')->get(),
+    //         'categories' => AnnouncementCategory::where('status', 1)
+    //             ->orderBy('name')
+    //             ->get(),
+    //         'records' => $this->records,
+    //     ])->layout('components.layouts.app');
+
+    // }
+
     public function render()
     {
-        $query = AnnouncementsBulletin::query();
+        $query = AnnouncementsBulletin::with('category')
+            ->orderBy('date', 'desc');
 
         if ($this->filterType) {
             $query->where('page_type', $this->filterType);
         }
 
         if ($this->filterCategory) {
-            $query->where('category', $this->filterCategory);
+            $query->where('category_id', $this->filterCategory);
         }
 
         return view('livewire.announcements-bulletin.announcement-bulletin-crud', [
             'pages' => Page::where('page_type', 'institute')->get(),
-            'categories' => AnnouncementCategory::where('status', 1)
-                ->orderBy('name')
-                ->get(),
-            'records' => $this->records,
+            'categories' => AnnouncementCategory::where('status', 1)->orderBy('name')->get(),
+            'records' => $query->get(),
         ])->layout('components.layouts.app');
-
     }
 }

@@ -17,15 +17,19 @@
                     <option value="bulletins">Bulletins</option>
                 </select>
             </div>
-            <div class="col-4">
-                {{-- CATEGORY --}}
-                <select class="form-select" wire:model="tempCategory">
-                    <option value="">All Categories</option>
-                    @foreach ($categories as $cat)
-                        <option value="{{ $cat }}">{{ $cat }}</option>
-                    @endforeach
-                </select>
-            </div>
+          <div class="col-4">
+    {{-- CATEGORY FILTER --}}
+    <select class="form-select" wire:model="tempCategory">
+        <option value="">All Categories</option>
+
+        @foreach ($categories as $cat)
+            <option value="{{ $cat->id }}">
+                {{ $cat->name }}
+            </option>
+        @endforeach
+    </select>
+</div>
+
             <div class="col-4">
                 {{-- APPLY --}}
                 <button wire:click="applyFilter" class="btn btn-dark rounded-pill">
@@ -62,7 +66,8 @@
                     @foreach ($records as $row)
                         <tr>
                             <td>{{ $row->page_type }}</td>
-                            <td>{{ $row->category }}</td>
+                            <td>{{ $row->category?->name }}</td>
+
                             <td>{{ $row->title }}</td>
                             <td>{{ $row->date }}</td>
                             <td>
