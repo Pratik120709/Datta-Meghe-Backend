@@ -14,6 +14,7 @@ use App\Livewire\Post\ProgramDepatmentCard;
 use App\Http\Controllers\Api\PageApiController;
 use App\Livewire\AnnouncementsBulletin\Category;
 use App\Livewire\MicroPages\IndependentMicroPages;
+use App\Http\Controllers\Auth\MaskedLoginController;
 use App\Livewire\AnnouncementsBulletin\AnnouncementBulletinCrud; 
 
 Route::get('/', function () {
@@ -23,6 +24,7 @@ Route::get('/', function () {
 Route::get('/register', function () {
     return view('livewire.auth.register');
 })->name('register');
+Route::post('/login', [MaskedLoginController::class, 'login'])->name('login');
 
 
 

@@ -5,8 +5,9 @@
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
 {{-- {{ dd(session()->all()) }} --}}
-        <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
-            @csrf
+       <form method="POST" action="{{ route('login') }}" class="flex flex-col gap-6">
+    @csrf
+
 
             <!-- Email Address -->
             <flux:input

@@ -17,18 +17,18 @@
                     <option value="bulletins">Bulletins</option>
                 </select>
             </div>
-          <div class="col-4">
-    {{-- CATEGORY FILTER --}}
-    <select class="form-select" wire:model="tempCategory">
-        <option value="">All Categories</option>
+            <div class="col-4">
+                {{-- CATEGORY FILTER --}}
+                <select class="form-select" wire:model="tempCategory">
+                    <option value="">All Categories</option>
 
-        @foreach ($categories as $cat)
-            <option value="{{ $cat->id }}">
-                {{ $cat->name }}
-            </option>
-        @endforeach
-    </select>
-</div>
+                    @foreach ($categories as $cat)
+                        <option value="{{ $cat->id }}">
+                            {{ $cat->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
 
             <div class="col-4">
                 {{-- APPLY --}}
