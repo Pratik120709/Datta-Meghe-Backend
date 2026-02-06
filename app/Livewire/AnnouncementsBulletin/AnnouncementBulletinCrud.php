@@ -47,7 +47,7 @@ class AnnouncementBulletinCrud extends Component
             'rows.*.title' => 'required|string',
             'rows.*.date' => 'required|date',
             'rows.*.page_id' => 'nullable|exists:pages,id', //  optional
-            'rows.*.pdf' => 'nullable|file|mimes:pdf|max:5120',
+            'rows.*.pdf' => 'required|file|mimes:pdf|max:5120',
         ];
     }
 

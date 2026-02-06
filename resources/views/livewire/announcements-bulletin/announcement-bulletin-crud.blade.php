@@ -2,7 +2,7 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-          <h4 class="mb-0"><b>Add Bulletins And Announcements</b></h4>
+            <h4 class="mb-0"><b>Add Bulletins And Announcements</b></h4>
 
             <button class="btn btn-warning rounded-pill" wire:click="openForm">
                 + Add Data
@@ -31,7 +31,7 @@
                 <button wire:click="applyFilter" class="btn btn-dark rounded-pill">
                     Apply
                 </button>
-    
+
                 {{-- RESET --}}
                 <button wire:click="resetFilter" class="btn btn-light rounded-pill">
                     Reset
@@ -120,6 +120,22 @@
 
         <!-- Drawer Body -->
         <div class="p-3 overflow-auto" style="height: calc(100vh - 60px)">
+            @if (session()->has('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    {{-- <ul class="mb-0"> --}}
+                        @foreach ($errors->all() as $error)
+                            <p>{{ $error }}</p>
+                        @endforeach
+                    {{-- </ul> --}}
+                </div>
+            @endif
+
 
             <form wire:submit.prevent="{{ $isEdit ? 'update' : 'save' }}" enctype="multipart/form-data">
 
@@ -145,33 +161,10 @@
                         <option value="Examination">Examination</option>
                         <option value="Result">Result</option>
                     </select>
+                    {{-- @error('category')
+                        <small class="text-danger">{{ $message }}</small>
+                    @enderror --}}
                 </div>
-
-                {{-- <div class="mb-3">
-                    <label>Pdf Title</label>
-                    <input type="text" class="form-control" wire:model="title" placeholder="Title">
-                </div>
-                <div class="mb-3">
-                    <label>Publish Date</label>
-                    <input type="date" class="form-control" wire:model.defer="date">
-                </div>
-
-
-                <div class="mb-3">
-                    <label>Pdf File</label>
-                    <input type="file" class="form-control" wire:model.defer="pdf">
-                </div>
-
-                <div class="mb-3">
-                    <label>Collage</label>
-
-                    <select class="form-control" wire:model="page_id">
-                        <option value="">Select Page</option>
-                        @foreach ($pages as $page)
-                            <option value="{{ $page->id }}">{{ $page->page_title }}</option>
-                        @endforeach
-                    </select>
-                </div> --}}
 
                 {{-- REPEATABLE ROWS --}}
                 @foreach ($rows as $index => $row)
@@ -187,6 +180,9 @@
 
                         <input type="text" class="form-control mb-2" wire:model="rows.{{ $index }}.title"
                             placeholder="PDF Title">
+                        {{-- @error('rows.' . $index . '.title')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror --}}
 
                         <input type="file" class="form-control mb-2" wire:model="rows.{{ $index }}.pdf">
                         @if (!empty($row['existing_pdf']))
@@ -194,10 +190,16 @@
                                 Existing PDF: {{ basename($row['existing_pdf']) }}
                             </small>
                         @endif
+                        {{-- @error('rows.' . $index . '.pdf')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror --}}
 
 
                         {{-- <input type="date" class="form-control mb-2" wire:model="rows.{{ $index }}.date"> --}}
                         <input type="date" class="form-control mb-2" wire:model="rows.{{ $index }}.date">
+                        {{-- @error('rows.' . $index . '.date')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror --}}
 
 
                         <select class="form-control mb-2" wire:model="rows.{{ $index }}.page_id">
