@@ -5,14 +5,21 @@ namespace App\Livewire\Pages;
 use App\Models\page;
 use Livewire\Component;
 use Illuminate\Support\Str;
+use Livewire\WithPagination;
 
 class PagesCrud extends Component
 {
+    use WithPagination;
     public $pages, $page_id;
     public $page_title, $page_type;
     public $page_title_code;
     public $meta_title, $meta_description, $meta_keywords;
     public $status = 1;
+    
+    protected $paginationTheme = 'bootstrap';
+    public $perPage = 15;
+
+    protected $listeners = ['deletePageConfirmed'];
 
     protected $rules = [
         'page_title' => 'required|string|max:255',
@@ -118,11 +125,41 @@ class PagesCrud extends Component
     }
 
 
+    // public function delete($id)
+    // {
+    //     page::find($id)->delete();
+    //     session()->flash('success','Page Deleted');
+    //     $this->loadPages();
+    // }
+
+    public function confirmDelete($id)
+    {
+        $this->dispatch('swal:confirm', [
+            'id' => $id,
+            'title' => 'Delete Menu?',
+            'text' => 'This menu will be permanently deleted.',
+            'icon' => 'warning',
+            'event' => 'deletePageConfirmed',
+        ]);
+    }
+
     public function delete($id)
     {
-        page::find($id)->delete();
-        session()->flash('success','Page Deleted');
+        $page = page::findOrFail($id);
+
+        if ($page->icon && Storage::disk('public')->exists($page->icon)) {
+            Storage::disk('public')->delete($page->icon);
+        }
+
+        if ($page->image && Storage::disk('public')->exists($page->image)) {
+            Storage::disk('public')->delete($page->image);
+        }
+
+        $page->delete();
+         // 🔥 THIS IS THE KEY LINE
         $this->loadPages();
+
+        session()->flash('success', 'page deleted successfully.');
     }
 
 

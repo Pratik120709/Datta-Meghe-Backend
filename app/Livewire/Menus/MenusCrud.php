@@ -4,58 +4,89 @@ namespace App\Livewire\Menus;
 
 use App\Models\Menu;
 use App\Models\Page;
-use Illuminate\Support\Facades\Storage; // Assuming you have a Page model
+use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Livewire\WithPagination; // Assuming you have a Page model
 
 class MenusCrud extends Component
 {
     use WithFileUploads;
+    use WithPagination;
 
     public $showForm = false;
+
     public $menu_id;
 
     // Form fields
     public $bar_type = 'header';
+
     public $title = '';
+
     public $link_type = 'none';
+
     public $page_id = null;
+
     public $section_id = '';
+
     public $custom_url = '';
+
     public $position = 'main';
+
     public $parent_menu = null;
+
     public $campus_type = 'main';
+
     public $icon = null;
+
     public $image = null;
+
     public $description = '';
 
     // public $sort_order = 0;
     public $status = 'active';
+
     public $micro_page_id = null;
+
     public $subpages_id = null;
+
     public $column_position = null;
+
     public $sort_order = null;
 
     // For file uploads
     public $icon_file = null;
+
     public $image_file = null;
 
     // Data lists
-    public $menus = [];
+    // public $menus = [];
     public $pages = [];
+
     // public $parentMenus = [];
     public $microPages = [];
+
     public $subPages = [];
 
     // filter
     public $barTypeTemp = '';
+
     public $positionTemp = '';
+
     public $parentMenuTemp = '';
 
     public $filterBarType = '';
+
     public $filterPosition = '';
+
     public $filterParentMenu = '';
-    
+
+    protected $listeners = ['deleteMenuConfirmed'];
+
+    protected $paginationTheme = 'bootstrap';
+
+    public $perPage = 15;
+
     protected $rules = [
         //     'bar_type' => 'required|in:header,footer',
         //     'title' => 'required|string|max:255',
@@ -79,12 +110,10 @@ class MenusCrud extends Component
     public function getMenusProperty()
     {
         return Menu::query()
-            ->when($this->filterBarType !== '', function ($q) {
-                $q->whereRaw('LOWER(bar_type) = ?', [strtolower($this->filterBarType)]);
-            })
-            ->when($this->filterPosition !== '', function ($q) {
-                $q->whereRaw('LOWER(position) = ?', [strtolower($this->filterPosition)]);
-            })
+            ->when($this->filterBarType !== '', fn ($q) => $q->where('bar_type', $this->filterBarType)
+            )
+            ->when($this->filterPosition !== '', fn ($q) => $q->where('position', $this->filterPosition)
+            )
             ->when($this->filterParentMenu !== '', function ($q) {
                 if ($this->filterParentMenu === 'none') {
                     $q->whereNull('parent_menu');
@@ -93,17 +122,19 @@ class MenusCrud extends Component
                 }
             })
             ->orderBy('sort_order')
-            ->get();
-    }
+            // ->get();
+            ->paginate($this->perPage);
 
+    }
 
     public function applyFilters()
     {
         $this->filterBarType = $this->barTypeTemp;
         $this->filterPosition = $this->positionTemp;
         $this->filterParentMenu = $this->parentMenuTemp;
-    }
 
+        $this->resetPage(); // 🔥 important
+    }
 
     public function resetFilters()
     {
@@ -114,11 +145,9 @@ class MenusCrud extends Component
         $this->filterBarType = '';
         $this->filterPosition = '';
         $this->filterParentMenu = '';
+
+        $this->resetPage(); // 🔥 important
     }
-
-
-
-   
 
     public function mount()
     {
@@ -127,17 +156,17 @@ class MenusCrud extends Component
 
     public function loadData()
     {
-        $this->menus = Menu::orderBy('sort_order')->get();
-        $this->pages = Page::where('status', 1)->get(); // Load active pages
+        $this->pages = Page::where('status', 1)->get();
+
         $this->microPages = Page::where('status', 1)
             ->where('page_type', 'independent_pages')
             ->get();
-        // $this->loadParentMenus();
 
         $this->subPages = Page::where('status', 1)
             ->where('page_type', 'subpages')
             ->get();
     }
+
     public function updatedLinkType()
     {
         if ($this->link_type !== 'micro_page') {
@@ -291,20 +320,31 @@ class MenusCrud extends Component
         session()->flash('success', 'Menu updated successfully.');
     }
 
+    public function confirmDelete($id)
+    {
+        $this->dispatch('swal:confirm', [
+            'id' => $id,
+            'title' => 'Delete Menu?',
+            'text' => 'This menu will be permanently deleted.',
+            'icon' => 'warning',
+            'event' => 'deleteMenuConfirmed',
+        ]);
+    }
+
     public function delete($id)
     {
         $menu = Menu::findOrFail($id);
 
-        // Delete associated files
         if ($menu->icon && Storage::disk('public')->exists($menu->icon)) {
             Storage::disk('public')->delete($menu->icon);
         }
+
         if ($menu->image && Storage::disk('public')->exists($menu->image)) {
             Storage::disk('public')->delete($menu->image);
         }
 
         $menu->delete();
-        $this->loadData();
+
         session()->flash('success', 'Menu deleted successfully.');
     }
 
@@ -344,6 +384,8 @@ class MenusCrud extends Component
 
     public function render()
     {
-        return view('livewire.menus.menus-crud');
+        return view('livewire.menus.menus-crud', [
+            'menus' => $this->menus,
+        ]);
     }
 }

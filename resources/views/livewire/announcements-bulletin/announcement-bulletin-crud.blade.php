@@ -2,46 +2,52 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Institute Pages</h5>
+            <h4 class="mb-0"><b>Add Bulletins And Announcements</b></h4>
 
-            <button class="btn btn-primary" wire:click="openForm">
-                + Add Institute
+            <button class="btn btn-warning rounded-pill" wire:click="openForm">
+                + Add Data
             </button>
         </div>
-        <div style="margin-bottom:15px; display:flex; gap:10px; align-items:center;">
+        <div class="row px-3">
+            <div class="col-4">
+                {{-- TYPE --}}
+                <select class="form-select" wire:model="tempType">
+                    <option value="">All Types</option>
+                    <option value="announcements">Announcements</option>
+                    <option value="bulletins">Bulletins</option>
+                </select>
+            </div>
+            <div class="col-4">
+                {{-- CATEGORY --}}
+                <select class="form-select" wire:model="tempCategory">
+                    <option value="">All Categories</option>
+                    @foreach ($categories as $cat)
+                        <option value="{{ $cat }}">{{ $cat }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-4">
+                {{-- APPLY --}}
+                <button wire:click="applyFilter" class="btn btn-dark rounded-pill">
+                    Apply
+                </button>
 
-            {{-- TYPE --}}
-            <select wire:model="tempType">
-                <option value="">All Types</option>
-                <option value="announcements">Announcements</option>
-                <option value="bulletins">Bulletins</option>
-            </select>
+                {{-- RESET --}}
+                <button wire:click="resetFilter" class="btn btn-light rounded-pill">
+                    Reset
+                </button>
+            </div>
 
-            {{-- CATEGORY --}}
-            <select wire:model="tempCategory">
-                <option value="">All Categories</option>
-                @foreach ($categories as $cat)
-                    <option value="{{ $cat }}">{{ $cat }}</option>
-                @endforeach
-            </select>
 
-            {{-- APPLY --}}
-            <button wire:click="applyFilter">
-                Apply
-            </button>
 
-            {{-- RESET --}}
-            <button wire:click="resetFilter">
-                Reset
-            </button>
 
         </div>
 
 
 
         <div class="card-body">
-            <table class="table table-bordered">
-                <thead>
+            <table class="table table-bordered align-middle table-hover table-striped">
+                <thead class="table-warning">
                     <tr>
                         <th>Type</th>
                         <th>Category</th>
@@ -65,8 +71,25 @@
                                 @endif
                             </td>
                             <td>
-                                <button wire:click="edit({{ $row->id }})">Edit</button>
-                                <button wire:click="delete({{ $row->id }})">Delete</button>
+                                {{-- <button wire:click="edit({{ $row->id }})">Edit</button>
+                                <button wire:click="delete({{ $row->id }})">Delete</button> --}}
+
+                                <button wire:click="edit({{ $row->id }})"
+                                    class="btn btn-icon btn-sm border shadow-sm me-1" data-bs-toggle="tooltip"
+                                    title="Edit">
+                                    <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
+                                </button>
+
+                                <button type="button" class="btn btn-icon btn-sm border shadow-sm"
+                                    onclick="confirmDeleteGlobal({
+                                        id: {{ $row->id }},
+                                        componentId: @this.__instance.id,
+                                        method: 'delete',
+                                        title: 'Delete ?',
+                                        text: 'This Data will be permanently deleted.'
+                                    })">
+                                    <i class="mdi mdi-delete fs-14 text-danger"></i>
+                                </button>
                             </td>
                         </tr>
                     @endforeach
@@ -97,8 +120,24 @@
 
         <!-- Drawer Body -->
         <div class="p-3 overflow-auto" style="height: calc(100vh - 60px)">
-            
-                <form wire:submit.prevent="{{ $isEdit ? 'update' : 'save' }}" enctype="multipart/form-data">
+            @if (session()->has('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    {{-- <ul class="mb-0"> --}}
+                        @foreach ($errors->all() as $error)
+                            <p>{{ $error }}</p>
+                        @endforeach
+                    {{-- </ul> --}}
+                </div>
+            @endif
+
+
+            <form wire:submit.prevent="{{ $isEdit ? 'update' : 'save' }}" enctype="multipart/form-data">
 
 
                 <div class="mb-3">
@@ -114,58 +153,54 @@
                     <label>category</label>
                     <select class="form-control" wire:model="category">
                         <option value="">Select category</option>
-                        <option value="news">News</option>
-                        <option value="events">Events</option>
-                        <option value="career">Career</option>
-                        <option value="admissions_25-26">Admissions 2025-26</option>
-                        <option value="university">University</option>
-                        <option value="examination">Examination</option>
-                        <option value="result">Result</option>
+                        <option value="News">News</option>
+                        <option value="Events">Events</option>
+                        <option value="Career">Career</option>
+                        <option value="Admissions_25-26">Admissions 2025-26</option>
+                        <option value="University">University</option>
+                        <option value="Examination">Examination</option>
+                        <option value="Result">Result</option>
                     </select>
+                    {{-- @error('category')
+                        <small class="text-danger">{{ $message }}</small>
+                    @enderror --}}
                 </div>
-
-                {{-- <div class="mb-3">
-                    <label>Pdf Title</label>
-                    <input type="text" class="form-control" wire:model="title" placeholder="Title">
-                </div>
-                <div class="mb-3">
-                    <label>Publish Date</label>
-                    <input type="date" class="form-control" wire:model.defer="date">
-                </div>
-
-
-                <div class="mb-3">
-                    <label>Pdf File</label>
-                    <input type="file" class="form-control" wire:model.defer="pdf">
-                </div>
-
-                <div class="mb-3">
-                    <label>Collage</label>
-
-                    <select class="form-control" wire:model="page_id">
-                        <option value="">Select Page</option>
-                        @foreach ($pages as $page)
-                            <option value="{{ $page->id }}">{{ $page->page_title }}</option>
-                        @endforeach
-                    </select>
-                </div> --}}
 
                 {{-- REPEATABLE ROWS --}}
                 @foreach ($rows as $index => $row)
                     <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
 
-                         {{-- REMOVE --}}
+                        {{-- REMOVE --}}
                         @if (count($rows) > 1)
-                            <button type="button" wire:click="removeRow({{ $index }})" class="justify-content-right">
-                                ❌ 
+                            <button type="button" wire:click="removeRow({{ $index }})"
+                                class="justify-content-right">
+                                ❌
                             </button>
                         @endif
 
-                        <input type="text" class="form-control mb-2" wire:model="rows.{{ $index }}.title" placeholder="PDF Title">
+                        <input type="text" class="form-control mb-2" wire:model="rows.{{ $index }}.title"
+                            placeholder="PDF Title">
+                        {{-- @error('rows.' . $index . '.title')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror --}}
 
                         <input type="file" class="form-control mb-2" wire:model="rows.{{ $index }}.pdf">
+                        @if (!empty($row['existing_pdf']))
+                            <small class="text-success">
+                                Existing PDF: {{ basename($row['existing_pdf']) }}
+                            </small>
+                        @endif
+                        {{-- @error('rows.' . $index . '.pdf')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror --}}
 
+
+                        {{-- <input type="date" class="form-control mb-2" wire:model="rows.{{ $index }}.date"> --}}
                         <input type="date" class="form-control mb-2" wire:model="rows.{{ $index }}.date">
+                        {{-- @error('rows.' . $index . '.date')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror --}}
+
 
                         <select class="form-control mb-2" wire:model="rows.{{ $index }}.page_id">
                             <option value="">Select Page</option>
@@ -174,7 +209,7 @@
                             @endforeach
                         </select>
 
-                       
+
 
                     </div>
                 @endforeach
@@ -188,7 +223,7 @@
 
 
                 <button type="submit" class="btn btn-success w-100">
-                    {{ $isEdit ? 'Update' : 'Save' }}  
+                    {{ $isEdit ? 'Update' : 'Save' }}
                 </button>
 
             </form>

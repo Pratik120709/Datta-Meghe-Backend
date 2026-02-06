@@ -3,8 +3,8 @@
     <!-- ================= LIST ================= -->
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Menus</h5>
-            <button class="btn btn-primary" wire:click="openForm">
+            <h4 class="mb-0"><b>Menus</b></h4>
+            <button class="btn btn-warning rounded-pill" wire:click="openForm">
                 + Add Menu
             </button>
         </div>
@@ -16,63 +16,59 @@
                 </div>
             @endif
             <div class="card mb-3">
-    <div class="card-body">
-        <div class="row g-2">
+                <div class="card-body">
+                    <div class="row g-2">
 
-            <div class="col-md-3">
-                <select class="form-select" wire:model.defer="barTypeTemp">
-                    <option value="">All Bar Types</option>
-                    <option value="Header">Header</option>
-                    <option value="Footer">Footer</option>
-                </select>
+                        <div class="col-md-3">
+                            <select class="form-select" wire:model.defer="barTypeTemp">
+                                <option value="">All Bar Types</option>
+                                <option value="header">Header</option>
+                                <option value="footer">Footer</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select class="form-select" wire:model.defer="positionTemp">
+                                <option value="">All Positions</option>
+                                <option value="top">Top</option>
+                                <option value="main">Main</option>
+                                <option value="footer">Footer</option>
+                                <option value="bottom">Bottom</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select class="form-select" wire:model.defer="parentMenuTemp">
+                                <option value="">All Menus</option>
+                                <option value="none">Normal Menu</option>
+                                <option value="academics">Academics</option>
+                                <option value="admission">Admission</option>
+                                <option value="programs">Programs</option>
+                                <option value="college">College</option>
+                                <option value="important_links">Important Links</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 d-flex gap-2">
+                            <button type="button" class="btn btn-dark rounded-pill" wire:click="applyFilters">
+                                Apply
+                            </button>
+
+                            <button type="button" class="btn btn-light rounded-pill" wire:click="resetFilters">
+                                Reset
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
             </div>
 
-            <div class="col-md-3">
-                <select class="form-select" wire:model.defer="positionTemp">
-                    <option value="">All Positions</option>
-                    <option value="Top">Top</option>
-                    <option value="Main">Main</option>
-                    <option value="Footer">Footer</option>
-                    <option value="Bottom">Bottom</option>
-                </select>
-            </div>
-
-            <div class="col-md-3">
-                <select class="form-select" wire:model.defer="parentMenuTemp">
-                    <option value="">All Menus</option>
-                    <option value="none">Normal Menu</option>
-                    <option value="academics">Academics</option>
-                    <option value="admission">Admission</option>
-                    <option value="programs">Programs</option>
-                    <option value="college">College</option>
-                    <option value="important_links">Important Links</option>
-                </select>
-            </div>
-
-            <div class="col-md-3 d-flex gap-2">
-                <button type="button"
-                        class="btn btn-primary w-50"
-                        wire:click="applyFilters">
-                    Apply
-                </button>
-
-                <button type="button"
-                        class="btn btn-outline-secondary w-50"
-                        wire:click="resetFilters">
-                    Reset
-                </button>
-            </div>
-
-        </div>
-    </div>
-</div>
 
 
 
-
-            <table class="table table-bordered align-middle table-hover">
-                <thead>
-                    <tr>
+            <table class="table table-bordered align-middle table-hover table-striped">
+                <thead class="table-warning">
+                    <tr >
                         <th>ID</th>
                         <th>Title</th>
                         <th>Bar Type</th>
@@ -85,7 +81,7 @@
                 </thead>
 
                 <tbody>
-                    @foreach ($this->menus as $menu)
+                    @foreach ($menus as $menu)
                         <tr>
                             <td>{{ $menu->id }}</td>
                             <td>{{ $menu->title }}</td>
@@ -126,17 +122,21 @@
                                 </span>
                             </td>
                             <td>
-                                 <button wire:click="edit({{ $menu->id }})"
+                                <button wire:click="edit({{ $menu->id }})"
                                     class="btn btn-icon btn-sm border shadow-sm me-1" data-bs-toggle="tooltip"
                                     title="Edit">
                                     <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
                                 </button>
 
-
-                                <button wire:click="delete({{ $menu->id }})" onclick="return confirm('Delete this menu?')"
-                                     class="btn btn-icon btn-sm border shadow-sm" data-bs-toggle="tooltip" title="Delete">
-                                                                <i class="mdi mdi-delete fs-14 text-danger"></i>
-                                                            
+                                <button type="button" class="btn btn-icon btn-sm border shadow-sm"
+                                    onclick="confirmDeleteGlobal({
+                                        id: {{ $menu->id }},
+                                        componentId: @this.__instance.id,
+                                        method: 'delete',
+                                        title: 'Delete Menu?',
+                                        text: 'This menu will be permanently deleted.'
+                                    })">
+                                    <i class="mdi mdi-delete fs-14 text-danger"></i>
                                 </button>
                             </td>
                         </tr>
@@ -147,6 +147,10 @@
                     @endforeach
                 </tbody>
             </table>
+            <div class="mt-3">
+                {{ $menus->links() }}
+            </div>
+
         </div>
     </div>
 

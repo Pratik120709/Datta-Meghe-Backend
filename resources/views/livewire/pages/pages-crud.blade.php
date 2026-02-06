@@ -10,6 +10,11 @@
         </div>
 
         <div class="card-body">
+             @if (session()->has('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
             <table class="table table-bordered">
                 <thead>
                     <tr>
@@ -40,11 +45,23 @@
                                 </button>
 
 
-                                <button wire:click="delete({{ $page->id }})"
-                                     class="btn btn-icon btn-sm border shadow-sm" data-bs-toggle="tooltip" title="Delete">
-                                                                <i class="mdi mdi-delete fs-14 text-danger"></i>
-                                                            
+                                {{-- <button wire:click="delete({{ $page->id }})"
+                                    class="btn btn-icon btn-sm border shadow-sm" data-bs-toggle="tooltip"
+                                    title="Delete">
+                                    <i class="mdi mdi-delete fs-14 text-danger"></i>
+                                </button> --}}
+
+                                 <button type="button" class="btn btn-icon btn-sm border shadow-sm"
+                                    onclick="confirmDeleteGlobal({
+                                        id: {{ $page->id }},
+                                        componentId: @this.__instance.id,
+                                        method: 'delete',
+                                        title: 'Delete page?',
+                                        text: 'This page will be permanently deleted.'
+                                    })">
+                                    <i class="mdi mdi-delete fs-14 text-danger"></i>
                                 </button>
+
 
 
 
@@ -56,6 +73,9 @@
                     @endforeach
                 </tbody>
             </table>
+             {{-- <div class="mt-3">
+                {{ $pages->links() }}
+            </div> --}}
         </div>
     </div>
 
