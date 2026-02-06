@@ -2,56 +2,71 @@
 
 namespace App\Livewire\AnnouncementsBulletin;
 
+use App\Models\AnnouncementsBulletin;
 use App\Models\page;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use App\Models\AnnouncementsBulletin;
 
 class AnnouncementBulletinCrud extends Component
 {
+    use WithFileUploads;
 
-   use WithFileUploads;
+    public $page_type;
 
-    public $page_type, $category, $pdf, $title, $page_id, $date;
+    public $category;
+
+    public $pdf;
+
+    public $title;
+
+    public $page_id;
+
+    public $date;
+
     public $bulletin_id;
+
     public $isEdit = false;
+
     public $tempType = '';
+
     public $tempCategory = '';
 
     public $filterType = '';
+
     public $filterCategory = '';
 
     public $rows = [];
 
-
-
-    protected $rules = [
-        'page_type' => 'required|in:announcements,bulletins',
-        'category'  => 'required',
-        'title'     => 'required|string',
-        // 'page_id'   => 'required|exists:pages,id',
-        'date'      => 'required|date',
-        'pdf'       => 'nullable|file|mimes:pdf|max:5120',
-    ];
+    protected function rules()
+    {
+        return [
+            'page_type' => 'required|in:announcements,bulletins',
+            'category' => 'required',
+            'rows.*.title' => 'required|string',
+            'rows.*.date' => 'required|date',
+            'rows.*.page_id' => 'nullable|exists:pages,id', //  optional
+            'rows.*.pdf' => 'nullable|file|mimes:pdf|max:5120',
+        ];
+    }
 
     public function mount()
     {
         $this->rows = [
             [
-                'title'   => '',
-                'pdf'     => null,
-                'date'    => '',
+                'title' => '',
+                'pdf' => null,
+                'date' => '',
                 'page_id' => '',
-            ]
+            ],
         ];
     }
 
     public function addRow()
     {
         $this->rows[] = [
-            'title'   => '',
-            'pdf'     => null,
-            'date'    => '',
+            'title' => '',
+            'pdf' => null,
+            'date' => '',
             'page_id' => '',
         ];
     }
@@ -61,8 +76,6 @@ class AnnouncementBulletinCrud extends Component
         unset($this->rows[$index]);
         $this->rows = array_values($this->rows);
     }
-
-
 
     // public function save()
     // {
@@ -92,24 +105,27 @@ class AnnouncementBulletinCrud extends Component
 
         foreach ($this->rows as $row) {
 
-            $pdfPath = $row['pdf']->store('announcements', 'public');
+            $pdfPath = null;
+            if (! empty($row['pdf'])) {
+                $pdfPath = $row['pdf']->store('announcements', 'public');
+            }
 
             AnnouncementsBulletin::create([
                 'page_type' => $this->page_type,
-                'category'  => $this->category,
-                'title'     => $row['title'],
-                'pdf'       => $pdfPath,
-                'date'      => $row['date'],
-                'page_id'   => $row['page_id'],
+                'category' => $this->category,
+                'title' => $row['title'],
+                'pdf' => $pdfPath,
+                'date' => $row['date'],
+                'page_id' => $row['page_id'],
             ]);
         }
 
-        session()->flash('success', 'All PDFs uploaded successfully');
+        session()->flash('success', 'Records saved successfully');
 
         $this->reset();
         $this->mount();
+        $this->showForm = false;
     }
-
 
     public function edit($id)
     {
@@ -118,9 +134,15 @@ class AnnouncementBulletinCrud extends Component
         $this->bulletin_id = $id;
         $this->page_type = $data->page_type;
         $this->category = $data->category;
-        $this->title = $data->title;
-        $this->page_id = $data->page_id;
-        $this->date = $data->date;
+
+        $this->rows = [[
+            'title' => $data->title,
+            'pdf' => null,
+            'existing_pdf' => $data->pdf,   //  add this
+            'date' => optional($data->date)->format('Y-m-d'),
+
+            'page_id' => $data->page_id,
+        ]];
 
         $this->isEdit = true;
         $this->showForm = true;
@@ -132,23 +154,27 @@ class AnnouncementBulletinCrud extends Component
 
         $data = AnnouncementsBulletin::findOrFail($this->bulletin_id);
 
+        $row = $this->rows[0];
+
         $pdfPath = $data->pdf;
-        if ($this->pdf) {
-            $pdfPath = $this->pdf->store('announcements', 'public');
+        if (! empty($row['pdf'])) {
+            $pdfPath = $row['pdf']->store('announcements', 'public');
         }
 
         $data->update([
             'page_type' => $this->page_type,
-            'category'  => $this->category,
-            'title'     => $this->title,
-            'page_id'   => $this->page_id,
-            'date'      => $this->date,
-            'pdf'       => $pdfPath,
+            'category' => $this->category,
+            'title' => $row['title'],
+            'date' => $row['date'],
+            'page_id' => $row['page_id'],
+            'pdf' => $pdfPath,
         ]);
 
-        $this->resetForm();
-        $this->showForm = true;
         session()->flash('success', 'Record updated successfully');
+
+        $this->reset();
+        $this->mount();
+        $this->showForm = false;
     }
 
     public function delete($id)
@@ -159,7 +185,7 @@ class AnnouncementBulletinCrud extends Component
 
     public function resetForm()
     {
-        $this->reset(['page_type','pdf','title','page_id','date','bulletin_id','isEdit']);
+        $this->reset(['page_type', 'pdf', 'title', 'page_id', 'date', 'bulletin_id', 'isEdit']);
     }
 
     public $showForm = false;
@@ -183,12 +209,9 @@ class AnnouncementBulletinCrud extends Component
 
     public function resetFilter()
     {
-        $this->reset(['tempType','tempCategory','filterType','filterCategory']);
+        $this->reset(['tempType', 'tempCategory', 'filterType', 'filterCategory']);
     }
 
-
- 
-    
     public function render()
     {
         $query = AnnouncementsBulletin::query();
@@ -202,11 +225,11 @@ class AnnouncementBulletinCrud extends Component
         }
 
         return view('livewire.announcements-bulletin.announcement-bulletin-crud', [
-        'records' => $query->orderBy('date', 'desc')->get(),
-        'pages'   => Page::all(),
-        'categories' => AnnouncementsBulletin::select('category')
-                            ->distinct()
-                            ->pluck('category'),
-    ])->layout('components.layouts.app');
+            'records' => $query->orderBy('date', 'desc')->get(),
+            'pages' => Page::all(),
+            'categories' => AnnouncementsBulletin::select('category')
+                ->distinct()
+                ->pluck('category'),
+        ])->layout('components.layouts.app');
     }
 }
