@@ -304,6 +304,23 @@
                             @endif
 
                         </ul>
+                         <ul class="nav-second-level">
+
+                            @if (auth()->user()->role === 'super_admin')
+                                <li>
+                                    <a href="{{ route('super.categories') }}" class="tp-link">
+                                        <i class="ti ti-point"></i> category  
+                                    </a>
+                                </li>
+                            @elseif (auth()->user()->role === 'admin')
+                                {{-- <li>
+                                    <a href="{{ route('post.index') }}" class="tp-link">
+                                        <i class="ti ti-point"></i> Department and Programs
+                                    </a>
+                                </li> --}}
+                            @endif
+
+                        </ul>
 
                     </div>
 

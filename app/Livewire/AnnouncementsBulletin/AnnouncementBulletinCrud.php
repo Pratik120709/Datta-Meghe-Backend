@@ -2,6 +2,7 @@
 
 namespace App\Livewire\AnnouncementsBulletin;
 
+use App\Models\AnnouncementCategory;
 use App\Models\AnnouncementsBulletin;
 use App\Models\page;
 use Livewire\Component;
@@ -38,6 +39,7 @@ class AnnouncementBulletinCrud extends Component
     public $rows = [];
 
     public $pages = [];
+    public $records;
 
     protected function rules()
     {
@@ -51,20 +53,20 @@ class AnnouncementBulletinCrud extends Component
         ];
     }
 
-   public function mount()
-{
-    $this->pages = Page::where('page_type', 'institute')->get(); 
+    public function mount()
+    {
+        $this->records = AnnouncementsBulletin::orderBy('date', 'desc')->get();
+        $this->pages = Page::where('page_type', 'institute')->get();
 
-    $this->rows = [
-        [
-            'title'   => '',
-            'pdf'     => null,
-            'date'    => '',
-            'page_id' => '',
-        ],
-    ];
-}
-
+        $this->rows = [
+            [
+                'title' => '',
+                'pdf' => null,
+                'date' => '',
+                'page_id' => '',
+            ],
+        ];
+    }
 
     public function addRow()
     {
@@ -117,7 +119,7 @@ class AnnouncementBulletinCrud extends Component
 
             AnnouncementsBulletin::create([
                 'page_type' => $this->page_type,
-                'category' => $this->category,
+                'category_id' => $this->category,
                 'title' => $row['title'],
                 'pdf' => $pdfPath,
                 'date' => $row['date'],
@@ -130,7 +132,8 @@ class AnnouncementBulletinCrud extends Component
 
         $this->reset();
         $this->mount();
-        $this->showForm = false;
+       
+        
     }
 
     public function edit($id)
@@ -139,10 +142,12 @@ class AnnouncementBulletinCrud extends Component
 
         $this->bulletin_id = $id;
         $this->page_type = $data->page_type;
-        $this->category = $data->category;
+        // $this->category = $data->category;
+        $this->category = $data->category_id;
 
         $this->rows = [[
             'title' => $data->title,
+
             'pdf' => null,
             'existing_pdf' => $data->pdf,   //  add this
             'date' => optional($data->date)->format('Y-m-d'),
@@ -236,13 +241,12 @@ class AnnouncementBulletinCrud extends Component
         }
 
         return view('livewire.announcements-bulletin.announcement-bulletin-crud', [
-    'records' => $query->orderBy('date', 'desc')->get(),
-    'pages' => Page::where('page_type', 'institute')->get(),
-    'categories' => AnnouncementsBulletin::select('category')
-        ->distinct()
-        ->pluck('category'),
-])->layout('components.layouts.app');
-
+            'pages' => Page::where('page_type', 'institute')->get(),
+            'categories' => AnnouncementCategory::where('status', 1)
+                ->orderBy('name')
+                ->get(),
+            'records' => $this->records,
+        ])->layout('components.layouts.app');
 
     }
 }
