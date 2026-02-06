@@ -37,6 +37,8 @@ class AnnouncementBulletinCrud extends Component
 
     public $rows = [];
 
+    public $pages = [];
+
     protected function rules()
     {
         return [
@@ -49,17 +51,20 @@ class AnnouncementBulletinCrud extends Component
         ];
     }
 
-    public function mount()
-    {
-        $this->rows = [
-            [
-                'title' => '',
-                'pdf' => null,
-                'date' => '',
-                'page_id' => '',
-            ],
-        ];
-    }
+   public function mount()
+{
+    $this->pages = Page::where('page_type', 'institute')->get(); 
+
+    $this->rows = [
+        [
+            'title'   => '',
+            'pdf'     => null,
+            'date'    => '',
+            'page_id' => '',
+        ],
+    ];
+}
+
 
     public function addRow()
     {
@@ -116,7 +121,8 @@ class AnnouncementBulletinCrud extends Component
                 'title' => $row['title'],
                 'pdf' => $pdfPath,
                 'date' => $row['date'],
-                'page_id' => $row['page_id'],
+                'page_id' => ! empty($row['page_id']) ? $row['page_id'] : null,
+
             ]);
         }
 
@@ -153,9 +159,9 @@ class AnnouncementBulletinCrud extends Component
         $this->validate();
 
         $data = AnnouncementsBulletin::findOrFail($this->bulletin_id);
-
         $row = $this->rows[0];
 
+        // PDF handle
         $pdfPath = $data->pdf;
         if (! empty($row['pdf'])) {
             $pdfPath = $row['pdf']->store('announcements', 'public');
@@ -166,11 +172,16 @@ class AnnouncementBulletinCrud extends Component
             'category' => $this->category,
             'title' => $row['title'],
             'date' => $row['date'],
-            'page_id' => $row['page_id'],
+
+            // 🔥 THIS LINE SOLVES YOUR ERROR
+            'page_id' => ($row['page_id'] === '' || $row['page_id'] === null)
+                            ? null
+                            : (int) $row['page_id'],
+
             'pdf' => $pdfPath,
         ]);
 
-        session()->flash('success', 'Record updated successfully');
+        session()->flash('success', 'Updated successfully');
 
         $this->reset();
         $this->mount();
@@ -225,11 +236,13 @@ class AnnouncementBulletinCrud extends Component
         }
 
         return view('livewire.announcements-bulletin.announcement-bulletin-crud', [
-            'records' => $query->orderBy('date', 'desc')->get(),
-            'pages' => Page::all(),
-            'categories' => AnnouncementsBulletin::select('category')
-                ->distinct()
-                ->pluck('category'),
-        ])->layout('components.layouts.app');
+    'records' => $query->orderBy('date', 'desc')->get(),
+    'pages' => Page::where('page_type', 'institute')->get(),
+    'categories' => AnnouncementsBulletin::select('category')
+        ->distinct()
+        ->pluck('category'),
+])->layout('components.layouts.app');
+
+
     }
 }

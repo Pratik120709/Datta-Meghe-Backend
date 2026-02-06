@@ -137,13 +137,13 @@
                     <label>category</label>
                     <select class="form-control" wire:model="category">
                         <option value="">Select category</option>
-                        <option value="news">News</option>
-                        <option value="events">Events</option>
-                        <option value="career">Career</option>
-                        <option value="admissions_25-26">Admissions 2025-26</option>
-                        <option value="university">University</option>
-                        <option value="examination">Examination</option>
-                        <option value="result">Result</option>
+                        <option value="News">News</option>
+                        <option value="Events">Events</option>
+                        <option value="Career">Career</option>
+                        <option value="Admissions_25-26">Admissions 2025-26</option>
+                        <option value="University">University</option>
+                        <option value="Examination">Examination</option>
+                        <option value="Result">Result</option>
                     </select>
                 </div>
 
