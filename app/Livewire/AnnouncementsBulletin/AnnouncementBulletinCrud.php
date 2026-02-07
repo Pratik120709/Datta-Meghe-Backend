@@ -2,15 +2,18 @@
 
 namespace App\Livewire\AnnouncementsBulletin;
 
-use App\Models\AnnouncementCategory;
-use App\Models\AnnouncementsBulletin;
 use App\Models\page;
 use Livewire\Component;
+use Livewire\WithPagination;
 use Livewire\WithFileUploads;
+use App\Models\AnnouncementCategory;
+use App\Models\AnnouncementsBulletin;
 
 class AnnouncementBulletinCrud extends Component
 {
     use WithFileUploads;
+    use WithPagination;
+
 
     public $page_type;
 
@@ -41,6 +44,12 @@ class AnnouncementBulletinCrud extends Component
     public $pages = [];
 
     public $records;
+
+    protected $listeners = ['deleteMenuConfirmed'];
+
+    protected $paginationTheme = 'bootstrap';
+
+    public $perPage = 15;
 
     protected function rules()
     {
@@ -88,29 +97,6 @@ class AnnouncementBulletinCrud extends Component
         unset($this->rows[$index]);
         $this->rows = array_values($this->rows);
     }
-
-    // public function save()
-    // {
-    //     $this->validate();
-
-    //     $pdfPath = null;
-    //     if ($this->pdf) {
-    //         $pdfPath = $this->pdf->store('announcements', 'public');
-    //     }
-
-    //     AnnouncementsBulletin::create([
-    //         'page_type' => $this->page_type,
-    //         'category'  => $this->category,
-    //         'title'     => $this->title,
-    //         'page_id'   => $this->page_id,
-    //         'date'      => $this->date,
-    //         'pdf'       => $pdfPath,
-    //     ]);
-
-    //     $this->resetForm();
-    //     session()->flash('success', 'Record added successfully');
-    // }
-
     public function save()
     {
         $this->validate();
@@ -162,7 +148,7 @@ class AnnouncementBulletinCrud extends Component
     }
 
     public function update()
-    {
+    { 
         $this->validate();
 
         $data = AnnouncementsBulletin::findOrFail($this->bulletin_id);
@@ -220,37 +206,19 @@ class AnnouncementBulletinCrud extends Component
     }
 
     public function applyFilter()
-    {
-        $this->filterType = $this->tempType;
-        $this->filterCategory = $this->tempCategory;
-    }
+{
+    $this->filterType = $this->tempType;
+    $this->filterCategory = $this->tempCategory;
+
+    $this->resetPage(); 
+}
+
 
     public function resetFilter()
     {
         $this->reset(['tempType', 'tempCategory', 'filterType', 'filterCategory']);
+         $this->resetPage(); 
     }
-
-    // public function render()
-    // {
-    //     $query = AnnouncementsBulletin::query();
-
-    //     if ($this->filterType) {
-    //         $query->where('page_type', $this->filterType);
-    //     }
-
-    //     if ($this->filterCategory) {
-    //         $query->where('category', $this->filterCategory);
-    //     }
-
-    //     return view('livewire.announcements-bulletin.announcement-bulletin-crud', [
-    //         'pages' => Page::where('page_type', 'institute')->get(),
-    //         'categories' => AnnouncementCategory::where('status', 1)
-    //             ->orderBy('name')
-    //             ->get(),
-    //         'records' => $this->records,
-    //     ])->layout('components.layouts.app');
-
-    // }
 
     public function render()
     {
@@ -268,7 +236,7 @@ class AnnouncementBulletinCrud extends Component
         return view('livewire.announcements-bulletin.announcement-bulletin-crud', [
             'pages' => Page::where('page_type', 'institute')->get(),
             'categories' => AnnouncementCategory::where('status', 1)->orderBy('name')->get(),
-            'records' => $query->get(),
+            'records' => $query->paginate($this->perPage),
         ])->layout('components.layouts.app');
     }
 }

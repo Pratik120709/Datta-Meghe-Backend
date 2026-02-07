@@ -87,7 +87,7 @@ class MenusCrud extends Component
 
     public $perPage = 15;
 
-    protected $rules = [
+    protected $rules = [ 
         //     'bar_type' => 'required|in:header,footer',
         //     'title' => 'required|string|max:255',
         //     'link_type' => 'required|in:none,page,section,custom,micro_page',
@@ -207,11 +207,13 @@ class MenusCrud extends Component
             $imagePath = $this->image_file->store('menu-images', 'public');
         }
         // Auto sort order if empty
-        if ($this->sort_order === null || $this->sort_order === '') {
-            $this->sort_order = Menu::where('position', $this->position)
-                ->where('bar_type', $this->bar_type)
-                ->max('sort_order') + 1;
-        }
+        // if ($this->sort_order === null || $this->sort_order === '') {
+        //     $this->sort_order = Menu::where('position', $this->position)
+        //         ->where('bar_type', $this->bar_type)
+        //         ->max('sort_order') + 1;
+        // }
+        $sortOrder = $this->sort_order ?? 0;
+
 
         Menu::create([
 
@@ -227,7 +229,8 @@ class MenusCrud extends Component
             'icon' => $iconPath,
             'image' => $imagePath,
             'description' => $this->description,
-            'sort_order' => $this->sort_order,
+            // 'sort_order' => $this->sort_order,
+            'sort_order' => $sortOrder,
             'status' => $this->status,
             'micro_page_id' => $this->link_type === 'micro_page' ? $this->micro_page_id : null,
             'column_position' => $this->column_position,
@@ -271,11 +274,12 @@ class MenusCrud extends Component
 
         $menu = Menu::findOrFail($this->menu_id);
 
-        if ($this->sort_order === null || $this->sort_order === '') {
-            $this->sort_order = Menu::where('id', '!=', $this->menu_id)
-                ->where('position', $this->position)
-                ->max('sort_order') + 1;
-        }
+        // if ($this->sort_order === null || $this->sort_order === '') {
+        //     $this->sort_order = Menu::where('id', '!=', $this->menu_id)
+        //         ->where('position', $this->position)
+        //         ->max('sort_order') + 1;
+        // }
+        
 
         // Handle file uploads
         $iconPath = $menu->icon;
@@ -309,7 +313,8 @@ class MenusCrud extends Component
             'icon' => $iconPath,
             'image' => $imagePath,
             'description' => $this->description,
-            'sort_order' => $this->sort_order,
+            // 'sort_order' => $this->sort_order,
+            'sort_order' => $sortOrder,
             'status' => $this->status,
             'micro_page_id' => $this->link_type === 'micro_page' ? $this->micro_page_id : null,
             'column_position' => $this->column_position,

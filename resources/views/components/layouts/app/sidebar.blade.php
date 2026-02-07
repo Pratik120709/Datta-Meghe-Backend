@@ -245,7 +245,7 @@
 
                 </li>
 
-                <li>
+                {{-- <li>
                     <a href="#sidebarIcons" data-bs-toggle="collapse">
                         <span class="nav-icon">
                             <iconify-icon icon="solar:fire-minimalistic-bold-duotone"></iconify-icon>
@@ -275,7 +275,7 @@
 
                     </div>
 
-                </li>
+                </li> --}}
 
                 <li>
                     <a href="#sidebarAnnouncements" data-bs-toggle="collapse">
