@@ -153,15 +153,15 @@ class NonInstituteSectionSeeder extends Seeder
                                     'value' => 'image',
                                 ],
                             ],
-                            [
-                                'type' => 'textarea',
-                                'name' => 'text',
-                                'label' => 'Icons Slide Text',
-                                'conditions' => [
-                                    'field' => 'type',
-                                    'value' => 'icons',
-                                ],
-                            ],
+                            // [
+                            //     'type' => 'textarea',
+                            //     'name' => 'text',
+                            //     'label' => 'Icons Slide Text',
+                            //     'conditions' => [
+                            //         'field' => 'type',
+                            //         'value' => 'icons',
+                            //     ],
+                            // ],
                         ],
                     ],
 

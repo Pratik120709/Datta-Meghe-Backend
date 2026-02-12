@@ -303,6 +303,9 @@ class PageSectionsCrud extends Component
         }
     }
 
+
+    
+
     public function render()
     {
         return view('livewire.pages.page-sections-crud')->layout('components.layouts.app');
