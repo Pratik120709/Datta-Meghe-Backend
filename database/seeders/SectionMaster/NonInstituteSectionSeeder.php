@@ -202,6 +202,86 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
 
+        // international_footprint
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'international_footprint'],
+            [
+                'section_name' => 'International Footprint Section',
+                'form_schema'  => json_encode([
+                    [
+                        "group" => "tabs",
+                        "repeatable" => true,
+                        "fields" => [
+
+                            [
+                                "type"  => "text",
+                                "name"  => "id",
+                                "label" => "Tab ID (tab1, tab2)"
+                            ],
+
+                            [
+                                "type"  => "text",
+                                "name"  => "title",
+                                "label" => "Tab Title"
+                            ],
+
+                            [
+                                "type"     => "image",
+                                "name"     => "image",
+                                "label"    => "Tab Image",
+                                "optional" => true
+                            ],
+                            [
+                                "type" => "color",
+                                "name" => "bg_color",
+                                "label" => "Card Background Color"
+                            ],
+
+                            // ✅ POINTS (NESTED)
+                            [
+                                "type"      => "group",
+                                "name"      => "points",
+                                "label"     => "Points",
+                                "repeatable"=> true,
+                                "fields"    => [
+                                    [
+                                        "type"  => "textarea",
+                                        "name"  => "text",
+                                        "label" => "Point Text"
+                                    ]
+                                ]
+                            ],
+
+                            [
+                                "type"     => "textarea",
+                                "name"     => "description",
+                                "label"    => "Tab Description",
+                                "optional" => true
+                            ],
+
+                            // ✅ LOGOS (NESTED)
+                            [
+                                "type"      => "group",
+                                "name"      => "logos",
+                                "label"     => "Logos",
+                                "repeatable"=> true,
+                                "fields"    => [
+                                    [
+                                        "type"  => "image",
+                                        "name"  => "logo",
+                                        "label" => "Logo Image"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]),
+                'view_file' => 'sections.international-footprint',
+                'status'    => 1
+            ]
+        );
+
+
         // ---------- ProgramsSubpages ----------------
         SectionMaster::updateOrCreate(
             ['section_key' => 'programs_subpage'],
