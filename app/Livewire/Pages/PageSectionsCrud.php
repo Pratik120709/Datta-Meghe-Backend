@@ -14,7 +14,7 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 class PageSectionsCrud extends Component
 {
     use WithFileUploads;
-   public $sectionSource = 'page'; 
+    public $sectionSource = 'page'; 
     public $page;
     public $page_id;
     public $page_name;
@@ -170,17 +170,17 @@ class PageSectionsCrud extends Component
     }
 
     public function addNestedItem($group, $index, $field)
-{
-    $this->content[$group][$index][$field][] = [];
-}
+    {
+        $this->content[$group][$index][$field][] = [];
+    }
 
-public function removeNestedItem($group, $index, $field, $nIndex)
-{
-    unset($this->content[$group][$index][$field][$nIndex]);
-    $this->content[$group][$index][$field] = array_values(
-        $this->content[$group][$index][$field]
-    );
-}
+    public function removeNestedItem($group, $index, $field, $nIndex)
+    {
+        unset($this->content[$group][$index][$field][$nIndex]);
+        $this->content[$group][$index][$field] = array_values(
+            $this->content[$group][$index][$field]
+        );
+    }
 
 
     public function saveSection()
@@ -262,10 +262,6 @@ public function removeNestedItem($group, $index, $field, $nIndex)
         $this->showForm = false;
     }
 
-  
-
-
-
         // #[On('refreshSectionsList')]
         // public function reload()
         // {
@@ -274,26 +270,28 @@ public function removeNestedItem($group, $index, $field, $nIndex)
 
 
         #[On('editSectionRequested')]
-        public function loadSectionForEdit($sectionId)
-        {
-            $section = PageSection::findOrFail($sectionId);
+    public function loadSectionForEdit($sectionId)
+    {
+        $section = PageSection::findOrFail($sectionId);
 
-            $this->editingSectionId = $section->ps_id;
-            $this->section_key = $section->section_key;
-            $this->content = $section->section_content;
+        $this->editingSectionId = $section->ps_id;
+        $this->section_key = $section->section_key;
+        $this->content = $section->section_content;
 
-            $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
+        $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
 
-            if ($schemaModel) {
+        $this->schema = $schemaModel
+            ? (is_array($schemaModel->form_schema)
+                ? $schemaModel->form_schema
+                : json_decode($schemaModel->form_schema, true))
+            : [];
 
-                $this->schema = is_array($schemaModel->form_schema)
-                    ? $schemaModel->form_schema
-                    : json_decode($schemaModel->form_schema, true);
-            } else {
-                $this->schema = [];
-            }
-             $this->showForm = true;
-        }
+        $this->showForm = true;
+
+        // 🔥 VERY IMPORTANT
+        $this->dispatch('reinit-tinymce');
+    }
+
 
     public function removeRepeatableItem($group, $index)
     {
@@ -306,9 +304,7 @@ public function removeNestedItem($group, $index, $field, $nIndex)
     }
 
 
-
-
-
+    
 
     public function render()
     {

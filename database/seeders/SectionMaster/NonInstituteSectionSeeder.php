@@ -4,7 +4,6 @@ namespace Database\Seeders\SectionMaster;
 
 use App\Models\SectionMaster;
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class NonInstituteSectionSeeder extends Seeder
 {
@@ -14,158 +13,65 @@ class NonInstituteSectionSeeder extends Seeder
     public function run(): void
     {
         //  -----------Home page----------------
-        
+
         // Home Info section
         SectionMaster::updateOrCreate(
             [
-                'section_key'  => 'home_steps_section',
+                'section_key' => 'home_steps_section',
             ],
             [
-                    'section_name' => 'Home Info Section',
-                    'form_schema' => json_encode([
-                        
-                        [
-                            "group" => "header",
-                            "fields" => [
-                                [
-                                    "type"  => "text",
-                                    "name"  => "heading",
-                                    "label" => "Main Heading"
-                                ],
-                                [
-                                    "type"  => "image",
-                                    "name"  => "background_image",
-                                    "label" => "Background Image"
-                                ]
-                            ]
-                        ],
+                'section_name' => 'Home Info Section',
+                'form_schema' => json_encode([
 
-                        [
-                            "group" => "counters",
-                            "repeatable" => true,
-                            "fields" => [
-                                [
-                                    "type"  => "text",
-                                    "name"  => "value",
-                                    "label" => "Counter Value (e.g. 270+)"
-                                ],
-                                [
-                                    "type"  => "text",
-                                    "name"  => "label",
-                                    "label" => "Counter Label (e.g. Acres)"
-                                ]
-                            ]
+                    [
+                        'group' => 'header',
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'heading',
+                                'label' => 'Main Heading',
+                            ],
+                            [
+                                'type' => 'image',
+                                'name' => 'background_image',
+                                'label' => 'Background Image',
+                            ],
                         ],
-
-                        [
-                        "group" => "paragraphs",
-                        "repeatable" => true,
-                        "fields" => [
-                            ["type"=>"textarea","name"=>"text","label"=>"Intro Paragraph"]
-                        ]
                     ],
 
-                    ]),
-                    'view_file' => 'sections.home_steps',
-                    'status' => 1
+                    [
+                        'group' => 'counters',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'value',
+                                'label' => 'Counter Value (e.g. 270+)',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'label',
+                                'label' => 'Counter Label (e.g. Acres)',
+                            ],
+                        ],
+                    ],
+
+                    [
+                        'group' => 'paragraphs',
+                        'repeatable' => true,
+                        'fields' => [
+                            ['type' => 'textarea', 'name' => 'text', 'label' => 'Intro Paragraph'],
+                        ],
+                    ],
+
+                ]),
+                'view_file' => 'sections.home_steps',
+                'status' => 1,
 
             ]
         );
 
-        //---------- ProgramsSubpages ----------------
-        SectionMaster::updateOrCreate(
-            ['section_key'  => 'programs_subpage'],
-            
-            [
-            'section_name' => 'Programs Sub Page',
-            'form_schema'  => json_encode([
-                [
-                    "group" => "tabs",
-                    "repeatable" => true,
-                    "fields" => [
-                        ["type"=>"text","name"=>"id","label"=>"Tab ID"],
-                        ["type"=>"text","name"=>"label","label"=>"Tab Label"],
-                        ["type"=>"text","name"=>"icon","label"=>"Icon Name"]
-                    ]
-                ],
-                [
-                    "group" => "programs",
-                    "repeatable" => true,
-                    "fields" => [
-                        [
-                            "type"=>"select",
-                            "name"=>"category",
-                            "label"=>"Program Category",
-                            "options"=>["undergraduate","postgraduate","diploma","certificate"]
-                        ],
-                        ["type"=>"text","name"=>"title","label"=>"Program Title"],
-                        ["type"=>"text","name"=>"collegeName","label"=>"College Name"],
-                        ["type"=>"text","name"=>"eligibility","label"=>"Eligibility"],
-                        ["type"=>"text","name"=>"duration","label"=>"Duration"],
-                        ["type"=>"textarea","name"=>"description","label"=>"Description"]
-                    ]
-                ],
-                [
-                    "group" => "settings",
-                    "fields" => [
-                        ["type"=>"text","name"=>"apply_label","label"=>"Apply Button Label"],
-                        ["type"=>"text","name"=>"popup_title","label"=>"Popup Title"],
-                        ["type"=>"text","name"=>"nopaperform_id","label"=>"NoPaperForm ID"],
-                        ["type"=>"text","name"=>"search_placeholder","label"=>"Search Placeholder"]
-                    ]
-                ]
-        
-            ]),
-            'view_file' => 'sections.programs-subpage',
-            'status' => 1
-            ]
-        );
-
-        // Programs
-        SectionMaster::updateOrCreate(
-            ['section_key'  => 'programs_section',],
-            [
-                'section_name' => 'PROGRAMS',
-                'form_schema' => json_encode([
-                [
-                    "group" => "header",
-                    "fields" => [
-                        [
-                            "type"  => "text",
-                            "name"  => "heading",
-                            "label" => "Section Heading"
-                        ]
-                    ]
-                ],
-                
-                [
-                    "group" => "programs",
-                    "repeatable" => true,
-                    "fields" => [
-                        [
-                            "type"  => "text",
-                            "name"  => "title",
-                            "label" => "Program Title"
-                        ],
-                        [
-                            "type"  => "image",
-                            "name"  => "image",
-                            "label" => "Program Image"
-                        ],
-                        [
-                            "type"  => "text",
-                            "name"  => "url",
-                            "label" => "Program Detail Page URL"
-                        ]
-                    ]
-                ]
-            ]),
-             'view_file' => 'sections.programs',
-                'status' => 1
-            ]
-        );
-
-        //home_BULLETIN_section 
+        // home_BULLETIN_section
         SectionMaster::updateOrCreate(
             ['section_key' => 'home_BULLETIN_section'],
             [
@@ -174,22 +80,21 @@ class NonInstituteSectionSeeder extends Seeder
 
                     // ================= HEADER =================
                     [
-                        "group" => "header",
-                        "repeatable" => false,
-                        "fields" => [
+                        'group' => 'header',
+                        'repeatable' => false,
+                        'fields' => [
                             [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Section Title (Example: THE BULLETIN)"
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Section Title (Example: THE BULLETIN)',
                             ],
-                        ]
+                        ],
                     ],
-                ])
+                ]),
             ]
         );
 
-
-        //home_ANNOUNCEMENTS_section 
+        // home_ANNOUNCEMENTS_section
         SectionMaster::updateOrCreate(
             ['section_key' => 'home_ANNOUNCEMENTS_section'],
             [
@@ -198,139 +103,317 @@ class NonInstituteSectionSeeder extends Seeder
 
                     // ================= HEADER =================
                     [
-                        "group" => "header",
-                        "repeatable" => false,
-                        "fields" => [
+                        'group' => 'header',
+                        'repeatable' => false,
+                        'fields' => [
                             [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Section Title (Example: THE ANNOUNCEMENTS)"
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Section Title (Example: THE ANNOUNCEMENTS)',
                             ],
-                        ]
+                        ],
                     ],
-                ])
+                ]),
+            ]
+        );
+
+        // outcome_section
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'outcome_section'],
+            [
+                'section_name' => 'Outcome Based Education Section',
+                'form_schema' => json_encode([
+
+                    // ================= SLIDER =================
+                    [
+                        'group' => 'slider',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'select',
+                                'name' => 'type',
+                                'label' => 'Slide Type',
+                                'options' => ['image', 'icons'],
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Slide Title',
+                                'conditions' => [
+                                    'field' => 'type',
+                                    'value' => 'image',
+                                ],
+                            ],
+                            [
+                                'type' => 'image',
+                                'name' => 'image',
+                                'label' => 'Slide Image',
+                                'conditions' => [
+                                    'field' => 'type',
+                                    'value' => 'image',
+                                ],
+                            ],
+                            // [
+                            //     'type' => 'textarea',
+                            //     'name' => 'text',
+                            //     'label' => 'Icons Slide Text',
+                            //     'conditions' => [
+                            //         'field' => 'type',
+                            //         'value' => 'icons',
+                            //     ],
+                            // ],
+                        ],
+                    ],
+
+                    // ================= ICONS =================
+                    [
+                        'group' => 'icons',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'image',
+                                'name' => 'icon',
+                                'label' => 'Icon Image',
+                            ],
+                        ],
+                    ],
+
+                    // ================= VIDEO =================
+                    [
+                        'group' => 'video',
+                        'repeatable' => false,
+                        'fields' => [
+                            [
+                                'type' => 'image',
+                                'name' => 'thumbnail',
+                                'label' => 'Video Thumbnail',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'youtube_id',
+                                'label' => 'YouTube Video ID',
+                            ],
+                        ],
+                    ],
+
+                ]),
+                'view_file' => 'sections.outcome-section',
+                'status' => 1,
+            ]
+        );
+
+        // ---------- ProgramsSubpages ----------------
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'programs_subpage'],
+
+            [
+                'section_name' => 'Programs Sub Page',
+                'form_schema' => json_encode([
+                    [
+                        'group' => 'tabs',
+                        'repeatable' => true,
+                        'fields' => [
+                            ['type' => 'text', 'name' => 'id', 'label' => 'Tab ID'],
+                            ['type' => 'text', 'name' => 'label', 'label' => 'Tab Label'],
+                            ['type' => 'text', 'name' => 'icon', 'label' => 'Icon Name'],
+                        ],
+                    ],
+                    [
+                        'group' => 'programs',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'select',
+                                'name' => 'category',
+                                'label' => 'Program Category',
+                                'options' => ['undergraduate', 'postgraduate', 'diploma', 'certificate'],
+                            ],
+                            ['type' => 'text', 'name' => 'title', 'label' => 'Program Title'],
+                            ['type' => 'text', 'name' => 'collegeName', 'label' => 'College Name'],
+                            ['type' => 'text', 'name' => 'eligibility', 'label' => 'Eligibility'],
+                            ['type' => 'text', 'name' => 'duration', 'label' => 'Duration'],
+                            ['type' => 'textarea', 'name' => 'description', 'label' => 'Description'],
+                        ],
+                    ],
+                    [
+                        'group' => 'settings',
+                        'fields' => [
+                            ['type' => 'text', 'name' => 'apply_label', 'label' => 'Apply Button Label'],
+                            ['type' => 'text', 'name' => 'popup_title', 'label' => 'Popup Title'],
+                            ['type' => 'text', 'name' => 'nopaperform_id', 'label' => 'NoPaperForm ID'],
+                            ['type' => 'text', 'name' => 'search_placeholder', 'label' => 'Search Placeholder'],
+                        ],
+                    ],
+
+                ]),
+                'view_file' => 'sections.programs-subpage',
+                'status' => 1,
+            ]
+        );
+
+        // Programs
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'programs_section'],
+            [
+                'section_name' => 'PROGRAMS',
+                'form_schema' => json_encode([
+                    [
+                        'group' => 'header',
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'heading',
+                                'label' => 'Section Heading',
+                            ],
+                        ],
+                    ],
+
+                    [
+                        'group' => 'programs',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Program Title',
+                            ],
+                            [
+                                'type' => 'image',
+                                'name' => 'image',
+                                'label' => 'Program Image',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'url',
+                                'label' => 'Program Detail Page URL',
+                            ],
+                        ],
+                    ],
+                ]),
+                'view_file' => 'sections.programs',
+                'status' => 1,
             ]
         );
 
         // --------- About us page section ---------
-        
+
         // About us Excellence
         SectionMaster::updateOrCreate(
-            ['section_key'  => 'About_Excellence_Section'],
+            ['section_key' => 'About_Excellence_Section'],
             [
-            'section_name' => 'About Excellence Section',
-            'form_schema'  => json_encode([
-                [
-                    "group" => "main",
-                    "fields" => [
-                        [
-                            "type" => "text",
-                            "name" => "title",
-                            "label" => "Main Title"
+                'section_name' => 'About Excellence Section',
+                'form_schema' => json_encode([
+                    [
+                        'group' => 'main',
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Main Title',
+                            ],
+                            [
+                                'type' => 'textarea',
+                                'name' => 'intro',
+                                'label' => 'Intro Description',
+                            ],
                         ],
-                        [
-                            "type" => "textarea",
-                            "name" => "intro",
-                            "label" => "Intro Description"
-                        ]
-                    ]
-                ],
-                [
-                    "group" => "highlight",
-                    "fields" => [
-                        [
-                            "type" => "text",
-                            "name" => "title",
-                            "label" => "Highlight Title"
+                    ],
+                    [
+                        'group' => 'highlight',
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Highlight Title',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'subtitle',
+                                'label' => 'Highlight Subtitle',
+                            ],
                         ],
-                        [
-                            "type" => "text",
-                            "name" => "subtitle",
-                            "label" => "Highlight Subtitle"
-                        ]
-                    ]
-                ],
-                [
-                    "group" => "pillars",
-                    "repeatable" => true,
-                    "fields" => [
-                        [
-                            "type" => "text",
-                            "name" => "title",
-                            "label" => "Pillar Title"
+                    ],
+                    [
+                        'group' => 'pillars',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Pillar Title',
+                            ],
+                            [
+                                'type' => 'color',
+                                'name' => 'color',
+                                'label' => 'Title Color',
+                            ],
+                            [
+                                'type' => 'textarea',
+                                'name' => 'desc',
+                                'label' => 'Pillar Description',
+                            ],
                         ],
-                        [
-                            "type" => "color",
-                            "name" => "color",
-                            "label" => "Title Color"
-                        ],
-                        [
-                            "type" => "textarea",
-                            "name" => "desc",
-                            "label" => "Pillar Description"
-                        ]
-                    ]
-                ]
+                    ],
 
-            ]),
-            'view_file' => 'sections.about-excellence',
-            'status' => 1
-        ]
+                ]),
+                'view_file' => 'sections.about-excellence',
+                'status' => 1,
+            ]
         );
 
         // about Vision Mission Section
         SectionMaster::updateOrCreate(
             [
-                'section_key'  => 'about_VisionMission_Section',
+                'section_key' => 'about_VisionMission_Section',
             ],
             [
                 'section_name' => 'Vision & Mission Section',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
                     [
-                        "group" => "vision",
-                        "fields" => [
+                        'group' => 'vision',
+                        'fields' => [
                             [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Vision Title"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Vision Title',
+                            ],
+                        ],
                     ],
                     [
-                        "group" => "vision_points",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'vision_points',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type" => "textarea",
-                                "name" => "value",
-                                "label" => "Vision Point"
-                            ]
-                        ]
+                                'type' => 'textarea',
+                                'name' => 'value',
+                                'label' => 'Vision Point',
+                            ],
+                        ],
                     ],
                     [
-                        "group" => "mission",
-                        "fields" => [
+                        'group' => 'mission',
+                        'fields' => [
                             [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Mission Title"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Mission Title',
+                            ],
+                        ],
                     ],
                     [
-                        "group" => "mission_points",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'mission_points',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type" => "textarea",
-                                "name" => "value",
-                                "label" => "Mission Point"
-                            ]
-                        ]
-                    ]
+                                'type' => 'textarea',
+                                'name' => 'value',
+                                'label' => 'Mission Point',
+                            ],
+                        ],
+                    ],
                 ]),
                 'view_file' => 'sections.vision-mission',
-                'status' => 1
+                'status' => 1,
             ]
 
         );
@@ -340,265 +423,263 @@ class NonInstituteSectionSeeder extends Seeder
             ['section_key' => 'about_SDGSection'],
             [
                 'section_name' => 'About SDG Section',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
 
                     // ================= HEADER =================
                     [
-                        "group" => "header",
-                        "fields" => [
+                        'group' => 'header',
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "heading",
-                                "label" => "Section Heading"
+                                'type' => 'text',
+                                'name' => 'heading',
+                                'label' => 'Section Heading',
                             ],
                             [
-                                "type"  => "image",
-                                "name"  => "sdg_wheel_image",
-                                "label" => "SDG Wheel Image"
+                                'type' => 'image',
+                                'name' => 'sdg_wheel_image',
+                                'label' => 'SDG Wheel Image',
                             ],
                             [
-                                "type"  => "image",
-                                "name"  => "sdg_logo",
-                                "label" => "SDG Logo"
-                            ]
-                        ]
+                                'type' => 'image',
+                                'name' => 'sdg_logo',
+                                'label' => 'SDG Logo',
+                            ],
+                        ],
                     ],
 
                     // ================= SDG CARDS =================
                     [
-                        "group" => "sdg_cards",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'sdg_cards',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "SDG Title (Example: SDG 3)"
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'SDG Title (Example: SDG 3)',
                             ],
                             [
-                                "type" => "text",
-                                "name" => "subtitle",
-                                "label" => "Subtitle"
+                                'type' => 'text',
+                                'name' => 'subtitle',
+                                'label' => 'Subtitle',
                             ],
                             [
-                                "type" => "color",
-                                "name" => "color",
-                                "label" => "Card Color"
+                                'type' => 'color',
+                                'name' => 'color',
+                                'label' => 'Card Color',
                             ],
                             [
-                                "type" => "textarea",
-                                "name" => "rank",
-                                "label" => "Ranking Description"
-                            ]
-                        ]
+                                'type' => 'textarea',
+                                'name' => 'rank',
+                                'label' => 'Ranking Description',
+                            ],
+                        ],
                     ],
 
                     // ================= FOOTER LEFT =================
                     [
-                        "group" => "footer_left",
-                        "fields" => [
+                        'group' => 'footer_left',
+                        'fields' => [
                             [
-                                "type" => "text",
-                                "name" => "score",
-                                "label" => "Score (Example: 401-600)"
+                                'type' => 'text',
+                                'name' => 'score',
+                                'label' => 'Score (Example: 401-600)',
                             ],
                             [
-                                "type" => "textarea",
-                                "name" => "text",
-                                "label" => "Footer Description"
-                            ]
-                        ]
+                                'type' => 'textarea',
+                                'name' => 'text',
+                                'label' => 'Footer Description',
+                            ],
+                        ],
                     ],
 
                     // ================= RATING BOXES =================
                     [
-                        "group" => "rating_boxes",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'rating_boxes',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type" => "text",
-                                "name" => "number",
-                                "label" => "SDG Number"
+                                'type' => 'text',
+                                'name' => 'number',
+                                'label' => 'SDG Number',
                             ],
                             [
-                                "type" => "text",
-                                "name" => "value",
-                                "label" => "Score Value"
+                                'type' => 'text',
+                                'name' => 'value',
+                                'label' => 'Score Value',
                             ],
                             [
-                                "type" => "color",
-                                "name" => "color",
-                                "label" => "Background Color"
-                            ]
-                        ]
+                                'type' => 'color',
+                                'name' => 'color',
+                                'label' => 'Background Color',
+                            ],
+                        ],
                     ],
 
                     // ================= FOOTER NOTE =================
                     [
-                        "group" => "footer_note",
-                        "fields" => [
+                        'group' => 'footer_note',
+                        'fields' => [
                             [
-                                "type" => "text",
-                                "name" => "footer_note",
-                                "label" => "Footer Note"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'footer_note',
+                                'label' => 'Footer Note',
+                            ],
+                        ],
                     ],
 
                     // ================= VIEW MORE =================
                     [
-                        "group" => "view_more",
-                        "fields" => [
+                        'group' => 'view_more',
+                        'fields' => [
                             [
-                                "type" => "text",
-                                "name" => "view_more_label",
-                                "label" => "Button Label"
+                                'type' => 'text',
+                                'name' => 'view_more_label',
+                                'label' => 'Button Label',
                             ],
                             [
-                                "type" => "text",
-                                "name" => "view_more_link",
-                                "label" => "Button URL"
-                            ]
-                        ]
-                    ]
+                                'type' => 'text',
+                                'name' => 'view_more_link',
+                                'label' => 'Button URL',
+                            ],
+                        ],
+                    ],
 
                 ]),
                 'view_file' => 'sections.about-sdg',
-                'status' => 1
+                'status' => 1,
             ]
         );
-
 
         // --------- Filterable Gallery Section ---------
         SectionMaster::updateOrCreate(
             ['section_key' => 'filterable_gallery_section'],
             [
                 'section_name' => 'Filterable Gallery Section',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
 
                     // ================= BASIC =================
                     [
-                        "group" => "basic",
-                        "fields" => [
+                        'group' => 'basic',
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "title",
-                                "label" => "Section Title"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Section Title',
+                            ],
+                        ],
                     ],
 
                     // ================= TABS ORDER =================
                     [
-                        "group" => "tabs_order",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'tabs_order',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "tab_key",
-                                "label" => "Tab Key (campus / research / university)"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'tab_key',
+                                'label' => 'Tab Key (campus / research / university)',
+                            ],
+                        ],
                     ],
 
                     // ================= TABS LABELS =================
                     [
-                        "group" => "tabs_labels",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'tabs_labels',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "tab_key",
-                                "label" => "Tab Key"
+                                'type' => 'text',
+                                'name' => 'tab_key',
+                                'label' => 'Tab Key',
                             ],
                             [
-                                "type"  => "text",
-                                "name"  => "tab_label",
-                                "label" => "Tab Label"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'tab_label',
+                                'label' => 'Tab Label',
+                            ],
+                        ],
                     ],
 
                     // ================= TAB IMAGES =================
                     [
-                        "group" => "images",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'images',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "tab_key",
-                                "label" => "Tab Key (campus / research / university)"
+                                'type' => 'text',
+                                'name' => 'tab_key',
+                                'label' => 'Tab Key (campus / research / university)',
                             ],
                             [
-                                "type"  => "image",
-                                "name"  => "images",
-                                "label" => "Gallery Images",
-                                "multiple" => true
-                            ]
-                        ]
-                    ]
+                                'type' => 'image',
+                                'name' => 'images',
+                                'label' => 'Gallery Images',
+                                'multiple' => true,
+                            ],
+                        ],
+                    ],
 
                 ]),
                 'view_file' => 'sections.about-gallery',
-                'status' => 1
+                'status' => 1,
             ]
         );
-
 
         // --------- About Core Values Section ---------
         SectionMaster::updateOrCreate(
             ['section_key' => 'about_CoreValues_section'],
             [
                 'section_name' => 'About Core Values Section',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
 
                     // ================= BASIC =================
                     [
-                        "group" => "basic",
-                        "fields" => [
+                        'group' => 'basic',
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "title",
-                                "label" => "Section Title"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Section Title',
+                            ],
+                        ],
                     ],
 
                     // ================= CORE VALUES =================
                     [
-                        "group" => "values",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'values',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "number",
-                                "label" => "Value Number (1, 2, 3...)"
+                                'type' => 'text',
+                                'name' => 'number',
+                                'label' => 'Value Number (1, 2, 3...)',
                             ],
                             [
-                                "type"  => "image",
-                                "name"  => "img",
-                                "label" => "Icon / Image"
+                                'type' => 'image',
+                                'name' => 'img',
+                                'label' => 'Icon / Image',
                             ],
                             [
-                                "type"  => "text",
-                                "name"  => "title",
-                                "label" => "Value Title"
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Value Title',
                             ],
                             [
-                                "type"  => "textarea",
-                                "name"  => "description",
-                                "label" => "Value Description"
+                                'type' => 'textarea',
+                                'name' => 'description',
+                                'label' => 'Value Description',
                             ],
                             [
-                                "type"  => "text",
-                                "name"  => "image",
-                                "label" => "Image Key (purpose / compassion / innovation etc.)"
-                            ]
-                        ]
-                    ]
+                                'type' => 'text',
+                                'name' => 'image',
+                                'label' => 'Image Key (purpose / compassion / innovation etc.)',
+                            ],
+                        ],
+                    ],
 
                 ]),
                 'view_file' => 'sections.about-core-values',
-                'status' => 1
+                'status' => 1,
             ]
         );
 
@@ -607,91 +688,91 @@ class NonInstituteSectionSeeder extends Seeder
             ['section_key' => 'about_OneHealth_section'],
             [
                 'section_name' => 'About One Health Section',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
 
                     // ================= BASIC =================
                     [
-                        "group" => "basic",
-                        "fields" => [
+                        'group' => 'basic',
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "title",
-                                "label" => "Section Title"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Section Title',
+                            ],
+                        ],
                     ],
 
                     // ================= LEGEND =================
                     [
-                        "group" => "legend",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'legend',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type"  => "color",
-                                "name"  => "bg_color",
-                                "label" => "Color Class (bg-green-600 etc.)"
+                                'type' => 'color',
+                                'name' => 'bg_color',
+                                'label' => 'Color Class (bg-green-600 etc.)',
                             ],
                             [
-                                "type"  => "text",
-                                "name"  => "label",
-                                "label" => "Legend Label"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'label',
+                                'label' => 'Legend Label',
+                            ],
+                        ],
                     ],
 
                     // ================= ROW LABELS =================
                     [
-                        "group" => "rows",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'rows',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "row_label",
-                                "label" => "Row Label (Engineering, Management etc.)"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'row_label',
+                                'label' => 'Row Label (Engineering, Management etc.)',
+                            ],
+                        ],
                     ],
 
                     // ================= COLUMN LABELS =================
                     [
-                        "group" => "columns",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'columns',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "column_label",
-                                "label" => "Column Label (Core Medicine etc.)"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'column_label',
+                                'label' => 'Column Label (Core Medicine etc.)',
+                            ],
+                        ],
                     ],
 
                     // ================= GRID =================
                     [
-                        "group" => "grid",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'grid',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type"  => "number",
-                                "name"  => "row_index",
-                                "label" => "Row Index (0,1,2...)"
+                                'type' => 'number',
+                                'name' => 'row_index',
+                                'label' => 'Row Index (0,1,2...)',
                             ],
                             [
-                                "type"  => "number",
-                                "name"  => "col_index",
-                                "label" => "Column Index (0,1,2...)"
+                                'type' => 'number',
+                                'name' => 'col_index',
+                                'label' => 'Column Index (0,1,2...)',
                             ],
                             [
-                                "type"  => "color",
-                                "name"  => "bg2_color",
-                                "label" => "Cell Color Class (bg-[#39B54A])",
-                                "nullable" => true
-                            ]
-                        ]
-                    ]
+                                'type' => 'color',
+                                'name' => 'bg2_color',
+                                'label' => 'Cell Color Class (bg-[#39B54A])',
+                                'nullable' => true,
+                            ],
+                        ],
+                    ],
 
                 ]),
                 'view_file' => 'sections.about-one-health',
-                'status' => 1
+                'status' => 1,
             ]
         );
 
@@ -700,64 +781,60 @@ class NonInstituteSectionSeeder extends Seeder
             ['section_key' => 'research_highlights'],
             [
                 'section_name' => 'Research Highlights Section',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
 
                     // ================= BASIC =================
                     [
-                        "group" => "basic",
-                        "fields" => [
+                        'group' => 'basic',
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "heading",
-                                "label" => "Section Heading"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'heading',
+                                'label' => 'Section Heading',
+                            ],
+                        ],
                     ],
 
                     // ================= DESKTOP COLUMNS =================
                     [
-                        "group" => "desktop_columns",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'desktop_columns',
+                        'repeatable' => true,
+                        'fields' => [
 
                             // Column Icon
                             [
-                                "type"  => "image",
-                                "name"  => "icon",
-                                "label" => "Column Icon"
+                                'type' => 'image',
+                                'name' => 'icon',
+                                'label' => 'Column Icon',
                             ],
 
                             // Column Items
                             [
-                                "type" => "group",
-                                "name" => "items",
-                                "label" => "Highlights Items",
-                                "repeatable" => true,
-                                "fields" => [
+                                'type' => 'group',
+                                'name' => 'items',
+                                'label' => 'Highlights Items',
+                                'repeatable' => true,
+                                'fields' => [
                                     [
-                                        "type"  => "text",
-                                        "name"  => "label",
-                                        "label" => "Value (17,500+)"
+                                        'type' => 'text',
+                                        'name' => 'label',
+                                        'label' => 'Value (17,500+)',
                                     ],
                                     [
-                                        "type"  => "text",
-                                        "name"  => "text",
-                                        "label" => "Description Text"
-                                    ]
-                                ]
-                            ]
-                        ]
-                    ]
+                                        'type' => 'text',
+                                        'name' => 'text',
+                                        'label' => 'Description Text',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
 
                 ]),
                 'view_file' => 'sections.research-highlights',
-                'status' => 1
+                'status' => 1,
             ]
         );
-
-
-
-
 
     }
 }

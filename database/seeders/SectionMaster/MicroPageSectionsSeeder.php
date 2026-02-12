@@ -175,7 +175,7 @@ class MicroPageSectionsSeeder extends Seeder
                                                 "fields" => [
                                                     [
                                                         "type" => "textarea",
-                                                        "name" => "text",
+                                                        "name" => "value",
                                                         "label" => "Message Content (HTML allowed)"
                                                     ]
                                                 ]
@@ -217,27 +217,27 @@ class MicroPageSectionsSeeder extends Seeder
                                             [
                                                 "type" => "repeatable",
                                                 "name" => "thead",
-                                                "label" => "Table Header",
+                                                "label" => "Upload table Excel File",
                                                 "fields" => [
-                                                    ["type"=>"text","name"=>"value","label"=>"Header Column"],
+                                                    // ["type"=>"text","name"=>"value","label"=>"Header Column"],
                                                     ["type"=>"image","name"=>"excel-file","label"=>"Excel File"]
                                                 ]
                                             ],
-                                            [
-                                                "type" => "repeatable",
-                                                "name" => "tbody",
-                                                "label" => "Table Rows",
-                                                "fields" => [
-                                                    [
-                                                        "type" => "repeatable",
-                                                        "name" => "row",
-                                                        "label" => "Row Columns",
-                                                        "fields" => [
-                                                            ["type"=>"text","name"=>"value","label"=>"Cell Value"]
-                                                        ]
-                                                    ]
-                                                ]
-                                            ]
+                                            // [
+                                            //     "type" => "repeatable",
+                                            //     "name" => "tbody",
+                                            //     "label" => "Table Rows",
+                                            //     "fields" => [
+                                            //         [
+                                            //             "type" => "repeatable",
+                                            //             "name" => "row",
+                                            //             "label" => "Row Columns",
+                                            //             "fields" => [
+                                            //                 ["type"=>"text","name"=>"value","label"=>"Cell Value"]
+                                            //             ]
+                                            //         ]
+                                            //     ]
+                                            // ]
                                         ]
                                     ],
 

@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Pages;
 
-use App\Models\page;
+use App\Models\Page;
 use Livewire\Component;
 use Illuminate\Support\Str;
 use Livewire\WithPagination;
@@ -38,7 +38,7 @@ class PagesCrud extends Component
 
      public function loadPages()
     {
-        $this->pages = page::whereIn('page_type', [
+        $this->pages = Page::whereIn('page_type', [
             'institute',
             'non_institute'
         ])->latest()->get();
@@ -59,7 +59,7 @@ class PagesCrud extends Component
         $this->validate();
 
       
-           page::create([
+           Page::create([
             'page_title'       => $this->page_title,
             'page_title_code'  => $this->page_title_code,
             'slug'             => Str::slug($this->page_title_code ?: $this->page_title),
@@ -78,7 +78,7 @@ class PagesCrud extends Component
 
     public function edit($id)
     {
-        $page = page::findOrFail($id);
+        $page = Page::findOrFail($id);
 
         $this->page_id = $page->id;
         $this->page_title = $page->page_title;
@@ -145,7 +145,7 @@ class PagesCrud extends Component
 
     public function delete($id)
     {
-        $page = page::findOrFail($id);
+        $page = Page::findOrFail($id);
 
         if ($page->icon && Storage::disk('public')->exists($page->icon)) {
             Storage::disk('public')->delete($page->icon);

@@ -2,7 +2,7 @@
 
 namespace App\Livewire\MicroPages;
 
-use App\Models\page;
+use App\Models\Page;
 use Livewire\Component;
 use App\Models\MicroPage;
 
@@ -49,7 +49,7 @@ class MicroPageCrud extends Component
         public function mount($pageSectionId)
         {
             // tab menu
-            $this->pages = page::where('status', 1)->get();
+            $this->pages = Page::where('status', 1)->get();
 
             // Load PageSection with Page relation
             $this->pageSection = PageSection::with('page')
