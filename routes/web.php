@@ -12,7 +12,9 @@ use App\Livewire\Pages\PageSectionsCrud;
 use App\Livewire\MicroPages\MicroPageCrud;
 use App\Livewire\Post\ProgramDepatmentCard;
 use App\Http\Controllers\Api\PageApiController;
+use App\Livewire\AnnouncementsBulletin\Category;
 use App\Livewire\MicroPages\IndependentMicroPages;
+use App\Http\Controllers\Auth\MaskedLoginController;
 use App\Livewire\AnnouncementsBulletin\AnnouncementBulletinCrud; 
 
 Route::get('/', function () {
@@ -22,6 +24,7 @@ Route::get('/', function () {
 Route::get('/register', function () {
     return view('livewire.auth.register');
 })->name('register');
+Route::post('/login', [MaskedLoginController::class, 'login'])->name('login');
 
 
 
@@ -77,6 +80,8 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
     Route::get('/super-admin/page/{page}/independent-page-section',Sections::class)->name('super.independent.sections');
 
     Route::get('/super-admin/announcements-bulletin',AnnouncementBulletinCrud::class)->name('super.announcements-bulletin');
+    Route::get('/super-admin/categories', Category::class)->name('super.categories');
+
 
      
 

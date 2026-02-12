@@ -6,5 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class AnnouncementCategory extends Model
 {
-      protected $fillable = ['name', 'slug', 'status'];
+     protected $table = 'announcement_categories';
+
+    protected $fillable = ['name', 'slug', 'status'];
 }

@@ -202,21 +202,12 @@
                             <option value="main">Main</option>
                             <option value="footer">Footer</option>
                             <option value="bottom">Bottom</option>
+                            <option value="bottom">None</option>
                         </select>
                         @error('position')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-
-                    {{-- <div class="col-md-6 mb-3">
-                        <label class="form-label">Parent Menu</label>
-                        <select class="form-select" wire:model="parent_id">
-                            <option value="">None (Top Level)</option>
-                            @foreach ($parentMenus as $parent)
-                                <option value="{{ $parent->id }}">{{ $parent->title }}</option>
-                            @endforeach
-                        </select>
-                    </div> --}}
 
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Parent Menu</label>
@@ -230,8 +221,6 @@
                             <option value="contact">Contact</option>
                             <option value="email">Email</option>
                             <option value="T&C">Terms & Conditions</option>
-
-
                         </select>
                     </div>
 
@@ -370,21 +359,12 @@
                         <label class="form-label">Sort Order *</label>
                         {{-- <input type="number" class="form-control" wire:model="sort_order" min="0"> --}}
                         <input type="number" class="form-control" wire:model="sort_order" placeholder="Auto"
-                            min="1">
+                            min="0">
 
                         @error('sort_order')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-
-                    {{-- <div class="col-md-6 mb-3">
-                        <label class="form-label">Status *</label>
-                        <select class="form-select" wire:model="status">
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
-                        </select>
-                        @error('status') <span class="text-danger">{{ $message }}</span> @enderror
-                    </div> --}}
 
                     {{-- @if ($bar_type == 'footer') --}}
                     <div class="col-12 mb-3">

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\page;
 use Illuminate\Database\Eloquent\Model;
 
 class AnnouncementsBulletin extends Model
@@ -11,7 +10,7 @@ class AnnouncementsBulletin extends Model
 
     protected $fillable = [
         'page_type',
-        'category',
+        'category_id',
         'pdf',
         'title',
         'page_id',
@@ -23,8 +22,12 @@ class AnnouncementsBulletin extends Model
         return $this->belongsTo(page::class);
     }
 
+    public function category()
+    {
+        return $this->belongsTo(AnnouncementCategory::class, 'category_id');
+    }
+
     protected $casts = [
         'date' => 'date',
     ];
-
 }

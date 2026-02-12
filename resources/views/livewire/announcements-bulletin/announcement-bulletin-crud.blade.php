@@ -18,14 +18,18 @@
                 </select>
             </div>
             <div class="col-4">
-                {{-- CATEGORY --}}
+                {{-- CATEGORY FILTER --}}
                 <select class="form-select" wire:model="tempCategory">
                     <option value="">All Categories</option>
+
                     @foreach ($categories as $cat)
-                        <option value="{{ $cat }}">{{ $cat }}</option>
+                        <option value="{{ $cat->id }}">
+                            {{ $cat->name }}
+                        </option>
                     @endforeach
                 </select>
             </div>
+
             <div class="col-4">
                 {{-- APPLY --}}
                 <button wire:click="applyFilter" class="btn btn-dark rounded-pill">
@@ -62,7 +66,8 @@
                     @foreach ($records as $row)
                         <tr>
                             <td>{{ $row->page_type }}</td>
-                            <td>{{ $row->category }}</td>
+                            <td>{{ $row->category?->name }}</td>
+
                             <td>{{ $row->title }}</td>
                             <td>{{ $row->date }}</td>
                             <td>
@@ -111,10 +116,6 @@
 
         <!-- Drawer Header -->
         <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
-            {{-- <h5 class="mb-0">
-                {{ $isEdit ? 'Edit announcements' : 'Add announcements' }}
-            </h5> --}}
-
             <button wire:click="closeForm" class="btn-close"></button>
         </div>
 
@@ -129,9 +130,9 @@
             @if ($errors->any())
                 <div class="alert alert-danger">
                     {{-- <ul class="mb-0"> --}}
-                        @foreach ($errors->all() as $error)
-                            <p>{{ $error }}</p>
-                        @endforeach
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
                     {{-- </ul> --}}
                 </div>
             @endif
@@ -149,7 +150,7 @@
                     </select>
                 </div>
 
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <label>category</label>
                     <select class="form-control" wire:model="category">
                         <option value="">Select category</option>
@@ -161,10 +162,26 @@
                         <option value="Examination">Examination</option>
                         <option value="Result">Result</option>
                     </select>
-                    {{-- @error('category')
+                   
+                </div> --}}
+
+                <div class="mb-3">
+                    <label>Category</label>
+                    <select class="form-control @error('category') is-invalid @enderror" wire:model="category">
+                        <option value="">Select category</option>
+
+                        @foreach ($categories as $cat)
+                            <option value="{{ $cat->id }}">
+                                {{ $cat->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    @error('category')
                         <small class="text-danger">{{ $message }}</small>
-                    @enderror --}}
+                    @enderror
                 </div>
+
 
                 {{-- REPEATABLE ROWS --}}
                 @foreach ($rows as $index => $row)
@@ -227,7 +244,9 @@
                 </button>
 
             </form>
+
         </div>
+
     </div>
 
 </div>

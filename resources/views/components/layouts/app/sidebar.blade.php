@@ -245,7 +245,7 @@
 
                 </li>
 
-                <li>
+                {{-- <li>
                     <a href="#sidebarIcons" data-bs-toggle="collapse">
                         <span class="nav-icon">
                             <iconify-icon icon="solar:fire-minimalistic-bold-duotone"></iconify-icon>
@@ -275,7 +275,7 @@
 
                     </div>
 
-                </li>
+                </li> --}}
 
                 <li>
                     <a href="#sidebarAnnouncements" data-bs-toggle="collapse">
@@ -293,6 +293,23 @@
                                 <li>
                                     <a href="{{ route('super.announcements-bulletin') }}" class="tp-link">
                                         <i class="ti ti-point"></i> Announcements & Bulletin
+                                    </a>
+                                </li>
+                            @elseif (auth()->user()->role === 'admin')
+                                {{-- <li>
+                                    <a href="{{ route('post.index') }}" class="tp-link">
+                                        <i class="ti ti-point"></i> Department and Programs
+                                    </a>
+                                </li> --}}
+                            @endif
+
+                        </ul>
+                         <ul class="nav-second-level">
+
+                            @if (auth()->user()->role === 'super_admin')
+                                <li>
+                                    <a href="{{ route('super.categories') }}" class="tp-link">
+                                        <i class="ti ti-point"></i> category  
                                     </a>
                                 </li>
                             @elseif (auth()->user()->role === 'admin')

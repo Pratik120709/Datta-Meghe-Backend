@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\AnnouncementsBulletin;
-use Illuminate\Http\Request;
 
 class HomeNoticeController extends Controller
 {
@@ -13,43 +12,55 @@ class HomeNoticeController extends Controller
         $itemsPerPage = 4;
 
         /** ================= BULLETINS ================= */
-        $bulletins = AnnouncementsBulletin::where('page_type', 'bulletins')
+        $bulletins = AnnouncementsBulletin::with(['category', 'page'])
+            ->where('page_type', 'bulletins')
             ->orderBy('date', 'desc')
             ->get()
-            ->groupBy('category');
+            ->groupBy(function ($item) {
+                return optional($item->category)->name ?? 'Others';
+            });
 
         $bulletinTabs = $bulletins->keys()->values();
 
         $bulletinContent = [];
-        foreach ($bulletins as $category => $items) {
-            $bulletinContent[$category] = $items->take($itemsPerPage)->map(function ($item) {
-                return [
-                    'title'   => $item->title,
-                    'date'    => $item->date->format('jS F Y'),
-                    'college' => optional($item->page)->page_title,
-                    'url'     => $item->pdf ? asset('storage/' . $item->pdf) : null,
-                ];
-            })->values();
+        foreach ($bulletins as $categoryName => $items) {
+            $bulletinContent[$categoryName] = $items
+                ->take($itemsPerPage)
+                ->map(function ($item) {
+                    return [
+                        'title'   => $item->title,
+                        'date'    => optional($item->date)->format('jS F Y'),
+                        'college' => optional($item->page)->page_title,
+                        'url'     => $item->pdf ? asset('storage/' . $item->pdf) : null,
+                    ];
+                })
+                ->values();
         }
 
         /** ================= ANNOUNCEMENTS ================= */
-        $announcements = AnnouncementsBulletin::where('page_type', 'announcements')
+        $announcements = AnnouncementsBulletin::with(['category', 'page'])
+            ->where('page_type', 'announcements')
             ->orderBy('date', 'desc')
             ->get()
-            ->groupBy('category');
+            ->groupBy(function ($item) {
+                return optional($item->category)->name ?? 'Others';
+            });
 
         $announcementCategories = $announcements->keys()->values();
 
         $announcementContent = [];
-        foreach ($announcements as $category => $items) {
-            $announcementContent[$category] = $items->take($itemsPerPage)->map(function ($item) {
-                return [
-                    'title' => $item->title,
-                    'date'    => $item->date->format('jS F Y'),
-                    'college' => optional($item->page)->page_title,
-                    'url'   => $item->pdf ? asset('storage/' . $item->pdf) : null,
-                ];
-            })->values();
+        foreach ($announcements as $categoryName => $items) {
+            $announcementContent[$categoryName] = $items
+                ->take($itemsPerPage)
+                ->map(function ($item) {
+                    return [
+                        'title'   => $item->title,
+                        'date'    => optional($item->date)->format('jS F Y'),
+                        'college' => optional($item->page)->page_title,
+                        'url'     => $item->pdf ? asset('storage/' . $item->pdf) : null,
+                    ];
+                })
+                ->values();
         }
 
         /** ================= FINAL RESPONSE ================= */

@@ -2,26 +2,47 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Str;
-use Illuminate\Http\Request;
-use Laravel\Fortify\Fortify;
 use App\Actions\Fortify\CreateNewUser;
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Cache\RateLimiting\Limit;
 use App\Actions\Fortify\ResetUserPassword;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\LoginResponse;
+use Laravel\Fortify\Contracts\RegisterResponse; // ✅ THIS LINE
+use Laravel\Fortify\Fortify;
 
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
      */
+    // public function register(): void
+    // {
+    //     // ✅ LOGIN REDIRECT LOGIC
+    //     $this->app->singleton(LoginResponse::class, function () {
+    //         return new class implements LoginResponse {
+    //             public function toResponse($request)
+    //             {
+    //                 $user = auth()->user();
+
+    //                 if ($user->role === 'super_admin') {
+    //                     return redirect('/super-admin/dashboard');
+    //                 }
+
+    //                 return redirect('/admin/dashboard');
+    //             }
+    //         };
+    //     });
+    // }
+
     public function register(): void
     {
-        // ✅ LOGIN REDIRECT LOGIC
+        // LOGIN redirect logic
         $this->app->singleton(LoginResponse::class, function () {
-            return new class implements LoginResponse {
+            return new class implements LoginResponse
+            {
                 public function toResponse($request)
                 {
                     $user = auth()->user();
@@ -31,6 +52,20 @@ class FortifyServiceProvider extends ServiceProvider
                     }
 
                     return redirect('/admin/dashboard');
+                }
+            };
+        });
+
+        // 🔥 REGISTRATION redirect logic
+        $this->app->singleton(RegisterResponse::class, function () {
+            return new class implements RegisterResponse
+            {
+                public function toResponse($request)
+                {
+                    auth()->logout(); // important
+
+                    return redirect()->route('login')
+                        ->with('status', 'Registration successful. Please login.');
                 }
             };
         });

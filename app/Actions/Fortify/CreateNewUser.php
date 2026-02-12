@@ -5,67 +5,55 @@ namespace App\Actions\Fortify;
 use App\Models\User;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Laravel\Fortify\Contracts\CreatesNewUsers;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\Support\Facades\Hash;
-
-
+use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers
 {
     use PasswordValidationRules;
 
-    /**
-     * Validate and create a newly registered user.
-     *
-     * @param  array<string, string>  $input
-     */
     public function create(array $input): User
     {
-Validator::make(
-    $input,
-    [
-        'name' => ['required', 'string', 'max:255'],
-        'email' => [
-            'required',
-            'string',
-            'email',
-            'max:255',
-            Rule::unique(User::class),
-        ],
-        'password' => [
-            'required',
-            'confirmed',
-            Password::min(8)
-                ->letters()
-                ->mixedCase()
-                ->numbers()
-                ->symbols()
-                ->uncompromised(),
-            // 🔹 Custom closure to check uniqueness
-            function ($attribute, $value, $fail) {
-                // Check if password exists in any user
-                if (User::where('password', Hash::make($value))->exists()) {
-                    // This won't work because hashing is unique each time
-                    // Correct approach: check by comparing hashes
-                    foreach (User::all() as $user) {
-                        if (Hash::check($value, $user->password)) {
-                            $fail('This password is already used by another user.');
-                            return;
-                        }
-                    }
-                }
-            },
-        ],
-    ]
-)->validate();
+        Validator::make($input, [
 
+            'name' => ['required', 'string', 'max:255'],
+
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique(User::class),
+            ],
+
+            'password' => [
+                'required',
+                'confirmed',
+
+                Password::min(8)
+                    ->letters()
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols()
+                    ->uncompromised(),
+
+                // 🔥 PASSWORD UNIQUE CHECK (MASKED)
+                function ($attribute, $value, $fail) {
+                    $masked = pwd_mask_php($value);
+
+                    if (User::where('password', $masked)->exists()) {
+                        $fail('This password is already used. Please choose a different password.');
+                    }
+                },
+            ],
+
+        ])->validate();
 
         return User::create([
-            'name' => $input['name'],
-            'email' => $input['email'],
-            'password' => $input['password'],
-            'role' => $input['user_role'],
+            'name'     => $input['name'],
+            'email'    => $input['email'],
+            'password' => pwd_mask_php($input['password']), // ✅ MASKING
+            'role'     => $input['user_role'] ?? 'admin',
         ]);
     }
 }

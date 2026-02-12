@@ -23,7 +23,7 @@ return new class extends Migration
 
             $table->string('custom_url', 100)->nullable();
 
-            $table->enum('position', ['Top', 'Main', 'Footer', 'Bottom'])->nullable();
+            $table->enum('position', ['Top', 'Main', 'Footer', 'Bottom', 'None'])->nullable();
 
             $table->string('parent_menu')->nullable();
 
