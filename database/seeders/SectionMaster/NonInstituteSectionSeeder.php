@@ -122,59 +122,55 @@ class NonInstituteSectionSeeder extends Seeder
             ['section_key' => 'outcome_section'],
             [
                 'section_name' => 'Outcome Based Education Section',
-                'form_schema' => json_encode([
+                'form_schema'  => json_encode([
 
                     // ================= SLIDER =================
                     [
                         'group' => 'slider',
                         'repeatable' => true,
                         'fields' => [
+
                             [
                                 'type' => 'select',
                                 'name' => 'type',
                                 'label' => 'Slide Type',
                                 'options' => ['image', 'icons'],
                             ],
+
+                            // -------- IMAGE SLIDE --------
                             [
                                 'type' => 'text',
                                 'name' => 'title',
                                 'label' => 'Slide Title',
-                                'conditions' => [
-                                    'field' => 'type',
-                                    'value' => 'image',
-                                ],
                             ],
+
                             [
                                 'type' => 'image',
                                 'name' => 'image',
                                 'label' => 'Slide Image',
-                                'conditions' => [
-                                    'field' => 'type',
-                                    'value' => 'image',
-                                ],
                             ],
-                            // [
-                            //     'type' => 'textarea',
-                            //     'name' => 'text',
-                            //     'label' => 'Icons Slide Text',
-                            //     'conditions' => [
-                            //         'field' => 'type',
-                            //         'value' => 'icons',
-                            //     ],
-                            // ],
-                        ],
-                    ],
 
-                    // ================= ICONS =================
-                    [
-                        'group' => 'icons',
-                        'repeatable' => true,
-                        'fields' => [
+                            // -------- ICON SLIDE TEXT --------
                             [
-                                'type' => 'image',
-                                'name' => 'icon',
-                                'label' => 'Icon Image',
+                                "type" => "color",
+                                "name" => "bg_color",
+                                "label" => "Card Background Color"
                             ],
+
+                            // -------- ICONS (NESTED) --------
+                            [
+                                'type'      => 'group',
+                                'name'      => 'icons',
+                                'label'     => 'Icons',
+                                'repeatable'=> true,
+                                'fields'    => [
+                                    [
+                                        'type' => 'image',
+                                'name' => 'image',
+                                        'label'=> 'Icon Image',
+                                    ]
+                                ]
+                            ]
                         ],
                     ],
 
@@ -198,9 +194,89 @@ class NonInstituteSectionSeeder extends Seeder
 
                 ]),
                 'view_file' => 'sections.outcome-section',
-                'status' => 1,
+                'status'    => 1,
             ]
         );
+
+        // international_footprint
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'international_footprint'],
+            [
+                'section_name' => 'International Footprint Section',
+                'form_schema'  => json_encode([
+                    [
+                        "group" => "tabs",
+                        "repeatable" => true,
+                        "fields" => [
+
+                            [
+                                "type"  => "text",
+                                "name"  => "id",
+                                "label" => "Tab ID (tab1, tab2)"
+                            ],
+
+                            [
+                                "type"  => "text",
+                                "name"  => "title",
+                                "label" => "Tab Title"
+                            ],
+
+                            [
+                                "type"     => "image",
+                                "name"     => "image",
+                                "label"    => "Tab Image",
+                                "optional" => true
+                            ],
+                            [
+                                "type" => "color",
+                                "name" => "bg_color",
+                                "label" => "Card Background Color"
+                            ],
+
+                            // ✅ POINTS (NESTED)
+                            [
+                                "type"      => "group",
+                                "name"      => "points",
+                                "label"     => "Points",
+                                "repeatable"=> true,
+                                "fields"    => [
+                                    [
+                                        "type"  => "textarea",
+                                        "name"  => "text",
+                                        "label" => "Point Text"
+                                    ]
+                                ]
+                            ],
+
+                            [
+                                "type"     => "textarea",
+                                "name"     => "description",
+                                "label"    => "Tab Description",
+                                "optional" => true
+                            ],
+
+                            // ✅ LOGOS (NESTED)
+                            [
+                                "type"      => "group",
+                                "name"      => "logos",
+                                "label"     => "Logos",
+                                "repeatable"=> true,
+                                "fields"    => [
+                                    [
+                                        "type"  => "image",
+                                        "name"  => "logo",
+                                        "label" => "Logo Image"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]),
+                'view_file' => 'sections.international-footprint',
+                'status'    => 1
+            ]
+        );
+
 
         // ---------- ProgramsSubpages ----------------
         SectionMaster::updateOrCreate(

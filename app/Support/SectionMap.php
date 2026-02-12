@@ -25,6 +25,7 @@
                 'home_BULLETIN_section',
                 'home_ANNOUNCEMENTS_section',
                 'outcome_section',
+                'international_footprint',
                 'About_Excellence_Section',
                 'about_VisionMission_Section',
                 'about_SDGSection',
