@@ -167,10 +167,9 @@
                                                     });
                                                 }
                                             });">
-                                                <textarea
-                                                    id="{{ $editorId }}"
+                                                <textarea id="{{ $editorId }}"
                                                     wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-                                                    {{ data_get($content, $block['group'].'.'.$index.'.'.$field['name']) }}
+                                                    {{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}
                                                 </textarea>
 
                                             </div>
@@ -265,6 +264,15 @@
                                                             </button>
                                                         @endif
 
+                                                        {{-- @foreach ($field['fields'] as $subField)
+                                                            {{-- TEXT -
+                                                            @if ($subField['type'] === 'text')
+                                                                <input type="text" class="form-control mb-2"
+                                                                    placeholder="{{ $subField['label'] ?? '' }}"
+                                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $nestedName }}.{{ $nIndex }}.{{ $subField['name'] }}">
+                                                            @endif
+                                                        @endforeach --}}
+
                                                         @foreach ($field['fields'] as $subField)
                                                             {{-- TEXT --}}
                                                             @if ($subField['type'] === 'text')
@@ -272,7 +280,34 @@
                                                                     placeholder="{{ $subField['label'] ?? '' }}"
                                                                     wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $nestedName }}.{{ $nIndex }}.{{ $subField['name'] }}">
                                                             @endif
+
+                                                            {{-- TEXTAREA --}}
+                                                            @if ($subField['type'] === 'textarea')
+                                                                <textarea class="form-control mb-2" placeholder="{{ $subField['label'] ?? '' }}"
+                                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $nestedName }}.{{ $nIndex }}.{{ $subField['name'] }}"></textarea>
+                                                            @endif
+
+                                                            {{-- IMAGE --}}
+                                                            @if ($subField['type'] === 'image')
+                                                                {{-- IMAGE PREVIEW --}}
+                                                                @if (isset($nestedRow[$subField['name']]))
+                                                                    @if ($nestedRow[$subField['name']] instanceof \Livewire\TemporaryUploadedFile)
+                                                                        <img src="{{ $nestedRow[$subField['name']]->temporaryUrl() }}"
+                                                                            width="80" class="mb-2 d-block">
+                                                                    @elseif (is_string($nestedRow[$subField['name']]))
+                                                                        <img src="{{ asset('storage/' . $nestedRow[$subField['name']]) }}"
+                                                                            width="80" class="mb-2 d-block">
+                                                                    @endif
+                                                                @endif
+
+                                                                {{-- FILE INPUT --}}
+                                                                <input type="file"
+                                                                    wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $nestedName }}.{{ $nIndex }}.{{ $subField['name'] }}"
+                                                                    accept="image/*">
+                                                            @endif
                                                         @endforeach
+
+
                                                     </div>
                                                 @endforeach
 
@@ -353,10 +388,9 @@
                                             });
                                         }
                                     });">
-                                        <textarea
-                                            id="{{ $editorId }}"
+                                        <textarea id="{{ $editorId }}"
                                             wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-                                            {{ data_get($content, $block['group'].'.'.$index.'.'.$field['name']) }}
+                                            {{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}
                                         </textarea>
 
                                     </div>
@@ -570,10 +604,11 @@
                             'bold italic underline | forecolor backcolor | ' +
                             'alignleft aligncenter alignright | ' +
                             'bullist numlist | link image | code',
-                        setup: function (editor) {
-                            editor.on('change keyup', function () {
+                        setup: function(editor) {
+                            editor.on('change keyup', function() {
                                 @this.set(
-                                    el.getAttribute('wire:model'),
+                                    el.getAttribute(
+                                        'wire:model'),
                                     editor.getContent()
                                 );
                             });
@@ -586,4 +621,3 @@
 
     });
 </script>
-
