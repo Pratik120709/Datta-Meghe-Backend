@@ -167,9 +167,12 @@
                                                     });
                                                 }
                                             });">
-                                                <textarea id="{{ $editorId }}">
-        {{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}
-    </textarea>
+                                                <textarea
+                                                    id="{{ $editorId }}"
+                                                    wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                                    {{ data_get($content, $block['group'].'.'.$index.'.'.$field['name']) }}
+                                                </textarea>
+
                                             </div>
                                         @endif
 
@@ -350,9 +353,12 @@
                                             });
                                         }
                                     });">
-                                        <textarea id="{{ $editorId }}">
-        {{ data_get($content, $block['group'] . '.' . $field['name']) }}
-    </textarea>
+                                        <textarea
+                                            id="{{ $editorId }}"
+                                            wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                            {{ data_get($content, $block['group'].'.'.$index.'.'.$field['name']) }}
+                                        </textarea>
+
                                     </div>
                                 @endif
 
@@ -455,7 +461,7 @@
 </div>
 
 {{-- ================= QUILL EDITOR ALPINE JS ================= --}}
-<script>
+{{-- <script>
     document.addEventListener('alpine:init', () => {
         Alpine.data('quillEditor', (model) => ({
             quill: null,
@@ -513,7 +519,7 @@
 
         @this.set(path, value);
     });
-</script>
+</script> --}}
 
 {{-- Save data --}}
 <script>
@@ -537,3 +543,47 @@
         }
     });
 </script>
+
+<script>
+    document.addEventListener('livewire:init', () => {
+
+        Livewire.on('reinit-tinymce', () => {
+
+            // Destroy old editors
+            tinymce.remove();
+
+            // Re-init after DOM update
+            setTimeout(() => {
+                document.querySelectorAll('textarea[id^="editor_"]').forEach((el) => {
+
+                    tinymce.init({
+                        selector: '#' + el.id,
+                        height: 300,
+                        license_key: 'gpl',
+                        menubar: true,
+                        plugins: [
+                            'advlist autolink lists link image charmap',
+                            'preview anchor searchreplace visualblocks',
+                            'code fullscreen insertdatetime table help wordcount'
+                        ],
+                        toolbar: 'undo redo | fontfamily fontsize | ' +
+                            'bold italic underline | forecolor backcolor | ' +
+                            'alignleft aligncenter alignright | ' +
+                            'bullist numlist | link image | code',
+                        setup: function (editor) {
+                            editor.on('change keyup', function () {
+                                @this.set(
+                                    el.getAttribute('wire:model'),
+                                    editor.getContent()
+                                );
+                            });
+                        }
+                    });
+
+                });
+            }, 300);
+        });
+
+    });
+</script>
+

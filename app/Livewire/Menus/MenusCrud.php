@@ -280,7 +280,7 @@ class MenusCrud extends Component
         //         ->max('sort_order') + 1;
         // }
         
-
+ $sortOrder = $this->sort_order ?? 0;
         // Handle file uploads
         $iconPath = $menu->icon;
         $imagePath = $menu->image;

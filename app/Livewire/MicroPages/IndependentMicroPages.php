@@ -3,7 +3,7 @@
 namespace App\Livewire\MicroPages;
 
 use Livewire\Component;
-use App\Models\page;
+use App\Models\Page;
 
 use Illuminate\Support\Str;
 
@@ -26,7 +26,7 @@ class IndependentMicroPages extends Component
 
     public function loadPages()
     {
-        $this->pages = page::whereIn('page_type', [
+        $this->pages = Page::whereIn('page_type', [
             'subpages',
             'independent_pages'
         ])->latest()->get();
@@ -47,7 +47,7 @@ class IndependentMicroPages extends Component
     {
         $this->validate();
 
-        page::create([
+        Page::create([
             'page_title'       => $this->page_title,
             'slug'             => Str::slug($this->page_title),
             'page_type'        => $this->page_type,
@@ -64,7 +64,7 @@ class IndependentMicroPages extends Component
 
     public function edit($id)
     {
-        $page = page::findOrFail($id);
+        $page = Page::findOrFail($id);
 
         $this->page_id = $page->id;
         $this->page_title = $page->page_title;
@@ -80,7 +80,7 @@ class IndependentMicroPages extends Component
     {
         $this->validate();
 
-        $page = page::findOrFail($this->page_id);
+        $page = Page::findOrFail($this->page_id);
 
         $page->update([
             'page_title'       => $this->page_title,
@@ -112,7 +112,7 @@ class IndependentMicroPages extends Component
 
     public function delete($id)
     {
-        page::find($id)->delete();
+        Page::find($id)->delete();
         session()->flash('success','Page Deleted');
         $this->loadPages();
     }

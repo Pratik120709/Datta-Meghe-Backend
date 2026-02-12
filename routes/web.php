@@ -24,7 +24,9 @@ Route::get('/', function () {
 Route::get('/register', function () {
     return view('livewire.auth.register');
 })->name('register');
-Route::post('/login', [MaskedLoginController::class, 'login'])->name('login');
+// Route::post('/login', [MaskedLoginController::class, 'login'])->name('login');
+Route::post('/login', [MaskedLoginController::class, 'login'])->name('masked.login');
+
 
 
 

@@ -68,7 +68,7 @@
 
             <table class="table table-bordered align-middle table-hover table-striped">
                 <thead class="table-warning">
-                    <tr >
+                    <tr>
                         <th>ID</th>
                         <th>Title</th>
                         <th>Bar Type</th>
@@ -202,7 +202,7 @@
                             <option value="main">Main</option>
                             <option value="footer">Footer</option>
                             <option value="bottom">Bottom</option>
-                            <option value="bottom">None</option>
+                            <option value="logo">Main Logo</option>
                         </select>
                         @error('position')
                             <span class="text-danger">{{ $message }}</span>

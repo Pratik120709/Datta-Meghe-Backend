@@ -2,7 +2,7 @@
 
 namespace App\Livewire\MicroPages;
 
-use App\Models\page;
+use App\Models\Page;
 use Livewire\Component;
 use App\Models\MicroPage;
 

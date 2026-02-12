@@ -10,13 +10,13 @@
             // PageSectionsSeeder
             'page' => [
                 'hero_section',
-                // 'institute_info',
-                // 'why_choose_us',
-                // 'deans_message_section',
-                // 'research_collaborations',
-                // 'holistic_learning_Section',
-                // 'student_gallery',
-                // 'institute_announcements',
+                'institute_info',
+                'why_choose_us',
+                'deans_message_section',
+                'research_collaborations',
+                'holistic_learning_Section',
+                'student_gallery',
+                'institute_announcements',
             ],
 
             // NonInstituteSectionSeeder
@@ -24,13 +24,14 @@
                 // 'home_steps_section',
                 'home_BULLETIN_section',
                 'home_ANNOUNCEMENTS_section',
-                // 'About_Excellence_Section',
-                // 'about_VisionMission_Section',
-                // 'about_SDGSection',
-                // 'filterable_gallery_section',
-                // 'about_OneHealth_section',
-                // 'about_CoreValues_section',
-                // 'research_highlights',
+                'outcome_section',
+                'About_Excellence_Section',
+                'about_VisionMission_Section',
+                'about_SDGSection',
+                'filterable_gallery_section',
+                'about_OneHealth_section',
+                'about_CoreValues_section',
+                'research_highlights',
             ],
 
             // MicroPagesSectionSeeder
