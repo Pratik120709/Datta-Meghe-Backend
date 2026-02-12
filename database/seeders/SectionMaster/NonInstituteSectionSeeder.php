@@ -277,6 +277,84 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
 
+        // Research & Innovation
+         SectionMaster::updateOrCreate(
+            ['section_key' => 'research_innovation'],
+            [
+                'section_name' => 'Research & Innovation Section',
+                'form_schema' => json_encode([
+
+                    // ================= HEADER =================
+                    [
+                        "group" => "header",
+                        "repeatable" => false,
+                        "fields" => [
+                            [
+                                "type"  => "text",
+                                "name"  => "heading",
+                                "label" => "Section Heading"
+                            ],
+                            [
+                                "type"  => "image",
+                                "name"  => "image",
+                                "label" => "Section Image"
+                            ]
+                        ]
+                    ],
+
+                    // ================= STATS =================
+                    [
+                        "group" => "stats",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type"  => "image",
+                                "name"  => "icon",
+                                "label" => "Stat Icon"
+                            ],
+                            // [
+                            //     "type"  => "text",
+                            //     "name"  => "alt",
+                            //     "label" => "Icon Alt Text"
+                            // ],
+                            [
+                                "type"  => "text",
+                                "name"  => "value",
+                                "label" => "Stat Value (e.g. 17500+)"
+                            ],
+                            [
+                                "type"  => "text",
+                                "name"  => "label",
+                                "label" => "Stat Label"
+                            ]
+                        ]
+                    ],
+
+                    // ================= BUTTON =================
+                    [
+                        "group" => "button",
+                        "repeatable" => false,
+                        "fields" => [
+                            [
+                                "type"  => "text",
+                                "name"  => "label",
+                                "label" => "Button Label"
+                            ],
+                            [
+                                "type"  => "text",
+                                "name"  => "link",
+                                "label" => "Button Link URL"
+                            ]
+                        ]
+                    ]
+                ]),
+
+                'view_file' => 'sections.research-innovation',
+                'status'    => 1
+            ]
+        );
+        
+
 
         // ---------- ProgramsSubpages ----------------
         SectionMaster::updateOrCreate(

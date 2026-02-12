@@ -33,6 +33,7 @@
                 'about_OneHealth_section',
                 'about_CoreValues_section',
                 'research_highlights',
+                'research_innovation',
             ],
 
             // MicroPagesSectionSeeder
