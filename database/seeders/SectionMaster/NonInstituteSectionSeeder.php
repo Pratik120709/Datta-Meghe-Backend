@@ -277,6 +277,165 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
 
+          // Research & Innovation
+         SectionMaster::updateOrCreate(
+            ['section_key' => 'research_innovation'],
+            [
+                'section_name' => 'Research & Innovation Section',
+                'form_schema' => json_encode([
+
+                    // ================= HEADER =================
+                    [
+                        "group" => "header",
+                        "repeatable" => false,
+                        "fields" => [
+                            [
+                                "type"  => "text",
+                                "name"  => "heading",
+                                "label" => "Section Heading"
+                            ],
+                            [
+                                "type"  => "image",
+                                "name"  => "image",
+                                "label" => "Section Image"
+                            ]
+                        ]
+                    ],
+
+                    // ================= STATS =================
+                    [
+                        "group" => "stats",
+                        "repeatable" => true,
+                        "fields" => [
+                            [
+                                "type"  => "image",
+                                "name"  => "icon",
+                                "label" => "Stat Icon"
+                            ],
+                            // [
+                            //     "type"  => "text",
+                            //     "name"  => "alt",
+                            //     "label" => "Icon Alt Text"
+                            // ],
+                            [
+                                "type"  => "text",
+                                "name"  => "value",
+                                "label" => "Stat Value (e.g. 17500+)"
+                            ],
+                            [
+                                "type"  => "text",
+                                "name"  => "label",
+                                "label" => "Stat Label"
+                            ]
+                        ]
+                    ],
+
+                    // ================= BUTTON =================
+                    [
+                        "group" => "button",
+                        "repeatable" => false,
+                        "fields" => [
+                            [
+                                "type"  => "text",
+                                "name"  => "label",
+                                "label" => "Button Label"
+                            ],
+                            [
+                                "type"  => "text",
+                                "name"  => "link",
+                                "label" => "Button Link URL"
+                            ]
+                        ]
+                    ]
+                ]),
+
+                'view_file' => 'sections.research-innovation',
+                'status'    => 1
+            ]
+        );
+        
+      
+        // home_testimonial_section
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'home_testimonial_section'],
+            [
+                'section_name' => 'Home Testimonial Section',
+                'form_schema'  => json_encode([
+
+                    // ================= HEADER =================
+                    [
+                        "group" => "header",
+                        "repeatable" => false,
+                        "fields" => [
+                            [
+                                "type"  => "text",
+                                "name"  => "title",
+                                "label" => "Section Title (Example: TESTIMONIALS)"
+                            ]
+                        ]
+                    ],
+
+                    // ================= TABS =================
+                    [
+                        "group" => "tabs",
+                        "repeatable" => true,
+                        "fields" => [
+
+                            [
+                                "type"  => "text",
+                                "name"  => "tab_name",
+                                "label" => "Tab Name (Example: Students, Parents, Alumni)"
+                            ],
+
+                            // ================= TESTIMONIALS (NESTED) =================
+                            [
+                                "type"      => "group",
+                                "name"      => "testimonials",
+                                "label"     => "Testimonials",
+                                "repeatable"=> true,
+                                "fields"    => [
+
+                                    [
+                                        "type"  => "text",
+                                        "name"  => "name",
+                                        "label" => "Person Name"
+                                    ],
+                                    [
+                                        "type"  => "text",
+                                        "name"  => "designation",
+                                        "label" => "Designation / Course Details"
+                                    ],
+                                    [
+                                        "type"  => "text",
+                                        "name"  => "extra",
+                                        "label" => "Extra Information (Optional)",
+                                        "optional" => true
+                                    ],
+                                    [
+                                        "type"  => "text",
+                                        "name"  => "videoId",
+                                        "label" => "YouTube Video ID"
+                                    ],
+                                    [
+                                        "type"  => "image",
+                                        "name"  => "thumbnail",
+                                        "label" => "Video Thumbnail"
+                                    ]
+
+                                ]
+                            ]
+
+                        ]
+                    ]
+
+                ]),
+                'view_file' => 'sections.home-testimonial',
+                'status'    => 1
+            ]
+        );
+
+        
+
 
         // ---------- ProgramsSubpages ----------------
         SectionMaster::updateOrCreate(
