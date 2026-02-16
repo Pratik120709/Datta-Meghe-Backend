@@ -17,6 +17,7 @@ use App\Livewire\MicroPages\IndependentMicroPages;
 use App\Http\Controllers\Auth\MaskedLoginController;
 use App\Livewire\AnnouncementsBulletin\AnnouncementBulletinCrud; 
 
+
 Route::get('/', function () {
     return view('livewire.auth.login');
 })->name('home');
@@ -118,3 +119,5 @@ Route::middleware(['auth'])->group(function () {
         )
         ->name('two-factor.show');
 });
+
+
