@@ -177,7 +177,7 @@
                 <div class="row">
                     <!-- Basic Information -->
                     <div class="col-12 mb-3">
-                        <label class="form-label">Menu Title *</label>
+                        <label class="form-label">Menu Title <span class="text-danger">*</span></label>
                         <input type="text" class="form-control" placeholder="Enter Title" wire:model="title">
                         @error('title')
                             <span class="text-danger">{{ $message }}</span>
@@ -185,7 +185,7 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Bar Type *</label>
+                        <label class="form-label">Bar Type <span class="text-danger">*</span></label>
                         <select class="form-select" wire:model="bar_type">
                             <option value="header">Header</option>
                             <option value="footer">Footer</option>
@@ -196,7 +196,7 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Position *</label>
+                        <label class="form-label">Position <span class="text-danger">*</span></label>
                         <select class="form-select" wire:model="position">
                             <option value="top">Top</option>
                             <option value="main">Main</option>
@@ -236,7 +236,7 @@
 
                     <!-- Link Type Section -->
                     <div class="col-12 mb-3">
-                        <label class="form-label">Link Type *</label>
+                        <label class="form-label">Link Type <span class="text-danger">*</span></label>
                         <select class="form-select" wire:model.live="link_type">
                             <option value="none">None</option>
                             <option value="page">Page</option>
@@ -252,7 +252,7 @@
 
                     @if ($link_type == 'page')
                         <div class="col-12 mb-3">
-                            <label class="form-label">Select Page *</label>
+                            <label class="form-label">Select Page <span class="text-danger">*</span></label>
                             <select class="form-select" wire:model="page_id">
                                 <option value="">Select Page</option>
                                 @foreach ($pages as $page)
@@ -267,7 +267,7 @@
 
                     @if ($link_type == 'section')
                         <div class="col-12 mb-3">
-                            <label class="form-label">Section ID *</label>
+                            <label class="form-label">Section ID <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" wire:model="section_id"
                                 placeholder="e.g., announcements">
                             @error('section_id')
@@ -278,7 +278,7 @@
 
                     @if ($link_type == 'custom')
                         <div class="col-12 mb-3">
-                            <label class="form-label">Custom URL *</label>
+                            <label class="form-label">Custom URL <span class="text-danger">*</span></label>
                             <input type="url" class="form-control" wire:model="custom_url"
                                 placeholder="https://example.com">
                             @error('custom_url')
@@ -289,7 +289,7 @@
 
                     @if ($link_type === 'micro_page')
                         <div class="col-12 mb-3">
-                            <label class="form-label">Select Micro Page *</label>
+                            <label class="form-label">Select Micro Page <span class="text-danger">*</span></label>
 
                             <select class="form-select" wire:model.live="micro_page_id">
                                 <option value="">Select Micro Page</option>
@@ -308,7 +308,7 @@
 
                     @if ($link_type === 'subpages')
                         <div class="col-12 mb-3">
-                            <label class="form-label">Select Sub Page *</label>
+                            <label class="form-label">Select Sub Page <span class="text-danger">*</span></label>
 
                             <select class="form-select" wire:model.live="page_id">
                                 <option value="">Select programs Page</option>
