@@ -24,27 +24,46 @@
         <div class="position-fixed top-0 end-0 bg-white shadow" style="width:800px; height:100vh; z-index:1050">
 
             {{-- HEADER --}}
-            <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+           <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
                 <h5 class="mb-0">Add Section</h5>
                 <button class="btn-close" wire:click="closeForm"></button>
             </div>
             <div class="p-3 overflow-auto" style="height: calc(100vh - 60px)">
 
                 {{-- body --}}
-
-                {{-- SECTION SELECT --}}
                 <div class="mb-3">
-                    <label>Micro Page Section</label>
-                    <select class="form-control" wire:model="section_key" wire:change="loadSection">
+                
+                    <label class="form-label">Section Type</label>
+
+                    <div class="btn-group w-100">
+                        <button type="button"
+                            class="btn {{ $sectionSource === 'mp' ? 'btn-primary' : 'btn-outline-primary' }}"
+                            wire:click="$set('sectionSource','mp')">
+                            Micro-page Section
+                        </button>
+
+                        <button type="button"
+                            class="btn {{ $sectionSource === 'sub' ? 'btn-primary' : 'btn-outline-primary' }}"
+                            wire:click="$set('sectionSource','sub')">
+                            Programs Pages
+                        </button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Select Section</label>
+
+                    <select wire:model="section_key" wire:change="loadSection" class="form-control">
                         <option value="">-- Select Section --</option>
-                        @foreach ($microSections as $sec)
-                            <option value="{{ $sec->section_key }}">
-                                {{ $sec->section_name }}
+
+                        @foreach ($this->sections as $section)
+                            <option value="{{ $section->section_key }}">
+                                {{ $section->section_name }}
                             </option>
                         @endforeach
                     </select>
                 </div>
 
+ 
 
 
                 {{-- CONTENT FLOW --}}

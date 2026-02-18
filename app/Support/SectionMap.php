@@ -25,6 +25,7 @@
                 'home_BULLETIN_section',
                 'home_ANNOUNCEMENTS_section',
                 'outcome_section',
+                'programs_section',  
                 'international_footprint',
                 'About_Excellence_Section',
                 'about_VisionMission_Section',
@@ -39,8 +40,14 @@
 
             // MicroPagesSectionSeeder
             'mp' => [
+              'training_placement_cell',
+              'tab_menu',  
+            ],
+
+            // Subpage Section
+            'sub' => [
             //   'training_placement_cell',
-            //   'tab_menu',  
+            //   'programs_section',  
             ],
 
             default => [],

@@ -13,12 +13,10 @@
     <!-- Icons -->
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
 
+    <link rel="stylesheet" href="{{ asset('assets/css/sweetalert2.min.css') }}">
+
     <!-- Head CSS -->
     {{-- <script src="{{ asset('assets/js/head.js') }}"></script> --}}
-
-    {{-- <link rel="stylesheet" href="https://unpkg.com/trix@2.0.0/dist/trix.css"> --}}
-    <link rel="stylesheet" href="https://cdn.ckeditor.com/4.22.1/standard/contents.css">
-    {{-- <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet"> --}}
 
     <style>
         /* ========= CKEDITOR HARD FIX FOR ADMIN TEMPLATE ========= */
@@ -237,8 +235,9 @@
         {{-- <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script> --}}
 
         {{-- alert --}}
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        {{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> --}}
         <script src="{{ asset('assets/js/sweetalert-global.js') }}"></script>
+        <script src="{{ asset('assets/js/sweetalert2.min.js') }}"></script>
 
 
 
