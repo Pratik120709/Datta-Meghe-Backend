@@ -5,11 +5,11 @@ namespace App\Livewire\MicroPages;
 use App\Models\Page;
 use Livewire\Component;
 use App\Models\MicroPage;
-
+use App\Models\SectionMaster;
+use App\Support\SectionMap;
 use App\Models\PageSection;
 use Illuminate\Support\Str;
 use Livewire\WithFileUploads;
-use App\Models\SectionMaster; 
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 
@@ -30,6 +30,7 @@ class Sections extends Component
     public $editingPageId = null;
     public $pageSections;
     public $pages;
+    public $sectionSource = 'mp';
     
 
 
@@ -55,28 +56,56 @@ class Sections extends Component
             ->orderBy('sort_order')
             ->get();
     }
+
+     public function getSectionsProperty()
+    {
+        $keys = SectionMap::forSource($this->sectionSource);
+
+        return SectionMaster::where('status', 1)
+            ->whereIn('section_key', $keys)
+            ->get();
+    }
     
+    // public function loadSection()
+    //     {
+    //         $section = SectionMaster::where('section_key', $this->section_key)
+    //             ->where('view_file', 'like', 'micro-pages.%')
+    //             ->first();
+
+    //         if ($section) {
+    //             $this->schema = json_decode($section->form_schema, true);
+    //             $this->content = []; // reset when section changes
+    //         }
+    //        $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
+    //         if ($schemaModel) {
+
+    //             $this->schema = is_array($schemaModel->form_schema)
+    //                 ? $schemaModel->form_schema
+    //                 : json_decode($schemaModel->form_schema, true);
+    //         } else {
+    //             $this->schema = [];
+    //         }
+    //          $this->showForm = true;
+    //     }
+
     public function loadSection()
-        {
-            $section = SectionMaster::where('section_key', $this->section_key)
-                ->where('view_file', 'like', 'micro-pages.%')
-                ->first();
+    {
+        if (! $this->section_key) {
+            $this->schema = [];
 
-            if ($section) {
-                $this->schema = json_decode($section->form_schema, true);
-                $this->content = []; // reset when section changes
-            }
-           $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
-            if ($schemaModel) {
-
-                $this->schema = is_array($schemaModel->form_schema)
-                    ? $schemaModel->form_schema
-                    : json_decode($schemaModel->form_schema, true);
-            } else {
-                $this->schema = [];
-            }
-             $this->showForm = true;
+            return;
         }
+
+        $section = SectionMaster::where('section_key', $this->section_key)->first();
+
+        if ($section) {
+            $this->schema = is_array($section->form_schema)
+                ? $section->form_schema
+                : json_decode($section->form_schema, true);
+
+            $this->content = [];
+        }
+    }
         
     public function addRepeatableItem($group)
         {
@@ -240,7 +269,10 @@ class Sections extends Component
         session()->flash('success', 'Section updated successfully');
     }
 
-    /**
+
+
+
+    /** 
      * Delete section
      */
     public function delete($id)
@@ -269,7 +301,7 @@ class Sections extends Component
 
         // 🔥 Browser ko bolo CKEditor init karo
         $this->dispatch('init-ckeditors');
-
+ 
     }
 
 
@@ -280,10 +312,12 @@ class Sections extends Component
         
     public function render()
     {
-       return view('livewire.micro-pages.sections', [
-                'microSections' => SectionMaster::where('view_file', 'like', 'micro-pages.%')
-                    ->where('status', 1)
-                    ->get(),
-            ])->layout('components.layouts.app');
+       return view('livewire.micro-pages.sections'
+    //    , [
+    //             'microSections' => SectionMaster::where('view_file', 'like', 'micro-pages.%')
+    //                 ->where('status', 1)
+    //                 ->get(),
+    //         ]
+            )->layout('components.layouts.app');
     }
 }

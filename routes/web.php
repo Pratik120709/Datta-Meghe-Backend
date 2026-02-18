@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Route;
 use App\Livewire\Pages\PageSectionsCrud;
 use App\Livewire\MicroPages\MicroPageCrud;
 use App\Livewire\Post\ProgramDepatmentCard;
-use App\Http\Controllers\Api\PageApiController;
 use App\Livewire\AnnouncementsBulletin\Category;
 use App\Livewire\MicroPages\IndependentMicroPages;
 use App\Http\Controllers\Auth\MaskedLoginController;
@@ -119,5 +118,3 @@ Route::middleware(['auth'])->group(function () {
         )
         ->name('two-factor.show');
 });
-
-

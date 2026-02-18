@@ -71,7 +71,7 @@
                             </td>
                         </tr>
                     @endforeach
-                </tbody>
+                </tbody> 
             </table>
              {{-- <div class="mt-3">
                 {{ $pages->links() }}

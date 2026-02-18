@@ -517,11 +517,18 @@ class NonInstituteSectionSeeder extends Seeder
                                 'name' => 'image',
                                 'label' => 'Program Image',
                             ],
+                            // [
+                            //     'type' => 'text',
+                            //     'name' => 'url',
+                            //     'label' => 'Program Detail Page URL',
+                            // ],
                             [
-                                'type' => 'text',
-                                'name' => 'url',
-                                'label' => 'Program Detail Page URL',
+                                'type' => 'select',
+                                'name' => 'page_slug',
+                                'label' => 'Program Detail Page',
+                                'source' => 'subpages',
                             ],
+
                         ],
                     ],
                 ]),

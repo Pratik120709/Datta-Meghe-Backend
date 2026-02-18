@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Page;
 use Illuminate\Database\Eloquent\Model;
 
 class AnnouncementsBulletin extends Model
@@ -19,7 +20,7 @@ class AnnouncementsBulletin extends Model
 
     public function page()
     {
-        return $this->belongsTo(page::class);
+        return $this->belongsTo(Page::class);
     }
 
     public function category()
