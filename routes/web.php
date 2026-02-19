@@ -11,6 +11,7 @@ use App\Livewire\MicroPages\MicroPageCrud;
 use App\Livewire\Post\ProgramDepatmentCard;
 use App\Http\Controllers\Api\PageApiController;
 use App\Livewire\Menus\MenusCrud;
+use App\Livewire\IndependentMicroPage;
 
 Route::get('/', function () {
     return view('livewire.auth.login');
@@ -74,9 +75,15 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
 
     Route::get('/super-admin/pages', PagesCrud::class)
         ->name('super.pages');
-        
+
     Route::get('/super-admin/menus', MenusCrud::class)
     ->name('super.menus');
+
+Route::get(
+    '/super-admin/page-sections/{pageSection}/independent-micro-pages',
+    IndependentMicroPage::class
+)->name('super.independent.micro.page');
+
 
 
 

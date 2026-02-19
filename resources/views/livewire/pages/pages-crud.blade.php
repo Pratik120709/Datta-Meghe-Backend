@@ -37,10 +37,21 @@
                                 <button wire:click="delete({{ $page->id }})"
                                     class="btn btn-sm btn-danger">Delete</button>
 
+
+
+                             @if ($page->page_type === 'independent_pages')
+                                <a href="{{ route('super.independent.micro.page', $page->id) }}"
+                                class="btn btn-sm btn-primary">
+                                    Add Independent Micro Pages
+                                </a>
+                            @else
                                 <a href="{{ route('super.page.sections', $page->id) }}"
-                                    class="btn btn-sm btn-primary">
+                                class="btn btn-sm btn-primary">
                                     Add Sections
                                 </a>
+                            @endif
+
+
                             </td>
                         </tr>
                     @endforeach
@@ -84,6 +95,7 @@
                         <option value="">Select</option>
                         <option value="institute">Institute</option>
                         <option value="non_institute">Non Institute</option>
+                        <option value="independent_pages">Independent Pages</option>
                     </select>
                 </div>
 
