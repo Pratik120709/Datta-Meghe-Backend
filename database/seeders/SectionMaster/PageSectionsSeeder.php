@@ -107,26 +107,26 @@ class PageSectionsSeeder extends Seeder
                         "group" => "cards",
                         "repeatable" => true,
                         "fields" => [
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Card Title"
-                            ],
-                            [
-                                "type" => "color",
-                                "name" => "title_color",
-                                "label" => "Title Color"
-                            ],
+                            // [
+                            //     "type" => "text",
+                            //     "name" => "title",
+                            //     "label" => "Card Title"
+                            // ],
+                            // [
+                            //     "type" => "color",
+                            //     "name" => "title_color",
+                            //     "label" => "Title Color"
+                            // ],
                             [
                                 "type" => "editor",
                                 "name" => "desc",
                                 "label" => "Card Description"
                             ],
-                            [
-                                "type" => "color",
-                                "name" => "desc_color",
-                                "label" => "Description Color"
-                            ],
+                            // [
+                            //     "type" => "color",
+                            //     "name" => "desc_color",
+                            //     "label" => "Description Color"
+                            // ],
                             [
                                 "type" => "color",
                                 "name" => "bg_color",

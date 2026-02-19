@@ -56,23 +56,10 @@
             {{-- BODY --}}
             <div class="p-3 overflow-auto" style="height: calc(100vh - 60px)">
 
-                {{-- SECTION SELECT --}}
-                {{-- <div class="mb-3">
-                    <label class="form-label">Select Section</label>
-                    <select wire:model="section_key" wire:change="loadSection" class="form-control">
-                        <option value="">-- Select Section --</option>
-                        @foreach ($this->sections as $section)
-                            <option value="{{ $section->section_key }}">
-                                {{ $section->section_name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div> --}}
-
                 <div class="mb-3">
                     <label class="form-label">Section Type</label>
 
-                    <div class="btn-group w-100">
+                    <div class="btn-group w-100"> 
                         <button type="button"
                             class="btn {{ $sectionSource === 'page' ? 'btn-primary' : 'btn-outline-primary' }}"
                             wire:click="$set('sectionSource','page')">
@@ -85,15 +72,13 @@
                             Non-Institute Sections
                         </button>
                     </div>
-                </div>
+                </div> 
 
 
                 <div class="mb-3">
                     <label class="form-label">Select Section</label>
-
                     <select wire:model="section_key" wire:change="loadSection" class="form-control">
                         <option value="">-- Select Section --</option>
-
                         @foreach ($this->sections as $section)
                             <option value="{{ $section->section_key }}">
                                 {{ $section->section_name }}
@@ -148,22 +133,45 @@
                                                 placeholder="{{ $field['label'] ?? '' }}">
                                         @endif
 
-                                        {{-- EDITOR (QUILL) --}}
+                                        {{-- EDITOR (TinyMCE) --}}
                                         @if ($field['type'] === 'editor')
+                                            @php
+                                                $editorId =
+                                                    'editor_' . $block['group'] . '_' . $index . '_' . $field['name'];
+                                            @endphp
+
                                             <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
-                                            <div wire:ignore>
-                                                <input type="hidden"
-                                                    id="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
-                                                    value="{{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}">
+                                            <div wire:ignore x-data x-init="tinymce.init({
+                                                selector: '#{{ $editorId }}',
+                                                height: 300,
+                                                license_key: 'gpl',
+                                                menubar: true,
+                                                plugins: [
+                                                    'advlist autolink lists link image charmap',
+                                                    'preview anchor searchreplace visualblocks',
+                                                    'code fullscreen insertdatetime table help wordcount'
+                                                ],
+                                                toolbar: 'undo redo | fontfamily fontsize | ' +
+                                                    'bold italic underline strikethrough | ' +
+                                                    'forecolor backcolor | alignleft aligncenter alignright alignjustify | ' +
+                                                    'bullist numlist outdent indent | table | link image | code',
+                                                setup: function(editor) {
+                                                    editor.on('change keyup', function() {
+                                                        $wire.set(
+                                                            'content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}',
+                                                            editor.getContent()
+                                                        );
+                                                    });
+                                                }
+                                            });">
+                                                <textarea id="{{ $editorId }}"
+                                                    wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                                    {{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}
+                                                </textarea>
 
-                                                <trix-editor
-                                                    input="trix-{{ $block['group'] }}-{{ $index }}-{{ $field['name'] }}"
-                                                    data-path="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-                                                </trix-editor>
                                             </div>
                                         @endif
-
 
 
                                         {{-- QUILL TEXTAREA --}}
@@ -172,9 +180,6 @@
                                                 wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"
                                                 placeholder="{{ $field['label'] ?? '' }}">
                                         @endif
-
-
-
 
 
                                         {{-- SELECT --}}
@@ -210,8 +215,24 @@
                                                 wire:model.defer="content.{{ $group }}.{{ $index }}.{{ $field['name'] }}"
                                                 accept="image/*">
                                         @endif
+                                        {{-- SELECT --}}
+                                        @if ($field['type'] === 'select')
+                                            <select class="form-control mb-2"
+                                                wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
 
+                                                <option value="">-- Select --</option>
 
+                                                @if (!empty($field['source']))
+                                                    @foreach ($this->getSelectOptions($field['source']) as $value => $label)
+                                                        <option value="{{ $value }}">{{ $label }}</option>
+                                                    @endforeach
+                                                @else
+                                                    @foreach ($field['options'] ?? [] as $option)
+                                                        <option value="{{ $option }}">{{ ucfirst($option) }}</option>
+                                                    @endforeach
+                                                @endif
+                                            </select>
+                                        @endif
 
                                         {{-- COLOR PICKER --}}
                                         @if ($field['type'] === 'color')
@@ -231,6 +252,95 @@
                                                 <label class="form-check-label">
                                                     {{ $field['label'] ?? ucfirst($field['name']) }}
                                                 </label>
+                                            </div>
+                                        @endif
+
+                                        {{-- NESTED REPEATABLE GROUP (items) --}}
+                                        @if ($field['type'] === 'group')
+                                            <div class="border p-3 mt-3 bg-light rounded">
+                                                <strong>{{ $field['label'] ?? ucfirst($field['name']) }}</strong>
+
+                                                @php
+                                                    $nestedName = $field['name'];
+                                                    $nestedRows = $row[$nestedName] ?? [[]];
+                                                @endphp
+
+                                                @foreach ($nestedRows as $nIndex => $nestedRow)
+                                                    <div class="border p-2 mt-2 rounded bg-white">
+
+                                                        <small class="text-muted">Item {{ $nIndex + 1 }}</small>
+
+                                                        {{-- REMOVE BUTTON --}}
+                                                        @if (count($nestedRows) > 1)
+                                                            <button type="button" class="btn btn-sm float-end"
+                                                                wire:click="removeNestedItem('{{ $block['group'] }}', {{ $index }}, '{{ $nestedName }}', {{ $nIndex }})">
+                                                                ✕
+                                                            </button>
+                                                        @endif
+
+                                                        @foreach ($field['fields'] as $subField)
+                                                            {{-- TEXT --}}
+                                                            @if ($subField['type'] === 'text')
+                                                                <input type="text" class="form-control mb-2"
+                                                                    placeholder="{{ $subField['label'] ?? '' }}"
+                                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $nestedName }}.{{ $nIndex }}.{{ $subField['name'] }}">
+                                                            @endif
+
+                                                            {{-- TEXTAREA --}}
+                                                            @if ($subField['type'] === 'textarea')
+                                                                <textarea class="form-control mb-2" placeholder="{{ $subField['label'] ?? '' }}"
+                                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $nestedName }}.{{ $nIndex }}.{{ $subField['name'] }}"></textarea>
+                                                            @endif
+
+                                                            {{-- IMAGE --}}
+                                                            @if ($subField['type'] === 'image')
+                                                                {{-- IMAGE PREVIEW --}}
+                                                                @if (isset($nestedRow[$subField['name']]))
+                                                                    @if ($nestedRow[$subField['name']] instanceof \Livewire\TemporaryUploadedFile)
+                                                                        <img src="{{ $nestedRow[$subField['name']]->temporaryUrl() }}"
+                                                                            width="80" class="mb-2 d-block">
+                                                                    @elseif (is_string($nestedRow[$subField['name']]))
+                                                                        <img src="{{ asset('storage/' . $nestedRow[$subField['name']]) }}"
+                                                                            width="80" class="mb-2 d-block">
+                                                                    @endif
+                                                                @endif
+
+                                                                {{-- FILE INPUT --}}
+                                                                <input type="file"
+                                                                    wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $nestedName }}.{{ $nIndex }}.{{ $subField['name'] }}"
+                                                                    accept="image/*">
+                                                            @endif
+
+                                                            @if ($subField['type'] === 'select')
+                                                                <select class="form-control mb-2"
+                                                                    wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $nestedName }}.{{ $nIndex }}.{{ $subField['name'] }}">
+
+                                                                    <option value="">-- Select --</option>
+
+                                                                    @if (!empty($subField['source']))
+                                                                        @foreach ($this->getSelectOptions($subField['source']) as $value => $label)
+                                                                            <option value="{{ $value }}">{{ $label }}</option>
+                                                                        @endforeach
+                                                                    @else
+                                                                        @foreach ($subField['options'] ?? [] as $option)
+                                                                            <option value="{{ $option }}">{{ ucfirst($option) }}</option>
+                                                                        @endforeach
+                                                                    @endif
+                                                                </select>
+                                                            @endif
+
+                                                        @endforeach
+
+
+
+
+                                                    </div>
+                                                @endforeach
+
+                                                <button type="button" class="btn btn-sm btn-outline-success mt-2"
+                                                    wire:click="addNestedItem('{{ $block['group'] }}', {{ $index }}, '{{ $nestedName }}')">
+                                                    + Add {{ $field['label'] ?? 'Item' }}
+                                                </button>
                                             </div>
                                         @endif
 
@@ -272,22 +382,44 @@
                                         placeholder="{{ $field['label'] ?? '' }}">
                                 @endif
 
-                                {{-- EDITOR (QUILL) --}}
+                                {{-- EDITOR (TinyMCE) --}}
                                 @if ($field['type'] === 'editor')
+                                    @php
+                                        $editorId = 'editor_' . $block['group'] . '_' . $field['name'];
+                                    @endphp
+
                                     <label class="form-label">{{ $field['label'] ?? '' }}</label>
 
-                                    <div wire:ignore>
-                                        <input type="hidden" id="trix-{{ $block['group'] }}-{{ $field['name'] }}"
-                                            value="{{ data_get($content, $block['group'] . '.' . $field['name']) }}">
+                                    <div wire:ignore x-data x-init="tinymce.init({
+                                        selector: '#{{ $editorId }}',
+                                        height: 300,
+                                        license_key: 'gpl',
+                                        menubar: true,
+                                        plugins: [
+                                            'advlist autolink lists link image charmap',
+                                            'preview anchor searchreplace visualblocks',
+                                            'code fullscreen insertdatetime table help wordcount'
+                                        ],
+                                        toolbar: 'undo redo | fontfamily fontsize | ' +
+                                            'bold italic underline strikethrough | ' +
+                                            'forecolor backcolor | alignleft aligncenter alignright alignjustify | ' +
+                                            'bullist numlist outdent indent | table | link image | code',
+                                        setup: function(editor) {
+                                            editor.on('change keyup', function() {
+                                                $wire.set(
+                                                    'content.{{ $block['group'] }}.{{ $field['name'] }}',
+                                                    editor.getContent()
+                                                );
+                                            });
+                                        }
+                                    });">
+                                        <textarea id="{{ $editorId }}"
+                                            wire:model.defer="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+                                            {{ data_get($content, $block['group'] . '.' . $index . '.' . $field['name']) }}
+                                        </textarea>
 
-                                        <trix-editor input="trix-{{ $block['group'] }}-{{ $field['name'] }}"
-                                            data-path="content.{{ $block['group'] }}.{{ $field['name'] }}">
-                                        </trix-editor>
                                     </div>
                                 @endif
-
-
-
 
                                 {{-- QUILL TEXTAREA --}}
                                 @if ($field['type'] === 'textarea')
@@ -295,8 +427,6 @@
                                         wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}"
                                         placeholder="{{ $field['label'] ?? '' }}">
                                 @endif
-
-
 
                                 {{-- SELECT --}}
                                 @if ($field['type'] === 'select')
@@ -309,22 +439,50 @@
                                     </select>
                                 @endif
 
-                                {{-- IMAGE --}}
                                 @if ($field['type'] === 'image')
-                                    @if (isset($content[$group][$field['name']]))
-                                        @if ($content[$group][$field['name']] instanceof \Livewire\TemporaryUploadedFile)
-                                            <img src="{{ $content[$group][$field['name']]->temporaryUrl() }}"
-                                                width="120">
-                                        @elseif (is_string($content[$group][$field['name']]))
-                                            <img src="{{ asset('storage/' . $content[$group][$field['name']]) }}"
-                                                width="120">
-                                        @endif
+                                    @php
+                                        $img = $content[$group][$field['name']] ?? null;
+
+                                        if (is_array($img)) {
+                                            $img = $img[0] ?? null;
+                                        }
+                                    @endphp
+
+                                    {{-- IMAGE PREVIEW --}}
+                                    @if ($img)
+                                        <div class="mb-2 position-relative">
+
+                                            @if ($img instanceof \Livewire\TemporaryUploadedFile)
+                                                <img src="{{ $img->temporaryUrl() }}" width="120"
+                                                    class="d-block mb-1">
+                                            @elseif (is_string($img))
+                                                <img src="{{ asset('storage/' . $img) }}" width="120"
+                                                    class="d-block mb-1">
+                                            @endif
+
+                                            {{-- 🔴 REMOVE IMAGE BUTTON --}}
+                                            <button type="button" class="btn btn-sm btn-danger"
+                                                wire:click="removeImage('{{ $group }}', '{{ $field['name'] }}')">
+                                                Remove Image
+                                            </button>
+
+                                        </div>
                                     @endif
+
+                                    {{-- FILE INPUT --}}
+                                    {{-- <input type="file"
+                                        wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
+                                        accept="image/*"> --}}
 
                                     <input type="file"
                                         wire:model.defer="content.{{ $group }}.{{ $field['name'] }}"
+                                        wire:key="image-input-{{ $group }}-{{ $field['name'] }}-{{ $imageInputKey }}"
                                         accept="image/*">
                                 @endif
+
+
+
+
 
 
 
@@ -363,6 +521,36 @@
                                             wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
                                     </div>a
                                 @endif
+
+                                @if($field['type'] === 'select')
+                                    <select wire:model="content.{{ $group }}.{{ $index }}.{{ $field['name'] }}">
+                                        <option value="">Select Page</option>
+
+                                        @foreach($this->getSelectOptions($field['source']) as $value => $label)
+                                            <option value="{{ $value }}">{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                @endif
+
+                                @if ($field['type'] === 'select')
+                                    <select class="form-control mb-2"
+                                        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+
+                                        <option value="">-- Select --</option>
+
+                                        @if (!empty($field['source']))
+                                            @foreach ($this->getSelectOptions($field['source']) as $value => $label)
+                                                <option value="{{ $value }}">{{ $label }}</option>
+                                            @endforeach
+                                        @else
+                                            @foreach ($field['options'] ?? [] as $option)
+                                                <option value="{{ $option }}">{{ ucfirst($option) }}</option>
+                                            @endforeach
+                                        @endif
+                                    </select>
+                                @endif
+
+
                             @endforeach
                         @endif
                     @endforeach
@@ -382,66 +570,7 @@
 
 </div>
 
-{{-- ================= QUILL EDITOR ALPINE JS ================= --}}
-<script>
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('quillEditor', (model) => ({
-            quill: null,
-            model: model,
-            initialized: false,
 
-            initOnce() {
-                if (this.initialized) return;
-                this.initialized = true;
-
-                this.quill = new Quill(this.$refs.editor, {
-                    theme: 'snow',
-                    placeholder: 'Enter content...',
-                    modules: {
-                        toolbar: [
-                            ['bold', 'italic', 'underline'],
-                            [{
-                                list: 'ordered'
-                            }, {
-                                list: 'bullet'
-                            }],
-                            ['link'],
-                            ['clean']
-                        ]
-                    }
-                });
-
-                // Livewire → Quill
-                this.$watch('model', value => {
-                    if (value !== this.quill.root.innerHTML) {
-                        this.quill.root.innerHTML = value || '';
-                    }
-                });
-
-                // Quill → Livewire
-                this.quill.on('text-change', () => {
-                    this.model = this.quill.root.innerHTML;
-                });
-            }
-        }));
-    });
-
-
-
-
-    document.addEventListener('trix-change', function(event) {
-
-        let editor = event.target;
-        let input = document.getElementById(editor.getAttribute('input'));
-
-        if (!input) return;
-
-        let path = input.dataset.path;
-        let value = editor.innerHTML;
-
-        @this.set(path, value);
-    });
-</script>
 
 {{-- Save data --}}
 <script>
@@ -463,5 +592,49 @@
         if (hiddenInput && hiddenInput.value) {
             editor.editor.loadHTML(hiddenInput.value);
         }
+    });
+</script>
+
+<script>
+    document.addEventListener('livewire:init', () => {
+
+        Livewire.on('reinit-tinymce', () => {
+
+            // Destroy old editors
+            tinymce.remove();
+
+            // Re-init after DOM update
+            setTimeout(() => {
+                document.querySelectorAll('textarea[id^="editor_"]').forEach((el) => {
+
+                    tinymce.init({
+                        selector: '#' + el.id,
+                        height: 300,
+                        license_key: 'gpl',
+                        menubar: true,
+                        plugins: [
+                            'advlist autolink lists link image charmap',
+                            'preview anchor searchreplace visualblocks',
+                            'code fullscreen insertdatetime table help wordcount'
+                        ],
+                        toolbar: 'undo redo | fontfamily fontsize | ' +
+                            'bold italic underline | forecolor backcolor | ' +
+                            'alignleft aligncenter alignright | ' +
+                            'bullist numlist | link image | code',
+                        setup: function(editor) {
+                            editor.on('change keyup', function() {
+                                @this.set(
+                                    el.getAttribute(
+                                        'wire:model'),
+                                    editor.getContent()
+                                );
+                            });
+                        }
+                    });
+
+                });
+            }, 300);
+        });
+
     });
 </script>

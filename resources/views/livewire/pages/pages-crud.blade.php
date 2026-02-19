@@ -1,6 +1,6 @@
 <div class="content" x-data="{ open: @entangle('showForm') }">
 
-    <div class="card">
+    <div class="card mt-3">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Institute Pages</h5>
 
@@ -10,11 +10,17 @@
         </div>
 
         <div class="card-body">
+             @if (session()->has('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
             <table class="table table-bordered">
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>Title</th>
+                        <th>Code</th>
                         <th>Slug</th>
                         <th>Type</th>
                         <th>Status</th>
@@ -27,36 +33,52 @@
                         <tr>
                             <td>{{ $page->id }}</td>
                             <td>{{ $page->page_title }}</td>
+                            <td>{{ $page->page_title_code }}</td>
                             <td>{{ $page->slug }}</td>
                             <td>{{ $page->page_type }}</td>
                             <td>{{ $page->status ? 'Active' : 'Inactive' }}</td>
                             <td>
                                 <button wire:click="edit({{ $page->id }})"
-                                    class="btn btn-sm btn-warning">Edit</button>
+                                    class="btn btn-icon btn-sm border shadow-sm me-1" data-bs-toggle="tooltip"
+                                    title="Edit">
+                                    <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
+                                </button>
 
-                                <button wire:click="delete({{ $page->id }})"
-                                    class="btn btn-sm btn-danger">Delete</button>
+
+                                {{-- <button wire:click="delete({{ $page->id }})"
+                                    class="btn btn-icon btn-sm border shadow-sm" data-bs-toggle="tooltip"
+                                    title="Delete">
+                                    <i class="mdi mdi-delete fs-14 text-danger"></i>
+                                </button> --}}
+
+                                 <button type="button" class="btn btn-icon btn-sm border shadow-sm"
+                                    onclick="confirmDeleteGlobal({
+                                        id: {{ $page->id }},
+                                        componentId: @this.__instance.id,
+                                        method: 'delete',
+                                        title: 'Delete page?',
+                                        text: 'This page will be permanently deleted.'
+                                    })">
+                                    <i class="mdi mdi-delete fs-14 text-danger"></i>
+                                </button>
 
 
 
-                             @if ($page->page_type === 'independent_pages')
-                                <a href="{{ route('super.independent.micro.page', $page->id) }}"
-                                class="btn btn-sm btn-primary">
-                                    Add Independent Micro Pages
-                                </a>
-                            @else
-                                <a href="{{ route('super.page.sections', $page->id) }}"
-                                class="btn btn-sm btn-primary">
+
+                                <a href="{{ route('super.page.sections', $page->id) }}" class="btn btn-sm btn-primary">
                                     Add Sections
                                 </a>
-                            @endif
+                      
 
 
                             </td>
                         </tr>
                     @endforeach
-                </tbody>
+                </tbody> 
             </table>
+             {{-- <div class="mt-3">
+                {{ $pages->links() }}
+            </div> --}}
         </div>
     </div>
 
@@ -87,6 +109,10 @@
                 <div class="mb-3">
                     <label>Institute Name</label>
                     <input type="text" class="form-control" wire:model.defer="page_title">
+                </div>
+                <div class="mb-3">
+                    <label>Institute Code</label>
+                    <input type="text" class="form-control" wire:model.defer="page_title_code">
                 </div>
 
                 <div class="mb-3">

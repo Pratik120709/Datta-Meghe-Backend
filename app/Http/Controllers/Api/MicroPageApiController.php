@@ -51,21 +51,55 @@ class MicroPageApiController extends Controller
     }
 
 
-    public function showBySlug($pageSlug, $microSlug)
+//     public function showBySlug($pageSlug, $microSlug)
+// {
+//     $microPage = MicroPage::where('slug', $microSlug)
+//         ->where('status', 1)
+//         ->whereHas('pageSection.page', function ($q) use ($pageSlug) {
+//             $q->where('slug', $pageSlug);
+//         })
+//         ->firstOrFail();
+
+//     return response()->json([
+//         'title'   => $microPage->title,
+//         'slug'    => $microPage->slug,
+//         'content' => $microPage->content,
+//     ]);
+// }
+
+
+public function showBySlug($pageSlug, $microSlug)
 {
     $microPage = MicroPage::where('slug', $microSlug)
         ->where('status', 1)
         ->whereHas('pageSection.page', function ($q) use ($pageSlug) {
             $q->where('slug', $pageSlug);
         })
+        ->with('pageSection')
         ->firstOrFail();
 
     return response()->json([
-        'title'   => $microPage->title,
-        'slug'    => $microPage->slug,
-        'content' => $microPage->content,
+        'slug' => '/' . $pageSlug . '/' . $microPage->slug,
+
+        'sections' => [
+            [
+                // 👇 THIS IS WHAT YOUR REACT NEEDS
+                // 'section_id' => $microPage->pageSection->section_key,
+                'section_id' => $microPage->pageSection->ps_id,
+
+
+                'data' => [
+                    [
+                        // reuse same renderer logic
+                        'content_flow' => $microPage->content['content_flow']
+                            ?? $microPage->content
+                    ]
+                ]
+            ]
+        ]
     ]);
 }
+
 
 
     
