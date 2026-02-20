@@ -1,20 +1,22 @@
 <?php
 
-use Livewire\Volt\Volt;
-use Laravel\Fortify\Features;
-use App\Livewire\Post\AllCards;
-use App\Livewire\Menus\MenusCrud;
-use App\Livewire\Pages\PagesCrud;
-use App\Livewire\Post\SubPageForm;
-use App\Livewire\MicroPages\Sections;
-use Illuminate\Support\Facades\Route;
-use App\Livewire\Pages\PageSectionsCrud;
-use App\Livewire\MicroPages\MicroPageCrud;
-use App\Livewire\Post\ProgramDepatmentCard;
-use App\Livewire\AnnouncementsBulletin\Category;
-use App\Livewire\MicroPages\IndependentMicroPages;
 use App\Http\Controllers\Auth\MaskedLoginController;
 use App\Livewire\AnnouncementsBulletin\AnnouncementBulletinCrud; 
+use App\Livewire\AnnouncementsBulletin\Category;
+use App\Livewire\Menus\MenusCrud;
+use App\Livewire\MicroPages\IndependentMicroPages;
+use App\Livewire\MicroPages\MicroPageCrud;
+use App\Livewire\MicroPages\Sections;
+use App\Livewire\Pages\PagesCrud;
+use App\Livewire\Pages\PageSectionsCrud;
+use App\Livewire\Post\AllCards;
+use App\Livewire\Post\ProgramDepatmentCard;
+use App\Livewire\Post\SubPageForm;
+use App\Livewire\Programs\ProgramCrud;
+use App\Livewire\Programs\ProgramTabs;
+use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Features;
+use Livewire\Volt\Volt;
 
 
 Route::get('/', function () {
@@ -83,6 +85,15 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
 
     Route::get('/super-admin/announcements-bulletin',AnnouncementBulletinCrud::class)->name('super.announcements-bulletin');
     Route::get('/super-admin/categories', Category::class)->name('super.categories');
+
+    Route::prefix('super-admin')->group(function () {
+        Route::get('/programs/{page}/tabs', ProgramTabs::class)
+            ->name('super.programs.tabs');
+        Route::get('/programs', ProgramCrud::class)
+            ->name('super.programs');
+
+    });
+
 
 
      
