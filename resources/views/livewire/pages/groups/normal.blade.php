@@ -5,14 +5,13 @@
     </h5>
 
     @foreach ($block['fields'] as $field)
-        @includeIf(
-            'livewire.pages.fields.' . $field['type'],
-            [
-                'field' => $field,
-                'group' => $block['group'],
-                'content' => $content
-            ]
-        )
+
+        @include('livewire.pages.fields.' . $field['type'], [
+            'block' => $block,
+            'field' => $field,
+            'content' => $content
+        ])
+
     @endforeach
 
 </div>

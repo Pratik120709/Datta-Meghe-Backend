@@ -32,7 +32,10 @@ Route::get('/menus/Footer', [MenuController::class, 'Footer']);
 
 // Announcement and bulletin API
 Route::get('/home-notices', [HomeNoticeController::class, 'index']);
-Route::get('/programs/{slug}', [ProgramApiController::class, 'show']);
+// Route::get('/programs/{slug}', [ProgramApiController::class, 'show']);
+
+// Programs
+Route::get('/programs/{slug}', [ProgramApiController::class, 'getPrograms']);
 
 // Swagger API routes
 // Route::get('/users', [UserController::class, 'index']);

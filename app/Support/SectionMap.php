@@ -21,7 +21,7 @@
 
             // NonInstituteSectionSeeder
             'non' => [
-                // 'home_steps_section',
+                'home_steps_section',
                 'home_BULLETIN_section',
                 'home_ANNOUNCEMENTS_section',
                 'outcome_section',
@@ -48,8 +48,6 @@
 
             // Subpage Section
             'sub' => [
-            //   'training_placement_cell',
-            //   'programs_section',
             "programs_subpage",  
             ],
 

@@ -9,6 +9,7 @@
     @endphp
 
     @foreach ($rows as $index => $row)
+
         <div class="border rounded p-3 mb-3 bg-light">
 
             <div class="d-flex justify-content-between mb-2">
@@ -24,24 +25,24 @@
             </div>
 
             @foreach ($block['fields'] as $field)
-                @includeIf(
-                    'livewire.pages.fields.' . $field['type'],
-                    [
-                        'field' => $field,
-                        'group' => $block['group'],
-                        'index' => $index,
-                        'row' => $row
-                    ]
-                )
+
+                @include('livewire.pages.fields.' . $field['type'], [
+                    'block' => $block,
+                    'field' => $field,
+                    'content' => $content,
+                    'index' => $index
+                ])
+
             @endforeach
 
         </div>
+
     @endforeach
 
     <button type="button"
-        class="btn btn-outline-success btn-sm"
+        class="btn btn-sm btn-primary"
         wire:click="addRepeatableItem('{{ $block['group'] }}')">
-        + Add {{ ucwords(str_replace('_',' ', $block['group'])) }}
+        + Add Item
     </button>
 
 </div>

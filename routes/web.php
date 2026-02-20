@@ -86,20 +86,13 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
     Route::get('/super-admin/announcements-bulletin',AnnouncementBulletinCrud::class)->name('super.announcements-bulletin');
     Route::get('/super-admin/categories', Category::class)->name('super.categories');
 
-    // Route::get('/super-admin/programs', ProgramCrud::class)->name('super.programs');
-    // Route::get('/super-admin/programs/{page}/tabs', ProgramTabs::class)->name('super.programs.tabs');
-
     Route::prefix('super-admin')->group(function () {
+        Route::get('/programs/{page}/tabs', ProgramTabs::class)
+            ->name('super.programs.tabs');
+        Route::get('/programs', ProgramCrud::class)
+            ->name('super.programs');
 
-    // ✅ Specific route FIRST
-    Route::get('/programs/{page}/tabs', ProgramTabs::class)
-        ->name('super.programs.tabs');
-
-    // ✅ Generic route AFTER
-    Route::get('/programs', ProgramCrud::class)
-        ->name('super.programs');
-
-});
+    });
 
 
 

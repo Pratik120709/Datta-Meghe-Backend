@@ -3,46 +3,45 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\SectionMaster;
-use Illuminate\Http\Request;
+use App\Models\Page;
+use App\Models\PageSection;
 
 class ProgramApiController extends Controller
 {
-    public function show($slug)
+    public function getPrograms($slug)
     {
-        $program = SectionMaster::with([
-                'tabs.programs:id,tab_id,title,duration,eligibility,apply_label'
-            ])
-            ->where('slug', $slug)
-            ->where('type', 'program')
+        // 1️⃣ Find Page by slug
+        $page = Page::where('slug', $slug)
+            ->where('status', 1)
             ->first();
 
-        if (!$program) {
+        if (!$page) {
             return response()->json([
                 'status' => false,
-                'message' => 'Program not found'
+                'message' => 'Page not found'
             ], 404);
         }
 
+        // 2️⃣ Get programs_section
+        $section = PageSection::where('page_id', $page->id)
+            ->where('section_key', 'programs_section')
+            ->where('status', 1)
+            ->first();
+
+        if (!$section) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Programs section not found'
+            ], 404);
+        }
+
+        // 3️⃣ Return structured JSON
         return response()->json([
             'status' => true,
-            'data' => [
-                'slug'  => $program->slug,
-                'title' => $program->title,
-                'tabs'  => $program->tabs->map(function ($tab) {
-                    return [
-                        'title' => $tab->title,
-                        'programs' => $tab->programs->map(function ($prog) {
-                            return [
-                                'title'        => $prog->title,
-                                'duration'     => $prog->duration,
-                                'eligibility'  => $prog->eligibility,
-                                'apply_label'  => $prog->apply_label,
-                            ];
-                        })
-                    ];
-                })
-            ]
-        ], 200);
+            'page_slug' => $slug,
+            'tabs' => $section->section_content['tabs'] ?? [],
+            'programs' => $section->section_content['programs'] ?? [],
+            'settings' => $section->section_content['settings'] ?? [],
+        ]);
     }
 }
