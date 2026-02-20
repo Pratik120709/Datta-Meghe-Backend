@@ -47,7 +47,8 @@
             // Subpage Section
             'sub' => [
             //   'training_placement_cell',
-            //   'programs_section',  
+            //   'programs_section',
+            "programs_subpage",  
             ],
 
             default => [],

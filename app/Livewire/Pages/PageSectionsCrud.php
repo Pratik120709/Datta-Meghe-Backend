@@ -340,6 +340,8 @@ class PageSectionsCrud extends Component
     {
         $this->resetForm();
         $this->showForm = true;
+
+        $this->dispatch('reinit-tinymce');
     }
 
     public function closeForm()
