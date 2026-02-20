@@ -11,12 +11,24 @@
 </div> --}}
 
 
-@if(isset($index))
-    <input type="text"
-        class="form-control"
-        wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
-@else
-    <input type="text"
-        class="form-control"
-        wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
-@endif
+<div class="mb-1">
+
+    {{-- LABEL --}}
+    @if(!empty($field['label']))
+        <label class="form-label">
+            {{ $field['label'] }}
+        </label>
+    @endif
+
+    {{-- INPUT --}}
+    @if(isset($index))
+        <input type="text"
+            class="form-control"
+            wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}">
+    @else
+        <input type="text"
+            class="form-control"
+            wire:model="content.{{ $block['group'] }}.{{ $field['name'] }}">
+    @endif
+
+</div>
