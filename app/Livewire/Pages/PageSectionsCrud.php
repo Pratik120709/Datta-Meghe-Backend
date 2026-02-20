@@ -340,6 +340,8 @@ class PageSectionsCrud extends Component
     {
         $this->resetForm();
         $this->showForm = true;
+
+        $this->dispatch('reinit-tinymce');
     }
 
     public function closeForm()
@@ -397,6 +399,8 @@ class PageSectionsCrud extends Component
             $this->content[$group] = array_values($this->content[$group]);
         }
     }
+
+    
 
     public function render()
     {

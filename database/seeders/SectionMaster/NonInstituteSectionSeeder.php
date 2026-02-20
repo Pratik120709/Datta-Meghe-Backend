@@ -354,7 +354,6 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
         
-      
         // home_testimonial_section
         SectionMaster::updateOrCreate(
             ['section_key' => 'home_testimonial_section'],
@@ -438,45 +437,121 @@ class NonInstituteSectionSeeder extends Seeder
 
 
         // ---------- ProgramsSubpages ----------------
+       
         SectionMaster::updateOrCreate(
             ['section_key' => 'programs_subpage'],
-
             [
                 'section_name' => 'Programs Sub Page',
                 'form_schema' => json_encode([
+                    
+                    // -------- Tabs --------
                     [
                         'group' => 'tabs',
                         'repeatable' => true,
                         'fields' => [
-                            ['type' => 'text', 'name' => 'id', 'label' => 'Tab ID'],
-                            ['type' => 'text', 'name' => 'label', 'label' => 'Tab Label'],
-                            ['type' => 'text', 'name' => 'icon', 'label' => 'Icon Name'],
+                            [
+                                'type' => 'text',
+                                'name' => 'tab_id',
+                                'label' => 'Tab ID',
+                                'placeholder' => 'ug / pg / diploma',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'tab_label',
+                                'label' => 'Tab Label',
+                                'placeholder' => 'UG Program',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'icon',
+                                'label' => 'Icon Name',
+                                'placeholder' => 'graduation-cap',
+                            ],
                         ],
                     ],
+
+                    // -------- Programs --------
                     [
                         'group' => 'programs',
                         'repeatable' => true,
                         'fields' => [
                             [
                                 'type' => 'select',
+                                'name' => 'tab_id',
+                                'label' => 'Linked Tab',
+                                'options_from' => 'tabs.tab_id',
+                            ],
+                            [
+                                'type' => 'select',
                                 'name' => 'category',
                                 'label' => 'Program Category',
-                                'options' => ['undergraduate', 'postgraduate', 'diploma', 'certificate'],
+                                'options' => [
+                                    'undergraduate',
+                                    'postgraduate',
+                                    'diploma',
+                                    'certificate',
+                                ],
                             ],
-                            ['type' => 'text', 'name' => 'title', 'label' => 'Program Title'],
-                            ['type' => 'text', 'name' => 'collegeName', 'label' => 'College Name'],
-                            ['type' => 'text', 'name' => 'eligibility', 'label' => 'Eligibility'],
-                            ['type' => 'text', 'name' => 'duration', 'label' => 'Duration'],
-                            ['type' => 'textarea', 'name' => 'description', 'label' => 'Description'],
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Program Title',
+                                'placeholder' => 'MBBS',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'college_name',
+                                'label' => 'College Name',
+                                'placeholder' => 'Jawaharlal Nehru Medical College',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'eligibility',
+                                'label' => 'Eligibility',
+                                'placeholder' => 'NEET Qualified',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'duration',
+                                'label' => 'Duration',
+                                'placeholder' => '4.5 Years + Internship',
+                            ],
+                            [
+                                'type' => 'textarea',
+                                'name' => 'description',
+                                'label' => 'Description',
+                            ],
                         ],
                     ],
+
+                    // -------- Settings --------
                     [
                         'group' => 'settings',
+                        'repeatable' => false,
                         'fields' => [
-                            ['type' => 'text', 'name' => 'apply_label', 'label' => 'Apply Button Label'],
-                            ['type' => 'text', 'name' => 'popup_title', 'label' => 'Popup Title'],
-                            ['type' => 'text', 'name' => 'nopaperform_id', 'label' => 'NoPaperForm ID'],
-                            ['type' => 'text', 'name' => 'search_placeholder', 'label' => 'Search Placeholder'],
+                            [
+                                'type' => 'text',
+                                'name' => 'apply_label',
+                                'label' => 'Apply Button Label',
+                                'default' => 'Apply Now',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'popup_title',
+                                'label' => 'Popup Title',
+                                'default' => 'Apply for Program',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'nopaperform_id',
+                                'label' => 'NoPaperForm ID',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'search_placeholder',
+                                'label' => 'Search Placeholder',
+                                'default' => 'Search programs...',
+                            ],
                         ],
                     ],
 
@@ -485,6 +560,7 @@ class NonInstituteSectionSeeder extends Seeder
                 'status' => 1,
             ]
         );
+
 
         // Programs
         SectionMaster::updateOrCreate(

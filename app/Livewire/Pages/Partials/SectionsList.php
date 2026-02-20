@@ -2,14 +2,15 @@
 
 namespace App\Livewire\Pages\Partials;
 
-use App\Models\Page;
-use Livewire\Component;
 use App\Models\PageSection;
+use Livewire\Component;
 
 class SectionsList extends Component
 {
     public $sectionsList = [];
+
     public $page_id;
+
     public $page;
 
     public function mount($page)
@@ -27,17 +28,18 @@ class SectionsList extends Component
 
     public function editSection($sectionId)
     {
-       
+
         $this->dispatch('editSectionRequested', sectionId: $sectionId);
         //  $this->showForm = true;
     }
 
-    public function deleteSection($id)
+    public function delete($id)
     {
         PageSection::where('ps_id', $id)->delete();
-        $this->loadPageSections();
 
-        session()->flash('success', 'Section deleted');
+        session()->flash('success', 'Section deleted successfully');
+
+        $this->loadPageSections(); 
     }
 
     public function moveUp($id)
@@ -78,7 +80,6 @@ class SectionsList extends Component
 
     protected $listeners = ['refreshSectionsList' => '$refresh'];
 
-
     public function render()
     {
         // return view('livewire.pages.partials.sections-list');
@@ -87,7 +88,7 @@ class SectionsList extends Component
             ->get();
 
         return view('livewire.pages.partials.sections-list', [
-            'sections' => $sections
+            'sections' => $sections,
         ]);
     }
 }

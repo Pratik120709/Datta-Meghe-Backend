@@ -1,3 +1,3 @@
-<img src="{{ asset('assets/images/nav-logo-tran.png') }}"
-     style="max-width: none; width: 250px; margin: 0 0 2rem 9rem;}"
+<img src="{{ asset('assets/images/titleDM.png') }}"
+     style="max-width: none; width: 100px; margin-bottom:50px;}"
      alt="Logo">
