@@ -187,8 +187,8 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Bar Type <span class="text-danger">*</span></label>
                         <select class="form-select" wire:model="bar_type">
-                            <option value="header">Header</option>
-                            <option value="footer">Footer</option>
+                            <option value="Header">Header</option>
+                            <option value="Footer">Footer</option>
                         </select>
                         @error('bar_type')
                             <span class="text-danger">{{ $message }}</span>
@@ -198,11 +198,11 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Position <span class="text-danger">*</span></label>
                         <select class="form-select" wire:model="position">
-                            <option value="top">Top</option>
-                            <option value="main">Main</option>
-                            <option value="footer">Footer</option>
-                            <option value="bottom">Bottom</option>
-                            <option value="logo">Main Logo</option>
+                            <option value="Top">Top</option>
+                            <option value="Main">Main</option>
+                            <option value="Footer">Footer</option>
+                            <option value="Bottom">Bottom</option>
+                            <option value="Logo">Main Logo</option>
                         </select>
                         @error('position')
                             <span class="text-danger">{{ $message }}</span>
@@ -228,16 +228,16 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Campus Type</label>
                         <select class="form-select" wire:model="campus_type">
-                            <option value="main">Main</option>
-                            <option value="off">Off</option>
-                            <option value="none">None</option>
+                            <option value="Main">Main</option>
+                            <option value="OFF">Off</option>
+                            <option value="None">None</option>
                         </select>
                     </div>
 
                     <!-- Link Type Section -->
                     <div class="col-12 mb-3">
                         <label class="form-label">Link Type <span class="text-danger">*</span></label>
-                        <select class="form-select" wire:model.live="link_type">
+                        <select class="form-select" wire:model="link_type">
                             <option value="none">None</option>
                             <option value="page">Page</option>
                             <option value="section">Section</option>
@@ -330,20 +330,48 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Icon</label>
                         <input type="file" class="form-control" wire:model="icon_file" accept="image/*">
-                        @if ($icon)
-                            <small class="text-muted">Current: {{ basename($icon) }}</small>
+
+                        @if ($icon_file)
+                            <div class="mt-2">
+                                <img src="{{ $icon_file->temporaryUrl() }}"
+                                    class="img-fluid rounded border"
+                                    style="max-height:80px;">
+                            </div>
+                        @elseif ($icon)
+                            <div class="mt-2">
+                                <img src="{{ asset('storage/'.$icon) }}"
+                                    class="img-fluid rounded border"
+                                    style="max-height:80px;">
+                            </div>
                         @endif
+
                         @error('icon_file')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
 
+
+
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Image</label>
                         <input type="file" class="form-control" wire:model="image_file" accept="image/*">
-                        @if ($image)
-                            <small class="text-muted">Current: {{ basename($image) }}</small>
+
+                        {{-- New Upload Preview --}}
+                        @if ($image_file)
+                            <div class="mt-2">
+                                <img src="{{ $image_file->temporaryUrl() }}"
+                                    class="img-fluid rounded border"
+                                    style="max-height:120px;">
+                            </div>
+                        @elseif ($image)
+                            {{-- Edit Mode Existing Image --}}
+                            <div class="mt-2">
+                                <img src="{{ asset('storage/'.$image) }}"
+                                    class="img-fluid rounded border"
+                                    style="max-height:120px;">
+                            </div>
                         @endif
+
                         @error('image_file')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror

@@ -354,7 +354,6 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
         
-      
         // home_testimonial_section
         SectionMaster::updateOrCreate(
             ['section_key' => 'home_testimonial_section'],

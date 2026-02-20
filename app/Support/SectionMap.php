@@ -35,7 +35,9 @@
                 'about_CoreValues_section',
                 'research_highlights',
                 'research_innovation',
+                'recognitions',
                 'home_testimonial_section',
+
             ],
 
             // MicroPagesSectionSeeder
