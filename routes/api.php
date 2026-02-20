@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\PageApiController;
 use App\Http\Controllers\Api\HomeNoticeController;
 use App\Http\Controllers\Api\MicroPageApiController;
+use App\Http\Controllers\Api\SectionApiController;
 use App\Http\Controllers\Controller; 
 
 // page API
@@ -27,6 +28,8 @@ Route::get(
 Route::get('/menus', [MenuController::class, 'index']);
 Route::get('/menus/Header', [MenuController::class, 'Header']);
 Route::get('/menus/Footer', [MenuController::class, 'Footer']);
+
+Route::get('/sections', [SectionApiController::class, 'sectionData']);
 
 
 // Announcement and bulletin API
