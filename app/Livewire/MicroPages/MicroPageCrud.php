@@ -152,6 +152,53 @@ class MicroPageCrud extends Component
 
 
         // manage img Uploding
+// private function handleImagesRecursively(array &$data, $folder = 'micropages')
+// {
+//     $manager = new ImageManager(new Driver());
+
+//     foreach ($data as $key => &$value) {
+
+//         if ($value instanceof TemporaryUploadedFile) {
+
+//             // 🔹 EXCEL FILE
+//             if ($key === 'excel-file') {
+
+//                 $excelData = Excel::toArray([], $value);
+
+//                 $value = [
+//                     'file_name' => $value->getClientOriginalName(),
+//                     'rows'      => $excelData[0] ?? []
+//                 ];
+
+//             } else {
+
+//                 // 🔹 IMAGE COMPRESS
+//                 $extension = $value->getClientOriginalExtension();
+//                 $fileName  = Str::uuid() . '.' . $extension;
+//                 $path      = $folder . '/' . $fileName;
+
+//                 $image = $manager->read($value->getRealPath());
+
+//                 // resize (optional)
+//                 $image->resize(1200, null, function ($constraint) {
+//                     $constraint->aspectRatio();
+//                     $constraint->upsize();
+//                 });
+
+//                 // compress & save
+//                 Storage::disk('public')->put(
+//                     $path,
+//                     (string) $image->encodeByExtension($extension, 70)
+//                 );
+
+//                 $value = $path;
+//             }
+
+//         } elseif (is_array($value)) {
+//             $this->handleImagesRecursively($value, $folder);
+//         }
+//     }
+// }
 private function handleImagesRecursively(array &$data, $folder = 'micropages')
 {
     $manager = new ImageManager(new Driver());
@@ -160,8 +207,16 @@ private function handleImagesRecursively(array &$data, $folder = 'micropages')
 
         if ($value instanceof TemporaryUploadedFile) {
 
-            // 🔹 EXCEL FILE
-            if ($key === 'excel-file') {
+            $extension = strtolower($value->getClientOriginalExtension());
+            $fileName  = Str::uuid() . '.' . $extension;
+            $path      = $folder . '/' . $fileName;
+
+            /*
+            |--------------------------------------------------------------------------
+            | EXCEL FILE
+            |--------------------------------------------------------------------------
+            */
+            if (in_array($extension, ['xlsx', 'xls', 'csv'])) {
 
                 $excelData = Excel::toArray([], $value);
 
@@ -169,29 +224,47 @@ private function handleImagesRecursively(array &$data, $folder = 'micropages')
                     'file_name' => $value->getClientOriginalName(),
                     'rows'      => $excelData[0] ?? []
                 ];
+            }
 
-            } else {
+            /*
+            |--------------------------------------------------------------------------
+            | PDF FILE
+            |--------------------------------------------------------------------------
+            */
+            elseif ($extension === 'pdf') {
 
-                // 🔹 IMAGE COMPRESS
-                $extension = $value->getClientOriginalExtension();
-                $fileName  = Str::uuid() . '.' . $extension;
-                $path      = $folder . '/' . $fileName;
+                $value = $value->store($folder, 'public');
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | IMAGE FILE
+            |--------------------------------------------------------------------------
+            */
+            elseif (in_array($extension, ['jpg', 'jpeg', 'png', 'webp'])) {
 
                 $image = $manager->read($value->getRealPath());
 
-                // resize (optional)
                 $image->resize(1200, null, function ($constraint) {
                     $constraint->aspectRatio();
                     $constraint->upsize();
                 });
 
-                // compress & save
                 Storage::disk('public')->put(
                     $path,
                     (string) $image->encodeByExtension($extension, 70)
                 );
 
                 $value = $path;
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | OTHER FILE TYPES
+            |--------------------------------------------------------------------------
+            */
+            else {
+                $value = $value->store($folder, 'public');
             }
 
         } elseif (is_array($value)) {
