@@ -19,31 +19,31 @@
     @endif
 
 
-    {{-- IMAGE PREVIEW LOGIC --}}
+    {{-- IMAGE PREVIEW LOGIC (DOT SAFE) --}}
     @php
+        // Build full path using dot notation
         if(isset($index)){
-            $value = $content[$block['group']][$index][$field['name']] ?? null;
+            $path = 'content.' . $block['group'] . '.' . $index . '.' . $field['name'];
         } else {
-            $value = $content[$block['group']][$field['name']] ?? null;
+            $path = 'content.' . $block['group'] . '.' . $field['name'];
         }
 
-        // If value stored as array
+        // Use data_get (IMPORTANT)
+        $value = data_get($this, $path);
+
         if(is_array($value)){
             $value = $value[0] ?? null;
         }
 
-        // Generate correct image URL
         $imageUrl = null;
 
         if ($value instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile) {
             $imageUrl = $value->temporaryUrl();
         } elseif (is_string($value) && !empty($value)) {
 
-            // If already full URL
             if (str_starts_with($value, 'http')) {
                 $imageUrl = $value;
             } else {
-                // If only path stored
                 $imageUrl = asset('storage/' . $value);
             }
         }
