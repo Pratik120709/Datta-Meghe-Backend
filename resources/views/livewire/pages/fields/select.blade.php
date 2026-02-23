@@ -16,6 +16,8 @@
 
 
 
+
+
 <select class="form-control mb-2"
     @if(isset($index))
         wire:model="content.{{ $block['group'] }}.{{ $index }}.{{ $field['name'] }}"

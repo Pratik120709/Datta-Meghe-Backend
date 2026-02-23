@@ -33,7 +33,7 @@ class NonInstituteSectionSeeder extends Seeder
                             ],
                             [
                                 'type' => 'image',
-                                'name' => 'background_image',
+                                'name' => 'image',
                                 'label' => 'Background Image',
                             ],
                         ],
