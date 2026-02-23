@@ -37,6 +37,8 @@
                 'research_innovation',
                 'recognitions',
                 'home_testimonial_section',
+                'about_Committees_Section',
+                'AboutGrid_section',
 
             ],
 

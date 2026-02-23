@@ -1077,5 +1077,171 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
 
+        // --------- About Committees Section ---------
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'about_Committees_Section'],
+            [
+                'section_name' => 'About Committees Section',
+                'form_schema' => json_encode([
+
+                    // ================= BASIC =================
+                    [
+                        'group' => 'basic',
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Section Title',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'inclusiveTitle',
+                                'label' => 'Inclusive Title',
+                            ],
+                        ],
+                    ],
+
+                    // ================= COMMITTEES =================
+                    [
+                        'group' => 'committees',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'name',
+                                'label' => 'Committee Name',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'link',
+                                'label' => 'Committee Link',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'icon',
+                                'label' => 'Icon (e.g., Users)',
+                            ],
+                        ],
+                    ],
+
+                    // ================= INCLUSIVE FACILITIES =================
+                    [
+                        'group' => 'inclusiveFacilities',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'name',
+                                'label' => 'Facility Name',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'link',
+                                'label' => 'Facility Link',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'icon',
+                                'label' => 'Icon (e.g., Accessibility)',
+                            ],
+                        ],
+                    ],
+
+                ]),
+                'view_file' => 'sections.about-committees',
+                'status' => 1,
+            ]
+        );
+
+
+
+       SectionMaster::updateOrCreate(
+    ['section_key' => 'AboutGrid_section'],
+    [
+        'section_name' => 'About Grid Section',
+        'form_schema' => json_encode([
+
+            // ================= GRID ITEMS =================
+            [
+                'group' => 'gridItems',
+                'repeatable' => true,
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'title',
+                        'label' => 'Grid Title',
+                    ],
+                    [
+                        'type' => 'image',
+                        'name' => 'image',
+                        'label' => 'Grid Image',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'url',
+                        'label' => 'Grid URL',
+                    ],
+                ],
+            ],
+
+            // ================= CTA TEXT =================
+            [
+                'group' => 'cta',
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'ctaText',
+                        'label' => 'CTA Text',
+                    ],
+                ],
+            ],
+
+            // ================= CTA BUTTONS =================
+            [
+                'group' => 'ctaButtons',
+                'repeatable' => true,
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'label',
+                        'label' => 'Button Label',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'url',
+                        'label' => 'Button URL',
+                    ],
+                ],
+            ],
+
+            // ================= BOTTOM BUTTONS =================
+            [
+                'group' => 'bottomButtons',
+                'repeatable' => true,
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'label',
+                        'label' => 'Bottom Button Label',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'url',
+                        'label' => 'Bottom Button URL',
+                    ],
+                ],
+            ],
+
+        ]),
+        'view_file' => 'sections.about-grid',
+        'status' => 1,
+    ]
+);
+
+
+
+
+
+
     }
 }
