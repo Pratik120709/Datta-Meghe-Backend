@@ -7,7 +7,9 @@ use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\PageApiController;
 use App\Http\Controllers\Api\HomeNoticeController;
 use App\Http\Controllers\Api\MicroPageApiController;
-use App\Http\Controllers\Controller; 
+use App\Http\Controllers\Api\PageSectionController;
+use App\Http\Controllers\Controller;
+use App\Livewire\MicroPages\Sections;
 
 // page API
 Route::get('/pages/{slug}', [PageApiController::class, 'show']);
@@ -31,6 +33,9 @@ Route::get('/menus/Footer', [MenuController::class, 'Footer']);
 
 // Announcement and bulletin API
 Route::get('/home-notices', [HomeNoticeController::class, 'index']);
+// gtet section by page id
+Route::get('/home-page-section/{pageId}', [PageSectionController::class, 'pageSection']);
+
 
 // Swagger API routes
 // Route::get('/users', [UserController::class, 'index']);
