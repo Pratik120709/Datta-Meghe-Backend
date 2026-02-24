@@ -4,7 +4,7 @@
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Institute Pages</h5>
 
-            <button class="btn btn-primary" wire:click="openForm">
+            <button  class="btn btn-warning rounded-pill" wire:click="openForm">
                 + Add Institute
             </button>
         </div>
@@ -15,8 +15,8 @@
                     {{ session('success') }}
                 </div>
             @endif
-            <table class="table table-bordered">
-                <thead>
+                <table class="table table-bordered align-middle table-hover table-striped">
+                <thead class="table-warning">
                     <tr>
                         <th>ID</th>
                         <th>Title</th>
@@ -65,8 +65,8 @@
 
 
 
-                                <a href="{{ route('super.page.sections', $page->id) }}" class="btn btn-sm btn-primary">
-                                    Add Sections
+                                <a href="{{ route('super.page.sections', $page->id) }}"  class="btn btn-warning rounded p-1 mx-2">
+                                    <small> Add Sections</small>
                                 </a>
                       
 
