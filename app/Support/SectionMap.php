@@ -39,6 +39,7 @@
                 'research_innovation',
                 'about_Committees_Section',
                 'AboutGrid_section',
+                'iqac_page_section',
 
             ],
 

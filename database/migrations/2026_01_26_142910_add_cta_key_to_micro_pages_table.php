@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('micro_pages', function (Blueprint $table) {
-            $table->string('cta_key')->nullable()->after('page_slug');
-        });
+        if (!Schema::hasColumn('micro_pages', 'cta_key')) {
+            Schema::table('micro_pages', function (Blueprint $table) {
+                $table->string('cta_key')->nullable()->after('page_slug');
+            });
+        }
     }
 
     /**
@@ -21,8 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('micro_pages', function (Blueprint $table) {
-            $table->dropColumn('cta_key');
-        });
+        if (Schema::hasColumn('micro_pages', 'cta_key')) {
+            Schema::table('micro_pages', function (Blueprint $table) {
+                $table->dropColumn('cta_key');
+            });
+        }
     }
 };
