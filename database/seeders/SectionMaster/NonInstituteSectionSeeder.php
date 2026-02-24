@@ -433,11 +433,7 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
 
-        
-
-
         // ---------- ProgramsSubpages ----------------
-       
         SectionMaster::updateOrCreate(
             ['section_key' => 'programs_subpage'],
             [
@@ -560,8 +556,7 @@ class NonInstituteSectionSeeder extends Seeder
                 'status' => 1,
             ]
         );
-
-
+        
         // Programs
         SectionMaster::updateOrCreate(
             ['section_key' => 'programs_section'],
@@ -610,6 +605,143 @@ class NonInstituteSectionSeeder extends Seeder
                 ]),
                 'view_file' => 'sections.programs',
                 'status' => 1,
+            ]
+        );
+
+        // Recognitions_slider
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'recognitions_slider'],
+            [
+                'section_name' => 'Accreditations & Recognitions Slider',
+                'form_schema'  => json_encode([
+
+                    [
+                        "group" => "slides",
+                        "repeatable" => true,
+                        "fields" => [
+
+                            // ================= TYPE =================
+                            [
+                                "type" => "select",
+                                "name" => "type",
+                                "label" => "Slide Type",
+                                "options" => [
+                                    "stats" => "Stats (NAAC + NIRF + THE)",
+                                    "image" => "Image Slide",
+                                    "grid"  => "Logo Grid"
+                                ]
+                            ],
+
+                            // ================= LAYOUT / VARIANT =================
+                            [
+                                "type" => "text",
+                                "name" => "layout",
+                                "label" => "Layout (For Stats)"
+                            ],
+                            [
+                                "type" => "text",
+                                "name" => "variant",
+                                "label" => "Variant (For Image/Grid)"
+                            ],
+
+                            [
+                                "type" => "text",
+                                "name" => "title",
+                                "label" => "Grid Title (International/National)",
+                                "optional" => true
+                            ],
+
+                            [
+                                "type" => "number",
+                                "name" => "columns",
+                                "label" => "Grid Columns",
+                                "optional" => true
+                            ],
+
+                            // ================= STATS DATA =================
+                            [
+                                "type" => "group",
+                                "name" => "data",
+                                "label" => "Slide Data",
+                                "fields" => [
+
+                                    // -------- NAAC --------
+                                    [
+                                        "type" => "group",
+                                        "name" => "naac",
+                                        "label" => "NAAC Block",
+                                        "fields" => [
+                                            ["type" => "image", "name" => "logo", "label" => "NAAC Logo"],
+                                            ["type" => "text", "name" => "grade", "label" => "Grade"],
+                                            ["type" => "text", "name" => "cgpa", "label" => "CGPA"],
+                                            ["type" => "textarea", "name" => "description", "label" => "Description"]
+                                        ]
+                                    ],
+
+                                    // -------- NIRF --------
+                                    [
+                                        "type" => "group",
+                                        "name" => "nirf",
+                                        "label" => "NIRF Block",
+                                        "fields" => [
+                                            ["type" => "image", "name" => "logo", "label" => "NIRF Logo"],
+
+                                            [
+                                                "type" => "group",
+                                                "name" => "rankings",
+                                                "label" => "Rankings",
+                                                "repeatable" => true,
+                                                "fields" => [
+                                                    ["type" => "text", "name" => "num", "label" => "Rank Number"],
+                                                    ["type" => "text", "name" => "suffix", "label" => "Suffix (TH)"],
+                                                    ["type" => "text", "name" => "label", "label" => "Label"]
+                                                ]
+                                            ]
+                                        ]
+                                    ],
+
+                                    // -------- THE --------
+                                    [
+                                        "type" => "group",
+                                        "name" => "the",
+                                        "label" => "THE Ranking",
+                                        "fields" => [
+                                            ["type" => "text", "name" => "rank", "label" => "Rank Range"],
+                                            ["type" => "text", "name" => "title", "label" => "Title"]
+                                        ]
+                                    ],
+
+                                    // -------- IMAGE SLIDE --------
+                                    [
+                                        "type" => "group",
+                                        "name" => "image_data",
+                                        "label" => "Image Slide",
+                                        "fields" => [
+                                            ["type" => "image", "name" => "desktop", "label" => "Desktop Image"],
+                                            ["type" => "image", "name" => "mobile", "label" => "Mobile Image"]
+                                        ]
+                                    ],
+
+                                    // -------- GRID DATA --------
+                                    [
+                                        "type" => "group",
+                                        "name" => "grid_items",
+                                        "label" => "Grid Items",
+                                        "repeatable" => true,
+                                        "fields" => [
+                                            ["type" => "text", "name" => "name", "label" => "Logo Name"],
+                                            ["type" => "image", "name" => "src", "label" => "Logo Image"]
+                                        ]
+                                    ]
+                                ]
+                            ]
+
+                        ]
+                    ]
+
+                ]),
+                'view_file' => 'sections.recognitions-slider',
+                'status' => 1
             ]
         );
 
@@ -1232,88 +1364,88 @@ class NonInstituteSectionSeeder extends Seeder
 
 
 
-       SectionMaster::updateOrCreate(
-    ['section_key' => 'AboutGrid_section'],
-    [
-        'section_name' => 'About Grid Section',
-        'form_schema' => json_encode([
-
-            // ================= GRID ITEMS =================
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'AboutGrid_section'],
             [
-                'group' => 'gridItems',
-                'repeatable' => true,
-                'fields' => [
-                    [
-                        'type' => 'text',
-                        'name' => 'title',
-                        'label' => 'Grid Title',
-                    ],
-                    [
-                        'type' => 'image',
-                        'name' => 'image',
-                        'label' => 'Grid Image',
-                    ],
-                    [
-                        'type' => 'text',
-                        'name' => 'url',
-                        'label' => 'Grid URL',
-                    ],
-                ],
-            ],
+                'section_name' => 'About Grid Section',
+                'form_schema' => json_encode([
 
-            // ================= CTA TEXT =================
-            [
-                'group' => 'cta',
-                'fields' => [
+                    // ================= GRID ITEMS =================
                     [
-                        'type' => 'text',
-                        'name' => 'ctaText',
-                        'label' => 'CTA Text',
+                        'group' => 'gridItems',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Grid Title',
+                            ],
+                            [
+                                'type' => 'image',
+                                'name' => 'image',
+                                'label' => 'Grid Image',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'url',
+                                'label' => 'Grid URL',
+                            ],
+                        ],
                     ],
-                ],
-            ],
 
-            // ================= CTA BUTTONS =================
-            [
-                'group' => 'ctaButtons',
-                'repeatable' => true,
-                'fields' => [
+                    // ================= CTA TEXT =================
                     [
-                        'type' => 'text',
-                        'name' => 'label',
-                        'label' => 'Button Label',
+                        'group' => 'cta',
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'ctaText',
+                                'label' => 'CTA Text',
+                            ],
+                        ],
                     ],
-                    [
-                        'type' => 'text',
-                        'name' => 'url',
-                        'label' => 'Button URL',
-                    ],
-                ],
-            ],
 
-            // ================= BOTTOM BUTTONS =================
-            [
-                'group' => 'bottomButtons',
-                'repeatable' => true,
-                'fields' => [
+                    // ================= CTA BUTTONS =================
                     [
-                        'type' => 'text',
-                        'name' => 'label',
-                        'label' => 'Bottom Button Label',
+                        'group' => 'ctaButtons',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'label',
+                                'label' => 'Button Label',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'url',
+                                'label' => 'Button URL',
+                            ],
+                        ],
                     ],
-                    [
-                        'type' => 'text',
-                        'name' => 'url',
-                        'label' => 'Bottom Button URL',
-                    ],
-                ],
-            ],
 
-        ]),
-        'view_file' => 'sections.about-grid',
-        'status' => 1,
-    ]
-);
+                    // ================= BOTTOM BUTTONS =================
+                    [
+                        'group' => 'bottomButtons',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'label',
+                                'label' => 'Bottom Button Label',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'url',
+                                'label' => 'Bottom Button URL',
+                            ],
+                        ],
+                    ],
+
+                ]),
+                'view_file' => 'sections.about-grid',
+                'status' => 1,
+            ]
+        );
 
 
 

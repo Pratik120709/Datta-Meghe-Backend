@@ -231,7 +231,7 @@ class PageSectionsSeeder extends Seeder
             ]
         );
 
-   // RESEARCH & COLLABORATIONS
+        // RESEARCH & COLLABORATIONS
         SectionMaster::updateOrCreate(
             ['section_key' => 'research_collaborations'],
             [

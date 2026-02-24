@@ -27,6 +27,8 @@
                 'outcome_section',
                 'programs_section',  
                 'international_footprint',
+                'recognitions_slider',
+                'home_testimonial_section',
                 'About_Excellence_Section',
                 'about_VisionMission_Section',
                 'about_SDGSection',
@@ -35,8 +37,6 @@
                 'about_CoreValues_section',
                 'research_highlights',
                 'research_innovation',
-                'recognitions',
-                'home_testimonial_section',
                 'about_Committees_Section',
                 'AboutGrid_section',
 
