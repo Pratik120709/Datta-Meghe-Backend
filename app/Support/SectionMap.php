@@ -1,7 +1,8 @@
 <?php
- namespace App\Support;
- class SectionMap
 
+namespace App\Support;
+
+class SectionMap
 {
     public static function forSource(string $source): array
     {
@@ -25,7 +26,7 @@
                 'home_BULLETIN_section',
                 'home_ANNOUNCEMENTS_section',
                 'outcome_section',
-                'programs_section',  
+                'programs_section',
                 'international_footprint',
                 'recognitions_slider',
                 'home_testimonial_section',
@@ -39,19 +40,20 @@
                 'research_innovation',
                 'about_Committees_Section',
                 'AboutGrid_section',
-                'iqac_page_section',
+                'functional_units',
+                'iqac_button',
 
             ],
 
             // MicroPagesSectionSeeder
             'mp' => [
-              'training_placement_cell',
-              'tab_menu',  
+                'training_placement_cell',
+                'tab_menu',
             ],
 
             // Subpage Section
             'sub' => [
-            "programs_subpage",  
+                'programs_subpage',
             ],
 
             default => [],

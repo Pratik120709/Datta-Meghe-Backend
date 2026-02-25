@@ -118,7 +118,7 @@ class PageSectionsSeeder extends Seeder
                             //     "label" => "Title Color"
                             // ],
                             [
-                                "type" => "editor",
+                                "type" => "editor", 
                                 "name" => "desc",
                                 "label" => "Card Description"
                             ],

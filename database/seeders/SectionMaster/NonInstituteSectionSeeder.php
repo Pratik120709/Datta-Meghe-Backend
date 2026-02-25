@@ -1362,6 +1362,7 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
 
+        // -----About grid section
         SectionMaster::updateOrCreate(
             ['section_key' => 'AboutGrid_section'],
             [
@@ -1445,180 +1446,393 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
         
+        
+        // IQAC page Section
+        // SectionMaster::updateOrCreate(
+        //     [
+        //         'section_key' => 'iqac_page_section',
+        //     ],
+        //     [
+        //         'section_name' => 'IQAC Page Section',
+        //         'form_schema' => json_encode([
 
+        //             // ================= FUNCTIONAL UNITS SECTION =================
+        //             [
+        //                 'group' => 'functional_units',
+        //                 'fields' => [
 
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'title',
+        //                         'label' => 'Main Title',
+        //                     ],
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'highlight',
+        //                         'label' => 'Highlight Text',
+        //                     ],
+        //                     [
+        //                         'type' => 'textarea',
+        //                         'name' => 'description',
+        //                         'label' => 'Description',
+        //                     ],
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'initiative_label',
+        //                         'label' => 'Initiative Label',
+        //                     ],
+        //                 ],
+        //             ],
+
+        //             // ================= FUNCTIONAL UNITS LIST =================
+        //             [
+        //                 'group' => 'units',
+        //                 'repeatable' => true,
+        //                 'fields' => [
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'number',
+        //                         'label' => 'Unit Number',
+        //                     ],
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'title',
+        //                         'label' => 'Unit Title',
+        //                     ],
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'color',
+        //                         'label' => 'Theme Color',
+        //                     ],
+
+        //                     // Unit Points
+        //                     [
+        //                         'type' => 'repeatable',
+        //                         'name' => 'points',
+        //                         'label' => 'Unit Points',
+        //                         'fields' => [
+        //                             [
+        //                                 'type' => 'text',
+        //                                 'name' => 'text',
+        //                                 'label' => 'Point Text',
+        //                             ],
+        //                         ],
+        //                     ],
+
+        //                     // Unit Initiatives
+        //                     [
+        //                         'type' => 'repeatable',
+        //                         'name' => 'initiatives',
+        //                         'label' => 'Related Initiatives',
+        //                         'fields' => [
+        //                             [
+        //                                 'type' => 'text',
+        //                                 'name' => 'text',
+        //                                 'label' => 'Initiative Name',
+        //                             ],
+        //                         ],
+        //                     ],
+        //                 ],
+        //             ],
+
+        //             // ================= IQAC MAIN SECTION =================
+        //             [
+        //                 'group' => 'iqac_main',
+        //                 'fields' => [
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'title',
+        //                         'label' => 'IQAC Section Title',
+        //                     ],
+        //                 ],
+        //             ],
+
+        //             // ================= IQAC BUTTONS =================
+        //             [
+        //                 'group' => 'buttons',
+        //                 'repeatable' => true,
+        //                 'fields' => [
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'label',
+        //                         'label' => 'Button Label',
+        //                     ],
+        //                     [
+        //                         'type' => 'select',
+        //                         'name' => 'type',
+        //                         'label' => 'Button Type',
+        //                         'options' => [
+        //                             'route' => 'Route',
+        //                             'pdf' => 'PDF',
+        //                             'external' => 'External Link',
+        //                         ],
+        //                     ],
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'link',
+        //                         'label' => 'Button Link',
+        //                     ],
+        //                 ],
+        //             ],
+
+        //             // ================= ANNUAL REPORT SECTION =================
+        //             [
+        //                 'group' => 'annual_reports',
+        //                 'fields' => [
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'title',
+        //                         'label' => 'Annual Report Title',
+        //                     ],
+        //                 ],
+        //             ],
+
+        //             // ================= ANNUAL REPORT ITEMS =================
+        //             [
+        //                 'group' => 'reports',
+        //                 'repeatable' => true,
+        //                 'fields' => [
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'label',
+        //                         'label' => 'Report Label',
+        //                     ],
+        //                     [
+        //                         'type' => 'select',
+        //                         'name' => 'type',
+        //                         'label' => 'Report Type',
+        //                         'options' => [
+        //                             'route' => 'Route',
+        //                             'external' => 'External Link',
+        //                             'pdf' => 'PDF',
+        //                         ],
+        //                     ],
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'link',
+        //                         'label' => 'Report Link',
+        //                     ],
+        //                 ],
+        //             ],
+
+        //         ]),
+        //         'view_file' => 'sections.iqac_page',
+        //         'status' => 1,
+        //     ]
+        // );
+
+        // --------- Functional Units Section ---------
         SectionMaster::updateOrCreate(
-    [
-        'section_key' => 'iqac_page_section',
-    ],
-    [
-        'section_name' => 'IQAC Page Section',
-        'form_schema' => json_encode([
-
-            // ================= FUNCTIONAL UNITS SECTION =================
+            ['section_key' => 'functional_units'],
             [
-                'group' => 'functional_units',
-                'fields' => [
+                'section_name' => 'Functional Units Section',
+                'form_schema' => json_encode([
 
+                    // ================= HEADING =================
                     [
-                        'type' => 'text',
-                        'name' => 'title',
-                        'label' => 'Main Title',
-                    ],
-                    [
-                        'type' => 'text',
-                        'name' => 'highlight',
-                        'label' => 'Highlight Text',
-                    ],
-                    [
-                        'type' => 'textarea',
-                        'name' => 'description',
-                        'label' => 'Description',
-                    ],
-                    [
-                        'type' => 'text',
-                        'name' => 'initiative_label',
-                        'label' => 'Initiative Label',
-                    ],
-                ],
-            ],
-
-            // ================= FUNCTIONAL UNITS LIST =================
-            [
-                'group' => 'units',
-                'repeatable' => true,
-                'fields' => [
-                    [
-                        'type' => 'text',
-                        'name' => 'number',
-                        'label' => 'Unit Number',
-                    ],
-                    [
-                        'type' => 'text',
-                        'name' => 'title',
-                        'label' => 'Unit Title',
-                    ],
-                    [
-                        'type' => 'text',
-                        'name' => 'color',
-                        'label' => 'Theme Color',
-                    ],
-
-                    // Unit Points
-                    [
-                        'type' => 'repeatable',
-                        'name' => 'points',
-                        'label' => 'Unit Points',
+                        'group' => 'heading',
                         'fields' => [
                             [
                                 'type' => 'text',
-                                'name' => 'text',
-                                'label' => 'Point Text',
+                                'name' => 'title',
+                                'label' => 'Section Title',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'highlight',
+                                'label' => 'Highlight Text',
+                            ],
+                            [
+                                'type' => 'textarea',
+                                'name' => 'description',
+                                'label' => 'Description',
                             ],
                         ],
                     ],
 
-                    // Unit Initiatives
+                    // ================= INITIATIVE LABEL =================
                     [
-                        'type' => 'repeatable',
-                        'name' => 'initiatives',
-                        'label' => 'Related Initiatives',
+                        'group' => 'basic',
                         'fields' => [
                             [
                                 'type' => 'text',
-                                'name' => 'text',
-                                'label' => 'Initiative Name',
+                                'name' => 'initiative_label',
+                                'label' => 'Initiative Label',
                             ],
                         ],
                     ],
-                ],
-            ],
 
-            // ================= IQAC MAIN SECTION =================
-            [
-                'group' => 'iqac_main',
-                'fields' => [
+                    // ================= UNITS =================
                     [
-                        'type' => 'text',
-                        'name' => 'title',
-                        'label' => 'IQAC Section Title',
-                    ],
-                ],
-            ],
+                        'group' => 'units',
+                        'repeatable' => true,
+                        'fields' => [
 
-            // ================= IQAC BUTTONS =================
-            [
-                'group' => 'buttons',
-                'repeatable' => true,
-                'fields' => [
-                    [
-                        'type' => 'text',
-                        'name' => 'label',
-                        'label' => 'Button Label',
+                            [
+                                'type' => 'text',
+                                'name' => 'number',
+                                'label' => 'Unit Number',
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Unit Title',
+                            ],
+                            [
+                                'type' => 'color',
+                                'name' => 'color',
+                                'label' => 'Text color',
+                            ],
+
+                            // Editor Points
+                            [
+                                'type' => 'editor',
+                                'name' => 'desc',
+                                'label' => 'Editor Points',
+                                'repeatable' => true,
+                                'fields' => [
+                                    [
+                                        'type' => 'textarea',
+                                        'name' => 'point',
+                                        'label' => 'Point',
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
+
+                ]),
+                'view_file' => 'sections.functional-units',
+                'status' => 1,
+            ]
+        );
+
+        // --------- IQAC Button Section ---------
+        SectionMaster::updateOrCreate(
+            ['section_key' => 'iqac_button'],
+            [
+                'section_name' => 'IQAC Button Section',
+                'form_schema' => json_encode([
+
+                    // ================= TITLE =================
                     [
-                        'type' => 'select',
-                        'name' => 'type',
-                        'label' => 'Button Type',
-                        'options' => [
-                            'route' => 'Route',
-                            'pdf' => 'PDF',
-                            'external' => 'External Link',
+                        'group' => 'basic',
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Section Title',
+                            ],
+                        ],
+                    ],
+
+                    // ================= MAIN BUTTONS =================
+                    [
+                        'group' => 'buttons',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'label',
+                                'label' => 'Button Label',
+                            ],
+                            [
+                                'type' => 'select',
+                                'name' => 'type',
+                                'label' => 'Button Type',
+                                'options' => [
+                                    'route' => 'Route',
+                                    'pdf' => 'PDF',
+                                    'external' => 'External URL',
+                                ],
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'link',
+                                'label' => 'Button Link',
+                            ],
+                        ],
+                    ],
+
+                    // ================= ANNUAL REPORTS =================
+                    [
+                        'group' => 'annual_reports',
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Annual Reports Title',
+                            ],
                         ],
                     ],
                     [
-                        'type' => 'text',
-                        'name' => 'link',
-                        'label' => 'Button Link',
+                        'group' => 'annual_reports_items',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'label',
+                                'label' => 'Report Label',
+                            ],
+                            [
+                                'type' => 'select',
+                                'name' => 'type',
+                                'label' => 'Report Type',
+                                'options' => [
+                                    'route' => 'Route',
+                                    'external' => 'External URL',
+                                ],
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'link',
+                                'label' => 'Report Link',
+                            ],
+                        ],
                     ],
-                ],
-            ],
 
-            // ================= ANNUAL REPORT SECTION =================
-            [
-                'group' => 'annual_reports',
-                'fields' => [
+                    // ================= CIQA =================
                     [
-                        'type' => 'text',
-                        'name' => 'title',
-                        'label' => 'Annual Report Title',
-                    ],
-                ],
-            ],
-
-            // ================= ANNUAL REPORT ITEMS =================
-            [
-                'group' => 'reports',
-                'repeatable' => true,
-                'fields' => [
-                    [
-                        'type' => 'text',
-                        'name' => 'label',
-                        'label' => 'Report Label',
-                    ],
-                    [
-                        'type' => 'select',
-                        'name' => 'type',
-                        'label' => 'Report Type',
-                        'options' => [
-                            'route' => 'Route',
-                            'external' => 'External Link',
-                            'pdf' => 'PDF',
+                        'group' => 'ciqa',
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'CIQA Title',
+                            ],
                         ],
                     ],
                     [
-                        'type' => 'text',
-                        'name' => 'link',
-                        'label' => 'Report Link',
+                        'group' => 'ciqa_items',
+                        'repeatable' => true,
+                        'fields' => [
+                            [
+                                'type' => 'text',
+                                'name' => 'label',
+                                'label' => 'CIQA Label',
+                            ],
+                            [
+                                'type' => 'select',
+                                'name' => 'type',
+                                'label' => 'CIQA Type',
+                                'options' => [
+                                    'route' => 'Route',
+                                    'external' => 'External URL',
+                                ],
+                            ],
+                            [
+                                'type' => 'text',
+                                'name' => 'link',
+                                'label' => 'CIQA Link',
+                            ],
+                        ],
                     ],
-                ],
-            ],
 
-        ]),
-        'view_file' => 'sections.iqac_page',
-        'status' => 1,
-    ]
-);
+                ]),
+                'view_file' => 'sections.iqac-button',
+                'status' => 1,
+            ]
+        );
 
 
 
