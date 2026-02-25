@@ -1122,7 +1122,18 @@ class NonInstituteSectionSeeder extends Seeder
                                         'name' => 'image',
                                         'label' => 'Gallery Image',
                                     ],
+                                    [
+                                        'type' => 'text',
+                                        'name' => 'text',
+                                        'label' => 'Image Title',
+                                    ],
                                 ],
+                            ],
+
+                            [
+                                'type' => 'text',
+                                'name' => 'url',
+                                'label' => 'View More button Url',
                             ],
                         ],
                     ],
