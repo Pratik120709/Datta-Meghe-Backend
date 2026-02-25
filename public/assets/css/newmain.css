@@ -1,0 +1,21 @@
+.btn-custom-blue {
+    background-color: #122e5e;
+    border-color: #122e5e;
+    color: #fff;
+}
+
+.btn-custom-blue:hover {
+    background-color: #0d2447;
+    border-color: #0d2447;
+    color: #fff;
+}
+
+.btn-outline-custom-blue {
+    border: 1px solid #122e5e;
+    color: #122e5e;
+}
+
+.btn-outline-custom-blue:hover {
+    background-color: #122e5e;
+    color: #fff;
+}

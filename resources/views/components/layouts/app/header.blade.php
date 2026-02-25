@@ -15,6 +15,9 @@
 
     <link rel="stylesheet" href="{{ asset('assets/css/sweetalert2.min.css') }}">
 
+    <link rel="stylesheet" href="{{ asset('assets/css/newmin.css') }}">
+
+
     <!-- Head CSS -->
     {{-- <script src="{{ asset('assets/js/head.js') }}"></script> --}}
 

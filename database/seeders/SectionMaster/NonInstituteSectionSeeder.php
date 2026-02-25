@@ -503,13 +503,13 @@ class NonInstituteSectionSeeder extends Seeder
                             [
                                 'type' => 'text',
                                 'name' => 'eligibility',
-                                'label' => 'Eligibility',
+                                'label' => 'Eligibility NEET Qualified',
                                 'placeholder' => 'NEET Qualified',
                             ],
                             [
                                 'type' => 'text',
                                 'name' => 'duration',
-                                'label' => 'Duration',
+                                'label' => '4.5 Years + Internship',
                                 'placeholder' => '4.5 Years + Internship',
                             ],
                             [
@@ -1527,179 +1527,6 @@ class NonInstituteSectionSeeder extends Seeder
         );
 
         // IQAC page Section
-        // SectionMaster::updateOrCreate(
-        //     [
-        //         'section_key' => 'iqac_page_section',
-        //     ],
-        //     [
-        //         'section_name' => 'IQAC Page Section',
-        //         'form_schema' => json_encode([
-
-        //             // ================= FUNCTIONAL UNITS SECTION =================
-        //             [
-        //                 'group' => 'functional_units',
-        //                 'fields' => [
-
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'title',
-        //                         'label' => 'Main Title',
-        //                     ],
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'highlight',
-        //                         'label' => 'Highlight Text',
-        //                     ],
-        //                     [
-        //                         'type' => 'textarea',
-        //                         'name' => 'description',
-        //                         'label' => 'Description',
-        //                     ],
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'initiative_label',
-        //                         'label' => 'Initiative Label',
-        //                     ],
-        //                 ],
-        //             ],
-
-        //             // ================= FUNCTIONAL UNITS LIST =================
-        //             [
-        //                 'group' => 'units',
-        //                 'repeatable' => true,
-        //                 'fields' => [
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'number',
-        //                         'label' => 'Unit Number',
-        //                     ],
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'title',
-        //                         'label' => 'Unit Title',
-        //                     ],
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'color',
-        //                         'label' => 'Theme Color',
-        //                     ],
-
-        //                     // Unit Points
-        //                     [
-        //                         'type' => 'repeatable',
-        //                         'name' => 'points',
-        //                         'label' => 'Unit Points',
-        //                         'fields' => [
-        //                             [
-        //                                 'type' => 'text',
-        //                                 'name' => 'text',
-        //                                 'label' => 'Point Text',
-        //                             ],
-        //                         ],
-        //                     ],
-
-        //                     // Unit Initiatives
-        //                     [
-        //                         'type' => 'repeatable',
-        //                         'name' => 'initiatives',
-        //                         'label' => 'Related Initiatives',
-        //                         'fields' => [
-        //                             [
-        //                                 'type' => 'text',
-        //                                 'name' => 'text',
-        //                                 'label' => 'Initiative Name',
-        //                             ],
-        //                         ],
-        //                     ],
-        //                 ],
-        //             ],
-
-        //             // ================= IQAC MAIN SECTION =================
-        //             [
-        //                 'group' => 'iqac_main',
-        //                 'fields' => [
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'title',
-        //                         'label' => 'IQAC Section Title',
-        //                     ],
-        //                 ],
-        //             ],
-
-        //             // ================= IQAC BUTTONS =================
-        //             [
-        //                 'group' => 'buttons',
-        //                 'repeatable' => true,
-        //                 'fields' => [
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'label',
-        //                         'label' => 'Button Label',
-        //                     ],
-        //                     [
-        //                         'type' => 'select',
-        //                         'name' => 'type',
-        //                         'label' => 'Button Type',
-        //                         'options' => [
-        //                             'route' => 'Route',
-        //                             'pdf' => 'PDF',
-        //                             'external' => 'External Link',
-        //                         ],
-        //                     ],
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'link',
-        //                         'label' => 'Button Link',
-        //                     ],
-        //                 ],
-        //             ],
-
-        //             // ================= ANNUAL REPORT SECTION =================
-        //             [
-        //                 'group' => 'annual_reports',
-        //                 'fields' => [
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'title',
-        //                         'label' => 'Annual Report Title',
-        //                     ],
-        //                 ],
-        //             ],
-
-        //             // ================= ANNUAL REPORT ITEMS =================
-        //             [
-        //                 'group' => 'reports',
-        //                 'repeatable' => true,
-        //                 'fields' => [
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'label',
-        //                         'label' => 'Report Label',
-        //                     ],
-        //                     [
-        //                         'type' => 'select',
-        //                         'name' => 'type',
-        //                         'label' => 'Report Type',
-        //                         'options' => [
-        //                             'route' => 'Route',
-        //                             'external' => 'External Link',
-        //                             'pdf' => 'PDF',
-        //                         ],
-        //                     ],
-        //                     [
-        //                         'type' => 'text',
-        //                         'name' => 'link',
-        //                         'label' => 'Report Link',
-        //                     ],
-        //                 ],
-        //             ],
-
-        //         ]),
-        //         'view_file' => 'sections.iqac_page',
-        //         'status' => 1,
-        //     ]
-        // );
-
         // --------- Functional Units Section ---------
         SectionMaster::updateOrCreate(
             ['section_key' => 'functional_units'],

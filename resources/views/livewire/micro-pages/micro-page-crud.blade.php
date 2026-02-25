@@ -266,10 +266,6 @@
             @else
                 <p class="text-muted">No micro pages found.</p>
             @endif
-
-
-
-
         </div>
     </div>
 

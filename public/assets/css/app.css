@@ -18802,3 +18802,26 @@ html[data-bs-theme=dark] .table-light {
   background-color: #ad46ff !important;
   outline: 3px solid var(--bs-border-color);
 }
+
+
+.btn-custom-blue {
+    background-color: #122e5e;
+    border-color: #122e5e;
+    color: #fff;
+}
+
+.btn-custom-blue:hover {
+    background-color: #0d2447;
+    border-color: #0d2447;
+    color: #fff;
+}
+
+.btn-outline-custom-blue {
+    border: 1px solid #122e5e;
+    color: #122e5e;
+}
+
+.btn-outline-custom-blue:hover {
+    background-color: #122e5e;
+    color: #fff;
+}

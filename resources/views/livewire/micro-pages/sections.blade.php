@@ -94,13 +94,25 @@
                     <label class="form-label">Section Type</label>
 
                     <div class="btn-group w-100">
+                        {{-- <button type="button"
+                            class="btn {{ $sectionSource === 'mp' ? 'btn-custom-blue' : 'btn-outline-custom-blue' }}"
+                            wire:click="$set('sectionSource','mp')">
+                            Micro-page Section
+                        </button> --}}
                         <button type="button"
-                            class="btn {{ $sectionSource === 'mp' ? 'btn-primary' : 'btn-outline-primary' }}"
+                            class="btn"
+                            style="background-color: {{ $sectionSource === 'mp' ? '#122e5e' : 'transparent' }};
+                                color: {{ $sectionSource === 'mp' ? '#fff' : '#122e5e' }};
+                                border: 1px solid #122e5e;"
                             wire:click="$set('sectionSource','mp')">
                             Micro-page Section
                         </button>
 
-
+                        {{-- <button type="button"
+                            class="btn {{ $sectionSource === 'sub' ? 'btn-primary' : 'btn-outline-primary' }}"
+                            wire:click="$set('sectionSource','sub')">
+                            Programs Pages
+                        </button> --}}
                     </div>
                 </div>
                 <div class="mb-3">
@@ -214,10 +226,12 @@
                                                         )
                                                     @endif
 
-                                                    <button class="btn btn-sm btn-outline-danger mt-2"
+                                                    <button type="button" class="btn btn-sm btn-danger"
                                                         wire:click="removeContentFlow('{{ $block['group'] }}', {{ $index }}, '{{ $field['name'] }}', {{ $cfIndex }})">
-                                                        Remove Block
-                                                    </button>
+                                                         ✕
+                                                    </button> 
+
+                                                     
 
                                                 </div>
                                             @endforeach
@@ -230,16 +244,16 @@
                                     @endforeach
 
                                     {{-- REMOVE SECTION --}}
-                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                    <button type="button"class="btn btn-sm btn-danger"
                                         wire:click="removeRepeatableItem('{{ $block['group'] }}', {{ $index }})">
-                                        Remove Section
+                                         ✕
                                     </button>
 
                                 </div>
                             @endforeach
 
                             {{-- ADD SECTION --}}
-                            <button type="button" class="btn btn-sm btn-outline-primary mb-4"
+                            <button type="button" class="btn btn-sm btn-outline-primary mb-5"
                                 wire:click="addRepeatableItem('{{ $block['group'] }}')">
                                 + Add {{ ucfirst(str_replace('_', ' ', $block['group'])) }}
                             </button>
@@ -251,24 +265,19 @@
                     {{-- <button class="btn btn-success mt-4 w-100" wire:click="save">
                         {{ $editId ? 'Update Micro Page' : 'Save Micro Page' }}
                     </button> --}}
-
-                    @if ($editId)
-                        <button class="btn btn-success w-100" wire:click="update">
-                            Update Section
-                        </button>
-                    @else
-                        <button class="btn btn-success w-100" wire:click="save">
-                            Save Section
-                        </button>
-                    @endif
-
+                    <div class="mt-5">
+                        @if ($editId)
+                            <button class="btn btn-success w-100" wire:click="update">
+                                Update Section
+                            </button>
+                        @else
+                            <button class="btn btn-success w-100" wire:click="save">
+                                Save Section
+                            </button>
+                        @endif
+                    </div>
                 @endif
             </div>
         </div>
     @endif
-
-
-
-
-
 </div>

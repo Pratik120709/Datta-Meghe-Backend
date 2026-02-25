@@ -1,15 +1,5 @@
 <div class="card">
     <div class="card-body">
-
-        {{-- <h4>
-            {{ $pageName }}
-            <small class="text-muted">
-                / {{ $sectionName }} / {{ $cardTitle }}
-            </small>
-        </h4>
-
-        <hr> --}}
-
         <form wire:submit.prevent="saveSubPage">
 
             <div class="card">
@@ -67,7 +57,7 @@
                     </button>
 
                     {{-- ================= PROGRAMS ================= --}}
-                    <h5 class="mt-4">Programs</h5>
+                    <h5 class="mt-4">Programs</h5> 
 
                     @foreach ($content['programs'] as $i => $program)
                         <div class="card mb-3" wire:key="program-{{ $i }}">

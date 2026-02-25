@@ -4,12 +4,17 @@ namespace App\Livewire\MicroPages;
 
 use App\Models\Page;
 use Livewire\Component;
-use App\Models\MicroPage;
+// use App\Models\MicroPage;
 use App\Models\SectionMaster;
 use App\Support\SectionMap;
 use App\Models\PageSection;
 use Illuminate\Support\Str;
+use Intervention\Image\Facades\Image;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Storage;
 use Livewire\WithFileUploads;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 
@@ -137,17 +142,91 @@ class Sections extends Component
 
 
         // manage img Uploding
-    private function handleImagesRecursively(array &$data, $folder = 'micropages')
+    // private function handleImagesRecursively(array &$data, $folder = 'micropages')
+    //     {
+    //         foreach ($data as $key => &$value) {
+
+    //             // IMAGE FILE
+    //             if ($value instanceof TemporaryUploadedFile) {
+    //                 $value = $value->store($folder, 'public');
+    //             }
+
+    //             // NESTED ARRAY (group / repeatable)
+    //             elseif (is_array($value)) {
+    //                 $this->handleImagesRecursively($value, $folder);
+    //             }
+    //         }
+    //     }
+
+     private function handleImagesRecursively(array &$data, $folder = 'micropages')
         {
+            $manager = new ImageManager(new Driver());
+
             foreach ($data as $key => &$value) {
 
-                // IMAGE FILE
                 if ($value instanceof TemporaryUploadedFile) {
-                    $value = $value->store($folder, 'public');
-                }
 
-                // NESTED ARRAY (group / repeatable)
-                elseif (is_array($value)) {
+                    $extension = strtolower($value->getClientOriginalExtension());
+                    $fileName  = Str::uuid() . '.' . $extension;
+                    $path      = $folder . '/' . $fileName;
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | EXCEL FILE
+                    |--------------------------------------------------------------------------
+                    */
+                    if (in_array($extension, ['xlsx', 'xls', 'csv'])) {
+
+                        $excelData = Excel::toArray([], $value);
+
+                        $value = [
+                            'file_name' => $value->getClientOriginalName(),
+                            'rows'      => $excelData[0] ?? []
+                        ];
+                    }
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | PDF FILE
+                    |--------------------------------------------------------------------------
+                    */
+                    elseif ($extension === 'pdf') {
+
+                        $value = $value->store($folder, 'public');
+                    }
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | IMAGE FILE
+                    |--------------------------------------------------------------------------
+                    */
+                    elseif (in_array($extension, ['jpg', 'jpeg', 'png', 'webp'])) {
+
+                        $image = $manager->read($value->getRealPath());
+
+                        $image->resize(1200, null, function ($constraint) {
+                            $constraint->aspectRatio();
+                            $constraint->upsize();
+                        });
+
+                        Storage::disk('public')->put(
+                            $path,
+                            (string) $image->encodeByExtension($extension, 70)
+                        );
+
+                        $value = $path;
+                    }
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | OTHER FILE TYPES
+                    |--------------------------------------------------------------------------
+                    */
+                    else {
+                        $value = $value->store($folder, 'public');
+                    }
+
+                } elseif (is_array($value)) {
                     $this->handleImagesRecursively($value, $folder);
                 }
             }
@@ -219,28 +298,39 @@ class Sections extends Component
      * Edit section (open drawer with data)
      */
     public function edit($id)
-{
-    $section = PageSection::findOrFail($id);
+    {
+        $section = PageSection::findOrFail($id);
 
-    $this->ps_id = $section->ps_id;
-    $this->section_key = $section->section_key;
-    $this->sort_order = $section->sort_order;
-    $this->status = $section->status;
-}
+        $this->editId = $section->ps_id;   // VERY IMPORTANT
+        $this->section_key = $section->section_key;
+        $this->content = $section->section_content;
+        $this->showForm = true;
 
-public function delete($id)
-{
-    $section = PageSection::findOrFail($id);
-    $section->delete();
+        // Load schema again
+        $sectionMaster = SectionMaster::where('section_key', $section->section_key)->first();
 
-    session()->flash('message', 'Section deleted successfully.');
+        if ($sectionMaster) {
+            $this->schema = is_array($sectionMaster->form_schema)
+                ? $sectionMaster->form_schema
+                : json_decode($sectionMaster->form_schema, true);
+        }
 
-    $this->dispatch('$refresh'); // Livewire v3
-}
+        // CKEditor re-init
+        $this->dispatch('init-ckeditors');
+    }
 
-    /**
-     * Update existing section
-     */
+    public function delete($id)
+    {
+        PageSection::where('ps_id', $id)->delete();
+
+        $this->loadPageSections(); // reload table
+
+        session()->flash('success', 'Section deleted successfully');
+    }
+
+        /**
+         * Update existing section
+         */
     public function update()
     {
         PageSection::where('ps_id', $this->editId)->update([

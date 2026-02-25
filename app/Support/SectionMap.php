@@ -12,12 +12,12 @@ class SectionMap
             'page' => [
                 'hero_section',
                 'institute_info',
-                'why_choose_us',
-                'deans_message_section',
-                'research_collaborations',
-                'holistic_learning_Section',
-                'student_gallery',
-                'institute_announcements',
+                // 'why_choose_us',
+                // 'deans_message_section',
+                // 'research_collaborations',
+                // 'holistic_learning_Section',
+                // 'student_gallery',
+                // 'institute_announcements',
             ],
 
             // NonInstituteSectionSeeder
@@ -42,7 +42,6 @@ class SectionMap
                 'AboutGrid_section',
                 'functional_units',
                 'iqac_button',
-
             ],
 
             // MicroPagesSectionSeeder

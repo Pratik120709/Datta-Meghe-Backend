@@ -76,27 +76,27 @@ class MicroPageCrud extends Component
         }
 
         public function loadSection()
-{
-    if (!$this->section_key) {
-        $this->schema = [];
-        return;
-    }
+        {
+            if (!$this->section_key) {
+                $this->schema = [];
+                return;
+            }
 
-    $schemaModel = SectionMaster::where('section_key', $this->section_key)
-        ->where('view_file', 'like', 'micro-pages.%')
-        ->first();
+            $schemaModel = SectionMaster::where('section_key', $this->section_key)
+                ->where('view_file', 'like', 'micro-pages.%')
+                ->first();
 
-    if (!$schemaModel) {
-        $this->schema = [];
-        return;
-    }
+            if (!$schemaModel) {
+                $this->schema = [];
+                return;
+            }
 
-    $this->schema = is_array($schemaModel->form_schema)
-        ? $schemaModel->form_schema
-        : json_decode($schemaModel->form_schema, true);
+            $this->schema = is_array($schemaModel->form_schema)
+                ? $schemaModel->form_schema
+                : json_decode($schemaModel->form_schema, true);
 
-    $this->showForm = true;
-}
+            $this->showForm = true;
+        }
 
 
         
@@ -199,79 +199,79 @@ class MicroPageCrud extends Component
 //         }
 //     }
 // }
-private function handleImagesRecursively(array &$data, $folder = 'micropages')
-{
-    $manager = new ImageManager(new Driver());
+        private function handleImagesRecursively(array &$data, $folder = 'micropages')
+        {
+            $manager = new ImageManager(new Driver());
 
-    foreach ($data as $key => &$value) {
+            foreach ($data as $key => &$value) {
 
-        if ($value instanceof TemporaryUploadedFile) {
+                if ($value instanceof TemporaryUploadedFile) {
 
-            $extension = strtolower($value->getClientOriginalExtension());
-            $fileName  = Str::uuid() . '.' . $extension;
-            $path      = $folder . '/' . $fileName;
+                    $extension = strtolower($value->getClientOriginalExtension());
+                    $fileName  = Str::uuid() . '.' . $extension;
+                    $path      = $folder . '/' . $fileName;
 
-            /*
-            |--------------------------------------------------------------------------
-            | EXCEL FILE
-            |--------------------------------------------------------------------------
-            */
-            if (in_array($extension, ['xlsx', 'xls', 'csv'])) {
+                    /*
+                    |--------------------------------------------------------------------------
+                    | EXCEL FILE
+                    |--------------------------------------------------------------------------
+                    */
+                    if (in_array($extension, ['xlsx', 'xls', 'csv'])) {
 
-                $excelData = Excel::toArray([], $value);
+                        $excelData = Excel::toArray([], $value);
 
-                $value = [
-                    'file_name' => $value->getClientOriginalName(),
-                    'rows'      => $excelData[0] ?? []
-                ];
+                        $value = [
+                            'file_name' => $value->getClientOriginalName(),
+                            'rows'      => $excelData[0] ?? []
+                        ];
+                    }
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | PDF FILE
+                    |--------------------------------------------------------------------------
+                    */
+                    elseif ($extension === 'pdf') {
+
+                        $value = $value->store($folder, 'public');
+                    }
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | IMAGE FILE
+                    |--------------------------------------------------------------------------
+                    */
+                    elseif (in_array($extension, ['jpg', 'jpeg', 'png', 'webp'])) {
+
+                        $image = $manager->read($value->getRealPath());
+
+                        $image->resize(1200, null, function ($constraint) {
+                            $constraint->aspectRatio();
+                            $constraint->upsize();
+                        });
+
+                        Storage::disk('public')->put(
+                            $path,
+                            (string) $image->encodeByExtension($extension, 70)
+                        );
+
+                        $value = $path;
+                    }
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | OTHER FILE TYPES
+                    |--------------------------------------------------------------------------
+                    */
+                    else {
+                        $value = $value->store($folder, 'public');
+                    }
+
+                } elseif (is_array($value)) {
+                    $this->handleImagesRecursively($value, $folder);
+                }
             }
-
-            /*
-            |--------------------------------------------------------------------------
-            | PDF FILE
-            |--------------------------------------------------------------------------
-            */
-            elseif ($extension === 'pdf') {
-
-                $value = $value->store($folder, 'public');
-            }
-
-            /*
-            |--------------------------------------------------------------------------
-            | IMAGE FILE
-            |--------------------------------------------------------------------------
-            */
-            elseif (in_array($extension, ['jpg', 'jpeg', 'png', 'webp'])) {
-
-                $image = $manager->read($value->getRealPath());
-
-                $image->resize(1200, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                    $constraint->upsize();
-                });
-
-                Storage::disk('public')->put(
-                    $path,
-                    (string) $image->encodeByExtension($extension, 70)
-                );
-
-                $value = $path;
-            }
-
-            /*
-            |--------------------------------------------------------------------------
-            | OTHER FILE TYPES
-            |--------------------------------------------------------------------------
-            */
-            else {
-                $value = $value->store($folder, 'public');
-            }
-
-        } elseif (is_array($value)) {
-            $this->handleImagesRecursively($value, $folder);
         }
-    }
-}
 
 
         public function save()

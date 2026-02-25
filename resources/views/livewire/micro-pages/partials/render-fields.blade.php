@@ -98,40 +98,7 @@
         </div>
     @endif
 
-    {{-- @if ($field['type'] === 'textarea')
-        @php
-            $editorId = 'ck_' . uniqid();
-        @endphp --}}
-        {{-- @php
-        <div wire:ignore x-data x-init="let quill = new Quill('#{{ $editorId }}', {
-            theme: 'snow',
-            placeholder: 'Type here...',
-            modules: {
-                toolbar: [
-                    [{ header: [1, 2, 3, false] }],
-                    ['bold', 'italic', 'underline', 'strike'],
-                    [{ color: [] }, { background: [] }],
-                    [{ list: 'ordered' }, { list: 'bullet' }],
-                    [{ align: [] }],
-                    ['link', 'image'],
-                    ['clean']
-                ]
-            }
-        });
-        
-        quill.on('text-change', function() {
-            $wire.set(
-                'content.{{ $model }}.{{ $field['name'] }}',
-                quill.root.innerHTML
-            );
-        });">
-            <div id="{{ $editorId }}" style="height: 250px;">
-                {!! data_get($content, $model . '.' . $field['name']) !!}
-            </div>
-        </div> --}}
-    {{-- @endif --}}
-
-
+   
     {{-- ================= IMAGE ================= --}}
     @if ($field['type'] === 'image')
         {{-- <input type="file" class="form-control mb-2"
