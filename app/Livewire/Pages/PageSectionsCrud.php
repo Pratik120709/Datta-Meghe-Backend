@@ -53,6 +53,7 @@ class PageSectionsCrud extends Component
         $this->page_type = $this->page->page_type;
     }
 
+    // tab waise section showing
     public function getSectionsProperty()
     {
         $keys = SectionMap::forSource($this->sectionSource);
@@ -62,6 +63,7 @@ class PageSectionsCrud extends Component
             ->get();
     }
 
+    // JSON filds load function
     public function loadSection()
     {
         if (! $this->section_key) {
@@ -81,15 +83,34 @@ class PageSectionsCrud extends Component
         }
     }
 
+    
+    // repeat box nad filds function
     public function addRepeatableItem($group)
     {
-        if (! isset($this->content[$group])) {
-            $this->content[$group] = [];
+        $items = data_get($this->content, $group);
+
+        if (!is_array($items)) {
+            data_set($this->content, $group, [[]]);
+            return;
         }
 
-        $this->content[$group][] = [];
+        $items[] = [];
+        data_set($this->content, $group, $items);
     }
 
+    public function removeRepeatableItem($group, $index)
+    {
+        $items = data_get($this->content, $group);
+
+        if (!is_array($items)) {
+            return;
+        }
+
+        unset($items[$index]);
+        data_set($this->content, $group, array_values($items));
+    }
+
+    // pdf handal institute annousment and MD
     public function addPopupPdf($cardIndex)
     {
         $this->content['cards'][$cardIndex]['popup_pdfs'][] = [
@@ -117,37 +138,73 @@ class PageSectionsCrud extends Component
         return $baseFolder . '/' . date('Y') . '/' . date('m');
     }
 
-    private function handleImagesRecursively(&$data, string $baseFolder)
-    {
-        if (!is_array($data)) {
-            return;
-        }
+    // private function handleImagesRecursively(&$data, string $baseFolder)
+    // {
+    //     if (!is_array($data)) {
+    //         return;
+    //     }
 
+    //     foreach ($data as $key => &$value) {
+
+    //         if ($value instanceof TemporaryUploadedFile) {
+
+    //             if (
+    //                 isset($this->oldContent[$key]) &&
+    //                 is_string($this->oldContent[$key]) &&
+    //                 Storage::disk('public')->exists($this->oldContent[$key])
+    //             ) {
+    //                 Storage::disk('public')->delete($this->oldContent[$key]);
+    //             }
+
+    //             $uploadFolder = $this->wpFolder($baseFolder);
+    //             $fileName     = $this->wpFileName($value);
+
+    //             $value = $value->storeAs($uploadFolder, $fileName, 'public');
+    //         }
+
+    //         elseif (is_array($value)) {
+    //             $old = $this->oldContent[$key] ?? [];
+    //             $this->handleImagesRecursivelyNested(
+    //                 $value,
+    //                 $old,
+    //                 $baseFolder.'/'.$key
+    //             );
+    //         }
+    //     }
+    // }
+
+    
+
+    private function handleImagesRecursively(&$data, $sectionKey, $path = '')
+    {
         foreach ($data as $key => &$value) {
 
+            // 🔹 If uploaded file
             if ($value instanceof TemporaryUploadedFile) {
 
-                if (
-                    isset($this->oldContent[$key]) &&
-                    is_string($this->oldContent[$key]) &&
-                    Storage::disk('public')->exists($this->oldContent[$key])
-                ) {
-                    Storage::disk('public')->delete($this->oldContent[$key]);
+                // Unique folder per depth
+                $folder = $sectionKey;
+
+                if (!empty($path)) {
+                    $folder .= '/' . $path;
                 }
 
-                $uploadFolder = $this->wpFolder($baseFolder);
-                $fileName     = $this->wpFileName($value);
+                $folder .= '/' . date('Y') . '/' . date('m');
 
-                $value = $value->storeAs($uploadFolder, $fileName, 'public');
+                $folder = trim($folder, '/');
+
+                // Store with unique filename
+                $storedPath = $value->store($folder, 'public');
+
+                $value = $storedPath;
             }
 
+            // 🔹 If nested array → go deeper
             elseif (is_array($value)) {
-                $old = $this->oldContent[$key] ?? [];
-                $this->handleImagesRecursivelyNested(
-                    $value,
-                    $old,
-                    $baseFolder.'/'.$key
-                );
+
+                $newPath = $path ? $path . '/' . $key : $key;
+
+                $this->handleImagesRecursively($value, $sectionKey, $newPath);
             }
         }
     }
@@ -195,6 +252,7 @@ class PageSectionsCrud extends Component
     }
 
 
+    // Nested Item function
     public function addNestedItem($group, $index, $field)
     {
         $this->content[$group][$index][$field][] = [];
@@ -208,65 +266,7 @@ class PageSectionsCrud extends Component
         );
     }
 
-    // public function saveSection()
-    // {
-    //     foreach ($this->content as $key => $value) {
-
-    //         // REPEATER (slides)
-    //         if ($key === 'slides' && is_array($value)) {
-
-    //             foreach ($value as $index => $slide) {
-    //                 if (
-    //                     isset($slide['img']) &&
-    //                     $slide['img'] instanceof TemporaryUploadedFile
-    //                 ) {
-    //                     $this->content['slides'][$index]['img'] =
-    //                         $slide['img']->store('home/slides', 'public');
-    //                 }
-    //             }
-    //         }
-
-    //         // NORMAL IMAGE FIELD
-    //         if ($value instanceof TemporaryUploadedFile) {
-    //             $this->content[$key] =
-    //                 $value->store('sections/images', 'public');
-    //         }
-    //     }
-
-    //     if ($this->editingSectionId) {
-    //         //  update
-    //         $this->oldContent = $this->content;
-    //         // $this->handleImagesRecursively($this->content);
-    //         $this->handleImagesRecursively($this->content, $this->section_key);
-    //         PageSection::where('ps_id', $this->editingSectionId)->update([
-    //             'section_content' => $this->content,
-    //         ]);
-
-    //         session()->flash('success', 'Section updated successfully');
-    //     } else {
-    //         // create
-    //         $maxOrder = PageSection::where('page_id', $this->page_id)->max('sort_order');
-    //         $sortOrder = $maxOrder ? $maxOrder + 1 : 1;
-    //         $folder = $this->section_key;
-
-    //         $this->handleImagesRecursively($this->content, $folder);
-    //         PageSection::create([
-    //             'page_id' => $this->page_id,
-    //             'section_key' => $this->section_key,
-    //             'section_content' => $this->content,
-    //             'sort_order' => $sortOrder,
-    //             'status' => 1,
-    //         ]);
-
-    //         session()->flash('success', 'Section added successfully');
-    //     }
-
-    //     // Reset form after save
-    //     $this->resetForm();
-
-    //     // Refresh list (event based)
-    //     $this->dispatch('refreshSectionsList');
-    // }
+    
 
     public function saveSection()
     {
@@ -304,6 +304,7 @@ class PageSectionsCrud extends Component
         $this->resetForm();
         $this->dispatch('refreshSectionsList');
     }
+    
     public function removeImage($group, $field)
     {
         if (!isset($this->content[$group][$field])) {
@@ -328,6 +329,7 @@ class PageSectionsCrud extends Component
         $this->imageInputKey++;
     }
 
+    // right side form open function
     public function resetForm()
     {
         $this->section_key = null;
@@ -349,12 +351,8 @@ class PageSectionsCrud extends Component
         $this->showForm = false;
     }
 
-    // #[On('refreshSectionsList')]
-    // public function reload()
-    // {
-    //     $this->loadPageSections();
-    // }
 
+    // home page Programs section select programs page id function
     public function getSelectOptions($source)
     {
         if ($source === 'subpages') {
@@ -367,6 +365,7 @@ class PageSectionsCrud extends Component
         return [];
     }
 
+    // edit content 
     #[On('editSectionRequested')]
     public function loadSectionForEdit($sectionId)
     {
@@ -390,15 +389,7 @@ class PageSectionsCrud extends Component
         $this->dispatch('reinit-tinymce');
     }
 
-    public function removeRepeatableItem($group, $index)
-    {
-        if (isset($this->content[$group][$index])) {
-            unset($this->content[$group][$index]);
-
-            // Re-index array
-            $this->content[$group] = array_values($this->content[$group]);
-        }
-    }
+    
 
     
 

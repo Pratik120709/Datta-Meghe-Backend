@@ -79,11 +79,11 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
         
     Route::get('/super-admin/menus', MenusCrud::class)->name('super.menus');
 
-    // Route::get('/super-admin/independet-micro-pages', IndependentMicroPages::class)->name('super.independent-pages');
+    Route::get('/super-admin/independet-micro-pages', IndependentMicroPages::class)->name('super.independent-pages');
     Route::get(
     '/super-admin/page-sections/{pageSection}/independent-micro-pages',
     IndependentMicroPages::class
-)->name('super.independent.micro.page');
+    )->name('super.independent.micro.page');
 
 
     Route::get('/super-admin/page/{page}/independent-page-section',Sections::class)->name('super.independent.sections');
@@ -104,10 +104,10 @@ Route::middleware(['auth', 'active', 'role:super_admin'])->group(function () {
      
 
 
-Route::get(
-    '/super-admin/page-sections/{pageSection}/independent-micro-pages',
-    IndependentMicroPages::class
-)->name('super.independent.micro.page');
+// Route::get(
+//     '/super-admin/page-sections/{pageSection}/independent-micro-pages',
+//     IndependentMicroPages::class
+// )->name('super.independent.micro.page');
 
 
 

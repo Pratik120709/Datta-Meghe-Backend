@@ -1001,10 +1001,85 @@ class NonInstituteSectionSeeder extends Seeder
         );
 
         // --------- Filterable Gallery Section ---------
+        // SectionMaster::updateOrCreate(
+        //     ['section_key' => 'filterable_gallery_section'],
+        //     [
+        //         'section_name' => 'Filterable Gallery Section',
+        //         'form_schema' => json_encode([
+
+        //             // ================= BASIC =================
+        //             [
+        //                 'group' => 'basic',
+        //                 'fields' => [
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'title',
+        //                         'label' => 'Section Title',
+        //                     ],
+        //                 ],
+        //             ],
+
+        //             // ================= TABS ORDER =================
+        //             [
+        //                 'group' => 'tabs_order',
+        //                 'repeatable' => true,
+        //                 'fields' => [
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'tab_key',
+        //                         'label' => 'Tab Key (campus / research / university)',
+        //                     ],
+        //                 ],
+        //             ],
+
+        //             // ================= TABS LABELS =================
+        //             [
+        //                 'group' => 'tabs_labels',
+        //                 'repeatable' => true,
+        //                 'fields' => [
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'tab_key',
+        //                         'label' => 'Tab Key',
+        //                     ],
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'tab_label',
+        //                         'label' => 'Tab Label',
+        //                     ],
+        //                 ],
+        //             ],
+
+        //             // ================= TAB IMAGES =================
+        //             [
+        //                 'group' => 'images',
+        //                 'repeatable' => true,
+        //                 'fields' => [
+        //                     [
+        //                         'type' => 'text',
+        //                         'name' => 'tab_key',
+        //                         'label' => 'Tab Key (campus / research / university)',
+        //                     ],
+        //                     [
+        //                         'type' => 'image',
+        //                         'name' => 'images',
+        //                         'label' => 'Gallery Images',
+        //                         'multiple' => true,
+        //                     ],
+        //                 ],
+        //             ],
+
+        //         ]),
+        //         'view_file' => 'sections.about-gallery',
+        //         'status' => 1,
+        //     ]
+        // );
+
+        // --------- About Gallery Section ---------
         SectionMaster::updateOrCreate(
-            ['section_key' => 'filterable_gallery_section'],
+            ['section_key' => 'about_Gallery_section'],
             [
-                'section_name' => 'Filterable Gallery Section',
+                'section_name' => 'About Gallery Section',
                 'form_schema' => json_encode([
 
                     // ================= BASIC =================
@@ -1019,52 +1094,35 @@ class NonInstituteSectionSeeder extends Seeder
                         ],
                     ],
 
-                    // ================= TABS ORDER =================
+                    // ================= TABS =================
                     [
-                        'group' => 'tabs_order',
+                        'group' => 'tabs',
                         'repeatable' => true,
                         'fields' => [
                             [
                                 'type' => 'text',
                                 'name' => 'tab_key',
-                                'label' => 'Tab Key (campus / research / university)',
-                            ],
-                        ],
-                    ],
-
-                    // ================= TABS LABELS =================
-                    [
-                        'group' => 'tabs_labels',
-                        'repeatable' => true,
-                        'fields' => [
-                            [
-                                'type' => 'text',
-                                'name' => 'tab_key',
-                                'label' => 'Tab Key',
+                                'label' => 'Tab Key (example: campus)',
                             ],
                             [
                                 'type' => 'text',
                                 'name' => 'tab_label',
-                                'label' => 'Tab Label',
+                                'label' => 'Tab Label (example: Campus Life)',
                             ],
-                        ],
-                    ],
 
-                    // ================= TAB IMAGES =================
-                    [
-                        'group' => 'images',
-                        'repeatable' => true,
-                        'fields' => [
+                            // Images for this Tab
                             [
-                                'type' => 'text',
-                                'name' => 'tab_key',
-                                'label' => 'Tab Key (campus / research / university)',
-                            ],
-                            [
-                                'type' => 'image',
+                                'type' => 'group',
                                 'name' => 'images',
-                                'label' => 'Gallery Images',
-                                'multiple' => true,
+                                'label' => 'Tab Images',
+                                'repeatable' => true,
+                                'fields' => [
+                                    [
+                                        'type' => 'image',
+                                        'name' => 'image',
+                                        'label' => 'Gallery Image',
+                                    ],
+                                ],
                             ],
                         ],
                     ],
