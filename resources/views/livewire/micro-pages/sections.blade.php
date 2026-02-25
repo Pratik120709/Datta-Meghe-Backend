@@ -1,15 +1,73 @@
-<div>
+<div class="card mt-3">
 
     {{-- ================= ACTION BUTTONS ================= --}}
-    <button wire:click="openForm" class="btn btn-primary mb-3">
-        Add Section
-    </button>
-    {{-- SUCCESS --}}
-    @if (session()->has('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Pages</h5>
+
+        <button class="btn btn-warning rounded-pill" wire:click="openForm">
+            + Add Section
+        </button>
+    </div>
+
+    <div class="card-body">
+        {{-- SUCCESS --}}
+        @if (session()->has('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+        {{-- TABLE --}}
+        <h4 class="mt-3">Page Sections</h4>
+
+        @if ($pageSections && $pageSections->count())
+            <table class="table table-bordered align-middle table-hover table-striped">
+                <thead class="table-warning">
+                    <tr>
+                        <th>#</th>
+                        <th>Section Key</th>
+                        <th>Order</th>
+                        <th>Status</th>
+                        <th width="200">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($pageSections as $index => $section)
+                        <tr>
+                            <td>{{ $index + 1 }}</td>
+                            <td>{{ $section->section_key }}</td>
+                            <td>{{ $section->sort_order }}</td>
+                            <td>
+                                @if ($section->status)
+                                    <span class="badge bg-success">Active</span>
+                                @else
+                                    <span class="badge bg-secondary">Inactive</span>
+                                @endif
+                            </td>
+                            <td>
+                                <button wire:click="edit({{ $section->ps_id }})"
+                                    class="btn btn-icon btn-sm border shadow-sm me-1" data-bs-toggle="tooltip"
+                                    title="Edit">
+                                    <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
+                                </button>
+
+
+                                <button wire:click="delete({{ $section->ps_id }})"
+                                    onclick="return confirm('Delete this section?')"
+                                    class="btn btn-icon btn-sm border shadow-sm" data-bs-toggle="tooltip"
+                                    title="Delete">
+                                    <i class="mdi mdi-delete fs-14 text-danger"></i>
+
+                                </button>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        @else
+            <p class="text-muted">No sections added yet.</p>
+        @endif
+
+    </div>
 
     {{-- ================= DRAWER ================= --}}
     @if ($showForm)
@@ -24,7 +82,7 @@
         <div class="position-fixed top-0 end-0 bg-white shadow" style="width:800px; height:100vh; z-index:1050">
 
             {{-- HEADER --}}
-           <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+            <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
                 <h5 class="mb-0">Add Section</h5>
                 <button class="btn-close" wire:click="closeForm"></button>
             </div>
@@ -32,7 +90,7 @@
 
                 {{-- body --}}
                 <div class="mb-3">
-                
+
                     <label class="form-label">Section Type</label>
 
                     <div class="btn-group w-100">
@@ -42,11 +100,7 @@
                             Micro-page Section
                         </button>
 
-                        <button type="button"
-                            class="btn {{ $sectionSource === 'sub' ? 'btn-primary' : 'btn-outline-primary' }}"
-                            wire:click="$set('sectionSource','sub')">
-                            Programs Pages
-                        </button>
+
                     </div>
                 </div>
                 <div class="mb-3">
@@ -63,7 +117,7 @@
                     </select>
                 </div>
 
- 
+
 
 
                 {{-- CONTENT FLOW --}}
@@ -212,99 +266,6 @@
             </div>
         </div>
     @endif
-
-
-
-    <div>
-
-
-        {{-- TABLE --}}
-        <h4 class="mt-3">Page Sections</h4>
-
-        @if ($pageSections && $pageSections->count())
-            <table class="table table-bordered table-striped">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Section Key</th>
-                        <th>Order</th>
-                        <th>Status</th>
-                        <th width="200">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($pageSections as $index => $section)
-                        <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $section->section_key }}</td>
-                            <td>{{ $section->sort_order }}</td>
-                            <td>
-                                @if ($section->status)
-                                    <span class="badge bg-success">Active</span>
-                                @else
-                                    <span class="badge bg-secondary">Inactive</span>
-                                @endif
-                            </td>
-                            <td>
-                                 <button wire:click="edit({{ $section->ps_id }})"
-                                    class="btn btn-icon btn-sm border shadow-sm me-1" data-bs-toggle="tooltip"
-                                    title="Edit">
-                                    <i class="mdi mdi-pencil-outline fs-14 text-primary"></i>
-                                </button>
-
-
-                                <button wire:click="delete({{ $section->ps_id }})" onclick="return confirm('Delete this section?')"
-                                     class="btn btn-icon btn-sm border shadow-sm" data-bs-toggle="tooltip" title="Delete">
-                                                                <i class="mdi mdi-delete fs-14 text-danger"></i>
-                                                            
-                                </button>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @else
-            <p class="text-muted">No sections added yet.</p>
-        @endif
-
-    </div>
-
-    <!-- CKEditor CDN -->
-
-
-
-    {{-- <script>
-        function initCKEditors() {
-
-            if (typeof CKEDITOR === 'undefined') return;
-
-            document.querySelectorAll('textarea.ck-editor').forEach(el => {
-
-                if (CKEDITOR.instances[el.id]) return;
-
-                const editor = CKEDITOR.replace(el.id);
-
-                editor.on('change', function() {
-                    Livewire.find(
-                        el.closest('[wire\\:id]').getAttribute('wire:id')
-                    ).set(el.dataset.model, editor.getData());
-                });
-            });
-        }
-
-        // ✅ Livewire v3 browser event (IMPORTANT)
-        window.addEventListener('init-ckeditors', () => {
-            setTimeout(initCKEditors, 500);
-        });
-
-        // repeatable add/remove
-        Livewire.hook('message.processed', () => {
-            initCKEditors();
-        });
-    </script> --}}
-
-
-
 
 
 

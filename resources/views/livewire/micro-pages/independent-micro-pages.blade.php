@@ -84,7 +84,7 @@
                     <select class="form-control" wire:model.defer="page_type">
                         <option value="">Select</option>
                         {{-- <option value="Subpages">Subpages</option> --}}
-                        <option value="Independent Micro-Pages">Independent Micro Pages</option>
+                        <option value="independent_pages">Independent Micro Pages</option>
                     </select>
                 </div>
 

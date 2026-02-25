@@ -1084,6 +1084,17 @@ class NonInstituteSectionSeeder extends Seeder
 
                     // ================= BASIC =================
                     [
+                        "group" => "layout",
+                        "fields" => [
+                            [
+                                "type" => "select",
+                                "name" => "layout_type",
+                                "label" => "Select Gallery Layout",
+                                "options" => ["Tab", "Compus"]
+                            ]
+                        ]
+                    ],
+                    [
                         'group' => 'basic',
                         'fields' => [
                             [

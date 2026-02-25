@@ -65,28 +65,6 @@ class Sections extends Component
             ->whereIn('section_key', $keys)
             ->get();
     }
-    
-    // public function loadSection()
-    //     {
-    //         $section = SectionMaster::where('section_key', $this->section_key)
-    //             ->where('view_file', 'like', 'micro-pages.%')
-    //             ->first();
-
-    //         if ($section) {
-    //             $this->schema = json_decode($section->form_schema, true);
-    //             $this->content = []; // reset when section changes
-    //         }
-    //        $schemaModel = SectionMaster::where('section_key', $section->section_key)->first();
-    //         if ($schemaModel) {
-
-    //             $this->schema = is_array($schemaModel->form_schema)
-    //                 ? $schemaModel->form_schema
-    //                 : json_decode($schemaModel->form_schema, true);
-    //         } else {
-    //             $this->schema = [];
-    //         }
-    //          $this->showForm = true;
-    //     }
 
     public function loadSection()
     {
@@ -241,16 +219,24 @@ class Sections extends Component
      * Edit section (open drawer with data)
      */
     public function edit($id)
-    {
-        $section = PageSection::where('page_id', $this->page->id)
-            ->where('ps_id', $id)
-            ->firstOrFail();
+{
+    $section = PageSection::findOrFail($id);
 
-        $this->editId = $section->ps_id;
-        $this->section_key = $section->section_key;
-        $this->content = $section->section_content;
-        $this->showForm = true;
-    }
+    $this->ps_id = $section->ps_id;
+    $this->section_key = $section->section_key;
+    $this->sort_order = $section->sort_order;
+    $this->status = $section->status;
+}
+
+public function delete($id)
+{
+    $section = PageSection::findOrFail($id);
+    $section->delete();
+
+    session()->flash('message', 'Section deleted successfully.');
+
+    $this->dispatch('$refresh'); // Livewire v3
+}
 
     /**
      * Update existing section
@@ -275,11 +261,11 @@ class Sections extends Component
     /** 
      * Delete section
      */
-    public function delete($id)
-    {
-        PageSection::where('ps_id', $id)->delete();
-        $this->loadPageSections();
-    }
+    // public function delete($id)
+    // {
+    //     PageSection::where('ps_id', $id)->delete();
+    //     $this->loadPageSections();
+    // }
 
     /**
      * Reset form fields
@@ -313,11 +299,6 @@ class Sections extends Component
     public function render()
     {
        return view('livewire.micro-pages.sections'
-    //    , [
-    //             'microSections' => SectionMaster::where('view_file', 'like', 'micro-pages.%')
-    //                 ->where('status', 1)
-    //                 ->get(),
-    //         ]
             )->layout('components.layouts.app');
     }
 }
