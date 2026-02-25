@@ -33,7 +33,7 @@ class SectionMap
                 'About_Excellence_Section',
                 'about_VisionMission_Section',
                 'about_SDGSection',
-                'about_Gallery_section',
+                'filterable_gallery_section',
                 'about_OneHealth_section',
                 'about_CoreValues_section',
                 'research_highlights',

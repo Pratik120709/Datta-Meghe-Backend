@@ -122,7 +122,7 @@ class NonInstituteSectionSeeder extends Seeder
             ['section_key' => 'outcome_section'],
             [
                 'section_name' => 'Outcome Based Education Section',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
 
                     // ================= SLIDER =================
                     [
@@ -152,25 +152,25 @@ class NonInstituteSectionSeeder extends Seeder
 
                             // -------- ICON SLIDE TEXT --------
                             [
-                                "type" => "color",
-                                "name" => "bg_color",
-                                "label" => "Card Background Color"
+                                'type' => 'color',
+                                'name' => 'bg_color',
+                                'label' => 'Card Background Color',
                             ],
 
                             // -------- ICONS (NESTED) --------
                             [
-                                'type'      => 'group',
-                                'name'      => 'icons',
-                                'label'     => 'Icons',
-                                'repeatable'=> true,
-                                'fields'    => [
+                                'type' => 'group',
+                                'name' => 'icons',
+                                'label' => 'Icons',
+                                'repeatable' => true,
+                                'fields' => [
                                     [
                                         'type' => 'image',
-                                'name' => 'image',
-                                        'label'=> 'Icon Image',
-                                    ]
-                                ]
-                            ]
+                                        'name' => 'image',
+                                        'label' => 'Icon Image',
+                                    ],
+                                ],
+                            ],
                         ],
                     ],
 
@@ -194,7 +194,7 @@ class NonInstituteSectionSeeder extends Seeder
 
                 ]),
                 'view_file' => 'sections.outcome-section',
-                'status'    => 1,
+                'status' => 1,
             ]
         );
 
@@ -203,82 +203,82 @@ class NonInstituteSectionSeeder extends Seeder
             ['section_key' => 'international_footprint'],
             [
                 'section_name' => 'International Footprint Section',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
                     [
-                        "group" => "tabs",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'tabs',
+                        'repeatable' => true,
+                        'fields' => [
 
                             [
-                                "type"  => "text",
-                                "name"  => "id",
-                                "label" => "Tab ID (tab1, tab2)"
+                                'type' => 'text',
+                                'name' => 'id',
+                                'label' => 'Tab ID (tab1, tab2)',
                             ],
 
                             [
-                                "type"  => "text",
-                                "name"  => "title",
-                                "label" => "Tab Title"
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Tab Title',
                             ],
 
                             [
-                                "type"     => "image",
-                                "name"     => "image",
-                                "label"    => "Tab Image",
-                                "optional" => true
+                                'type' => 'image',
+                                'name' => 'image',
+                                'label' => 'Tab Image',
+                                'optional' => true,
                             ],
                             [
-                                "type" => "color",
-                                "name" => "bg_color",
-                                "label" => "Card Background Color"
+                                'type' => 'color',
+                                'name' => 'bg_color',
+                                'label' => 'Card Background Color',
                             ],
 
                             // ✅ POINTS (NESTED)
                             [
-                                "type"      => "group",
-                                "name"      => "points",
-                                "label"     => "Points",
-                                "repeatable"=> true,
-                                "fields"    => [
+                                'type' => 'group',
+                                'name' => 'points',
+                                'label' => 'Points',
+                                'repeatable' => true,
+                                'fields' => [
                                     [
-                                        "type"  => "textarea",
-                                        "name"  => "text",
-                                        "label" => "Point Text"
-                                    ]
-                                ]
+                                        'type' => 'textarea',
+                                        'name' => 'text',
+                                        'label' => 'Point Text',
+                                    ],
+                                ],
                             ],
 
                             [
-                                "type"     => "textarea",
-                                "name"     => "description",
-                                "label"    => "Tab Description",
-                                "optional" => true
+                                'type' => 'textarea',
+                                'name' => 'description',
+                                'label' => 'Tab Description',
+                                'optional' => true,
                             ],
 
                             // ✅ LOGOS (NESTED)
                             [
-                                "type"      => "group",
-                                "name"      => "logos",
-                                "label"     => "Logos",
-                                "repeatable"=> true,
-                                "fields"    => [
+                                'type' => 'group',
+                                'name' => 'logos',
+                                'label' => 'Logos',
+                                'repeatable' => true,
+                                'fields' => [
                                     [
-                                        "type"  => "image",
-                                        "name"  => "logo",
-                                        "label" => "Logo Image"
-                                    ]
-                                ]
-                            ]
-                        ]
-                    ]
+                                        'type' => 'image',
+                                        'name' => 'logo',
+                                        'label' => 'Logo Image',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ]),
                 'view_file' => 'sections.international-footprint',
-                'status'    => 1
+                'status' => 1,
             ]
         );
 
-          // Research & Innovation
-         SectionMaster::updateOrCreate(
+        // Research & Innovation
+        SectionMaster::updateOrCreate(
             ['section_key' => 'research_innovation'],
             [
                 'section_name' => 'Research & Innovation Section',
@@ -286,31 +286,31 @@ class NonInstituteSectionSeeder extends Seeder
 
                     // ================= HEADER =================
                     [
-                        "group" => "header",
-                        "repeatable" => false,
-                        "fields" => [
+                        'group' => 'header',
+                        'repeatable' => false,
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "heading",
-                                "label" => "Section Heading"
+                                'type' => 'text',
+                                'name' => 'heading',
+                                'label' => 'Section Heading',
                             ],
                             [
-                                "type"  => "image",
-                                "name"  => "image",
-                                "label" => "Section Image"
-                            ]
-                        ]
+                                'type' => 'image',
+                                'name' => 'image',
+                                'label' => 'Section Image',
+                            ],
+                        ],
                     ],
 
                     // ================= STATS =================
                     [
-                        "group" => "stats",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'stats',
+                        'repeatable' => true,
+                        'fields' => [
                             [
-                                "type"  => "image",
-                                "name"  => "icon",
-                                "label" => "Stat Icon"
+                                'type' => 'image',
+                                'name' => 'icon',
+                                'label' => 'Stat Icon',
                             ],
                             // [
                             //     "type"  => "text",
@@ -318,118 +318,118 @@ class NonInstituteSectionSeeder extends Seeder
                             //     "label" => "Icon Alt Text"
                             // ],
                             [
-                                "type"  => "text",
-                                "name"  => "value",
-                                "label" => "Stat Value (e.g. 17500+)"
+                                'type' => 'text',
+                                'name' => 'value',
+                                'label' => 'Stat Value (e.g. 17500+)',
                             ],
                             [
-                                "type"  => "text",
-                                "name"  => "label",
-                                "label" => "Stat Label"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'label',
+                                'label' => 'Stat Label',
+                            ],
+                        ],
                     ],
 
                     // ================= BUTTON =================
                     [
-                        "group" => "button",
-                        "repeatable" => false,
-                        "fields" => [
+                        'group' => 'button',
+                        'repeatable' => false,
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "label",
-                                "label" => "Button Label"
+                                'type' => 'text',
+                                'name' => 'label',
+                                'label' => 'Button Label',
                             ],
                             [
-                                "type"  => "text",
-                                "name"  => "link",
-                                "label" => "Button Link URL"
-                            ]
-                        ]
-                    ]
+                                'type' => 'text',
+                                'name' => 'link',
+                                'label' => 'Button Link URL',
+                            ],
+                        ],
+                    ],
                 ]),
 
                 'view_file' => 'sections.research-innovation',
-                'status'    => 1
+                'status' => 1,
             ]
         );
-        
+
         // home_testimonial_section
         SectionMaster::updateOrCreate(
             ['section_key' => 'home_testimonial_section'],
             [
                 'section_name' => 'Home Testimonial Section',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
 
                     // ================= HEADER =================
                     [
-                        "group" => "header",
-                        "repeatable" => false,
-                        "fields" => [
+                        'group' => 'header',
+                        'repeatable' => false,
+                        'fields' => [
                             [
-                                "type"  => "text",
-                                "name"  => "title",
-                                "label" => "Section Title (Example: TESTIMONIALS)"
-                            ]
-                        ]
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Section Title (Example: TESTIMONIALS)',
+                            ],
+                        ],
                     ],
 
                     // ================= TABS =================
                     [
-                        "group" => "tabs",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'tabs',
+                        'repeatable' => true,
+                        'fields' => [
 
                             [
-                                "type"  => "text",
-                                "name"  => "tab_name",
-                                "label" => "Tab Name (Example: Students, Parents, Alumni)"
+                                'type' => 'text',
+                                'name' => 'tab_name',
+                                'label' => 'Tab Name (Example: Students, Parents, Alumni)',
                             ],
 
                             // ================= TESTIMONIALS (NESTED) =================
                             [
-                                "type"      => "group",
-                                "name"      => "testimonials",
-                                "label"     => "Testimonials",
-                                "repeatable"=> true,
-                                "fields"    => [
+                                'type' => 'group',
+                                'name' => 'testimonials',
+                                'label' => 'Testimonials',
+                                'repeatable' => true,
+                                'fields' => [
 
                                     [
-                                        "type"  => "text",
-                                        "name"  => "name",
-                                        "label" => "Person Name"
+                                        'type' => 'text',
+                                        'name' => 'name',
+                                        'label' => 'Person Name',
                                     ],
                                     [
-                                        "type"  => "text",
-                                        "name"  => "designation",
-                                        "label" => "Designation / Course Details"
+                                        'type' => 'text',
+                                        'name' => 'designation',
+                                        'label' => 'Designation / Course Details',
                                     ],
                                     [
-                                        "type"  => "text",
-                                        "name"  => "extra",
-                                        "label" => "Extra Information (Optional)",
-                                        "optional" => true
+                                        'type' => 'text',
+                                        'name' => 'extra',
+                                        'label' => 'Extra Information (Optional)',
+                                        'optional' => true,
                                     ],
                                     [
-                                        "type"  => "text",
-                                        "name"  => "videoId",
-                                        "label" => "YouTube Video ID"
+                                        'type' => 'text',
+                                        'name' => 'videoId',
+                                        'label' => 'YouTube Video ID',
                                     ],
                                     [
-                                        "type"  => "image",
-                                        "name"  => "thumbnail",
-                                        "label" => "Video Thumbnail"
-                                    ]
+                                        'type' => 'image',
+                                        'name' => 'thumbnail',
+                                        'label' => 'Video Thumbnail',
+                                    ],
 
-                                ]
-                            ]
+                                ],
+                            ],
 
-                        ]
-                    ]
+                        ],
+                    ],
 
                 ]),
                 'view_file' => 'sections.home-testimonial',
-                'status'    => 1
+                'status' => 1,
             ]
         );
 
@@ -439,7 +439,7 @@ class NonInstituteSectionSeeder extends Seeder
             [
                 'section_name' => 'Programs Sub Page',
                 'form_schema' => json_encode([
-                    
+
                     // -------- Tabs --------
                     [
                         'group' => 'tabs',
@@ -556,7 +556,7 @@ class NonInstituteSectionSeeder extends Seeder
                 'status' => 1,
             ]
         );
-        
+
         // Programs
         SectionMaster::updateOrCreate(
             ['section_key' => 'programs_section'],
@@ -613,135 +613,135 @@ class NonInstituteSectionSeeder extends Seeder
             ['section_key' => 'recognitions_slider'],
             [
                 'section_name' => 'Accreditations & Recognitions Slider',
-                'form_schema'  => json_encode([
+                'form_schema' => json_encode([
 
                     [
-                        "group" => "slides",
-                        "repeatable" => true,
-                        "fields" => [
+                        'group' => 'slides',
+                        'repeatable' => true,
+                        'fields' => [
 
                             // ================= TYPE =================
                             [
-                                "type" => "select",
-                                "name" => "type",
-                                "label" => "Slide Type",
-                                "options" => [
-                                    "stats" => "Stats (NAAC + NIRF + THE)",
-                                    "image" => "Image Slide",
-                                    "grid"  => "Logo Grid"
-                                ]
+                                'type' => 'select',
+                                'name' => 'type',
+                                'label' => 'Slide Type',
+                                'options' => [
+                                    'stats' => 'Stats (NAAC + NIRF + THE)',
+                                    'image' => 'Image Slide',
+                                    'grid' => 'Logo Grid',
+                                ],
                             ],
 
                             // ================= LAYOUT / VARIANT =================
                             [
-                                "type" => "text",
-                                "name" => "layout",
-                                "label" => "Layout (For Stats)"
+                                'type' => 'text',
+                                'name' => 'layout',
+                                'label' => 'Layout (For Stats)',
                             ],
                             [
-                                "type" => "text",
-                                "name" => "variant",
-                                "label" => "Variant (For Image/Grid)"
-                            ],
-
-                            [
-                                "type" => "text",
-                                "name" => "title",
-                                "label" => "Grid Title (International/National)",
-                                "optional" => true
+                                'type' => 'text',
+                                'name' => 'variant',
+                                'label' => 'Variant (For Image/Grid)',
                             ],
 
                             [
-                                "type" => "number",
-                                "name" => "columns",
-                                "label" => "Grid Columns",
-                                "optional" => true
+                                'type' => 'text',
+                                'name' => 'title',
+                                'label' => 'Grid Title (International/National)',
+                                'optional' => true,
+                            ],
+
+                            [
+                                'type' => 'number',
+                                'name' => 'columns',
+                                'label' => 'Grid Columns',
+                                'optional' => true,
                             ],
 
                             // ================= STATS DATA =================
                             [
-                                "type" => "group",
-                                "name" => "data",
-                                "label" => "Slide Data",
-                                "fields" => [
+                                'type' => 'group',
+                                'name' => 'data',
+                                'label' => 'Slide Data',
+                                'fields' => [
 
                                     // -------- NAAC --------
                                     [
-                                        "type" => "group",
-                                        "name" => "naac",
-                                        "label" => "NAAC Block",
-                                        "fields" => [
-                                            ["type" => "image", "name" => "logo", "label" => "NAAC Logo"],
-                                            ["type" => "text", "name" => "grade", "label" => "Grade"],
-                                            ["type" => "text", "name" => "cgpa", "label" => "CGPA"],
-                                            ["type" => "textarea", "name" => "description", "label" => "Description"]
-                                        ]
+                                        'type' => 'group',
+                                        'name' => 'naac',
+                                        'label' => 'NAAC Block',
+                                        'fields' => [
+                                            ['type' => 'image', 'name' => 'logo', 'label' => 'NAAC Logo'],
+                                            ['type' => 'text', 'name' => 'grade', 'label' => 'Grade'],
+                                            ['type' => 'text', 'name' => 'cgpa', 'label' => 'CGPA'],
+                                            ['type' => 'textarea', 'name' => 'description', 'label' => 'Description'],
+                                        ],
                                     ],
 
                                     // -------- NIRF --------
                                     [
-                                        "type" => "group",
-                                        "name" => "nirf",
-                                        "label" => "NIRF Block",
-                                        "fields" => [
-                                            ["type" => "image", "name" => "logo", "label" => "NIRF Logo"],
+                                        'type' => 'group',
+                                        'name' => 'nirf',
+                                        'label' => 'NIRF Block',
+                                        'fields' => [
+                                            ['type' => 'image', 'name' => 'logo', 'label' => 'NIRF Logo'],
 
                                             [
-                                                "type" => "group",
-                                                "name" => "rankings",
-                                                "label" => "Rankings",
-                                                "repeatable" => true,
-                                                "fields" => [
-                                                    ["type" => "text", "name" => "num", "label" => "Rank Number"],
-                                                    ["type" => "text", "name" => "suffix", "label" => "Suffix (TH)"],
-                                                    ["type" => "text", "name" => "label", "label" => "Label"]
-                                                ]
-                                            ]
-                                        ]
+                                                'type' => 'group',
+                                                'name' => 'rankings',
+                                                'label' => 'Rankings',
+                                                'repeatable' => true,
+                                                'fields' => [
+                                                    ['type' => 'text', 'name' => 'num', 'label' => 'Rank Number'],
+                                                    ['type' => 'text', 'name' => 'suffix', 'label' => 'Suffix (TH)'],
+                                                    ['type' => 'text', 'name' => 'label', 'label' => 'Label'],
+                                                ],
+                                            ],
+                                        ],
                                     ],
 
                                     // -------- THE --------
                                     [
-                                        "type" => "group",
-                                        "name" => "the",
-                                        "label" => "THE Ranking",
-                                        "fields" => [
-                                            ["type" => "text", "name" => "rank", "label" => "Rank Range"],
-                                            ["type" => "text", "name" => "title", "label" => "Title"]
-                                        ]
+                                        'type' => 'group',
+                                        'name' => 'the',
+                                        'label' => 'THE Ranking',
+                                        'fields' => [
+                                            ['type' => 'text', 'name' => 'rank', 'label' => 'Rank Range'],
+                                            ['type' => 'text', 'name' => 'title', 'label' => 'Title'],
+                                        ],
                                     ],
 
                                     // -------- IMAGE SLIDE --------
                                     [
-                                        "type" => "group",
-                                        "name" => "image_data",
-                                        "label" => "Image Slide",
-                                        "fields" => [
-                                            ["type" => "image", "name" => "desktop", "label" => "Desktop Image"],
-                                            ["type" => "image", "name" => "mobile", "label" => "Mobile Image"]
-                                        ]
+                                        'type' => 'group',
+                                        'name' => 'image_data',
+                                        'label' => 'Image Slide',
+                                        'fields' => [
+                                            ['type' => 'image', 'name' => 'desktop', 'label' => 'Desktop Image'],
+                                            ['type' => 'image', 'name' => 'mobile', 'label' => 'Mobile Image'],
+                                        ],
                                     ],
 
                                     // -------- GRID DATA --------
                                     [
-                                        "type" => "group",
-                                        "name" => "grid_items",
-                                        "label" => "Grid Items",
-                                        "repeatable" => true,
-                                        "fields" => [
-                                            ["type" => "text", "name" => "name", "label" => "Logo Name"],
-                                            ["type" => "image", "name" => "src", "label" => "Logo Image"]
-                                        ]
-                                    ]
-                                ]
-                            ]
+                                        'type' => 'group',
+                                        'name' => 'grid_items',
+                                        'label' => 'Grid Items',
+                                        'repeatable' => true,
+                                        'fields' => [
+                                            ['type' => 'text', 'name' => 'name', 'label' => 'Logo Name'],
+                                            ['type' => 'image', 'name' => 'src', 'label' => 'Logo Image'],
+                                        ],
+                                    ],
+                                ],
+                            ],
 
-                        ]
-                    ]
+                        ],
+                    ],
 
                 ]),
                 'view_file' => 'sections.recognitions-slider',
-                'status' => 1
+                'status' => 1,
             ]
         );
 
@@ -1077,9 +1077,9 @@ class NonInstituteSectionSeeder extends Seeder
 
         // --------- About Gallery Section ---------
         SectionMaster::updateOrCreate(
-            ['section_key' => 'about_Gallery_section'],
+            ['section_key' => 'filterable_gallery_section'],
             [
-                'section_name' => 'About Gallery Section',
+                'section_name' => 'Filterable Gallery Section',
                 'form_schema' => json_encode([
 
                     // ================= BASIC =================
@@ -1139,7 +1139,7 @@ class NonInstituteSectionSeeder extends Seeder
                     ],
 
                 ]),
-                'view_file' => 'sections.about-gallery',
+                'view_file' => 'sections.filterable_gallery',
                 'status' => 1,
             ]
         );
@@ -1514,8 +1514,7 @@ class NonInstituteSectionSeeder extends Seeder
                 'status' => 1,
             ]
         );
-        
-        
+
         // IQAC page Section
         // SectionMaster::updateOrCreate(
         //     [
@@ -1902,11 +1901,6 @@ class NonInstituteSectionSeeder extends Seeder
                 'status' => 1,
             ]
         );
-
-
-
-
-
 
     }
 }
