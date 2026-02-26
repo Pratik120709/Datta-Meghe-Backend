@@ -67,18 +67,27 @@ class PageSectionsSeeder extends Seeder
                             ["type"=>"text","name"=>"tagline","label"=>"Tagline"],
                         ]
                     ],
+                    
                     [
                         "group" => "intro_paragraphs",
                         "repeatable" => true,
                         "fields" => [
-                            ["type"=>"textarea","name"=>"desc","label"=>"Intro Paragraph"]
+                            [
+                        "type" => "editor", 
+                        "name" => "desc",
+                        "label" => "paragraph"
+                    ],
                         ]
                     ],
                     [
                         "group" => "view_more_paragraphs",
                         "repeatable" => true,
                         "fields" => [
-                            ["type"=>"textarea","name"=>"desc","label"=>"More Paragraph"]
+                           [
+                        "type" => "editor", 
+                        "name" => "desc",
+                        "label" => "view more paragraph"
+                    ],
                         ]
                     ]
                 ]),
