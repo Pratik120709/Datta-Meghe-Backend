@@ -597,8 +597,10 @@ class NonInstituteSectionSeeder extends Seeder
                                 'type' => 'select',
                                 'name' => 'page_slug',
                                 'label' => 'Program Detail Page',
-                                'source' => 'subpages',
+                                'source' => 'programs',
                             ],
+
+        
 
                         ],
                     ],
@@ -1464,11 +1466,12 @@ class NonInstituteSectionSeeder extends Seeder
                                 'name' => 'image',
                                 'label' => 'Grid Image',
                             ],
-                            [
-                                'type' => 'text',
-                                'name' => 'url',
+                             [
+                                'type' => 'select',
+                                'name' => 'page_slug',
                                 'label' => 'Grid URL',
-                            ],
+                                'source' => 'all_pages'
+                            ]
                         ],
                     ],
 
@@ -1479,7 +1482,7 @@ class NonInstituteSectionSeeder extends Seeder
                             [
                                 'type' => 'text',
                                 'name' => 'ctaText',
-                                'label' => 'CTA Text',
+                                'label' => 'Title',
                             ],
                         ],
                     ],
@@ -1494,31 +1497,21 @@ class NonInstituteSectionSeeder extends Seeder
                                 'name' => 'label',
                                 'label' => 'Button Label',
                             ],
+                            // [
+                            //     'type' => 'text',
+                            //     'name' => 'url',
+                            //     'label' => 'Button URL',
+                            // ],
                             [
-                                'type' => 'text',
-                                'name' => 'url',
-                                'label' => 'Button URL',
-                            ],
+                                'type' => 'select',
+                                'name' => 'page_slug',
+                                'label' => 'Grid URL',
+                                'source' => 'all_pages'
+                            ]
                         ],
                     ],
 
-                    // ================= BOTTOM BUTTONS =================
-                    [
-                        'group' => 'bottomButtons',
-                        'repeatable' => true,
-                        'fields' => [
-                            [
-                                'type' => 'text',
-                                'name' => 'label',
-                                'label' => 'Bottom Button Label',
-                            ],
-                            [
-                                'type' => 'text',
-                                'name' => 'url',
-                                'label' => 'Bottom Button URL',
-                            ],
-                        ],
-                    ],
+                    
 
                 ]),
                 'view_file' => 'sections.about-grid',

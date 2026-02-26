@@ -27,7 +27,7 @@ class ProgramCrud extends Component
     public function loadPages()
     {
         $this->pages = Page::whereIn('page_type', [
-            'subpages',
+            'programs',
             // 'independent_pages'
         ])->latest()->get();
     }

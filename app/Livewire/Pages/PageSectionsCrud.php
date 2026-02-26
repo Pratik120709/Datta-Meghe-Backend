@@ -353,10 +353,35 @@ class PageSectionsCrud extends Component
 
 
     // home page Programs section select programs page id function
+    // Dynamic select options
     public function getSelectOptions($source)
     {
+        if ($source === 'programs') {
+
+            return Page::where('page_type', 'programs')
+                ->where('status', 1)
+                ->pluck('page_title', 'slug')
+                ->toArray();
+        }
         if ($source === 'subpages') {
-            return Page::where('page_type', 'subpages')
+
+            return Page::where('page_type', 'subpage')
+                ->where('status', 1)
+                ->pluck('page_title', 'slug')
+                ->toArray();
+        }
+
+        if ($source === 'independent_pages') {
+
+            return Page::where('page_type', 'independent_page')
+                ->where('status', 1)
+                ->pluck('page_title', 'slug')
+                ->toArray();
+        }
+
+        if ($source === 'all_pages') {
+
+            return Page::whereIn('page_type', ['subpage', 'independent_page'])
                 ->where('status', 1)
                 ->pluck('page_title', 'slug')
                 ->toArray();

@@ -27,7 +27,7 @@ class IndependentMicroPages extends Component
     public function loadPages()
     {
         $this->pages = Page::whereIn('page_type', [
-            // 'subpages',
+            'subpages',
             'independent_pages'
         ])->latest()->get();
     }
