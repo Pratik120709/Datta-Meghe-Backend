@@ -42,6 +42,13 @@ class SectionMap
                 'AboutGrid_section',
                 'functional_units',
                 'iqac_button',
+                'research_ecosystem',
+                'the_edge',
+                'research_sdg',
+                'research_opportunities',
+                'funded_projects'
+
+
             ],
 
             // MicroPagesSectionSeeder

@@ -1740,5 +1740,347 @@ class NonInstituteSectionSeeder extends Seeder
             ]
         );
 
+
+      
+
+       // --------- Research Ecosystem Section ---------
+SectionMaster::updateOrCreate(
+    ['section_key' => 'research_ecosystem'],
+    [
+        'section_name' => 'Research Ecosystem Section',
+        'form_schema' => json_encode([
+
+            // ================= BASIC CONTENT =================
+            [
+                'group' => 'basic',
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'heading',
+                        'label' => 'Main Heading',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'subheading',
+                        'label' => 'Sub Heading',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'description_title',
+                        'label' => 'Description Title',
+                    ],
+                    [
+                        'type' => 'textarea',
+                        'name' => 'description',
+                        'label' => 'Description',
+                    ],
+                    [
+                        'type' => 'image',
+                        'name' => 'image',
+                        'label' => 'Section Image',
+                    ],
+                ],
+            ],
+
+            // ================= RESEARCH POINTS =================
+            [
+                'group' => 'points',
+                'repeatable' => true,
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'point',
+                        'label' => 'Research Point',
+                    ],
+                ],
+            ],
+
+        ]),
+        'view_file' => 'sections.research-ecosystem',
+        'status' => 1,
+    ]
+);
+// --------- The Edge Section ---------
+SectionMaster::updateOrCreate(
+    ['section_key' => 'the_edge'],
+    [
+        'section_name' => 'The Edge Section',
+        'form_schema' => json_encode([
+
+            // ================= BASIC CONTENT =================
+            [
+                'group' => 'basic',
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'heading',
+                        'label' => 'Main Heading',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'subheading',
+                        'label' => 'Sub Heading',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'tagline',
+                        'label' => 'Tagline',
+                    ],
+                ],
+            ],
+
+            // ================= CARDS =================
+            [
+                'group' => 'cards',
+                'repeatable' => true,
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'title',
+                        'label' => 'Card Title',
+                    ],
+                    [
+                        'type' => 'textarea',
+                        'name' => 'description',
+                        'label' => 'Card Description',
+                    ],
+                    [
+                        'type' => 'image',
+                        'name' => 'image',
+                        'label' => 'Card Image',
+                    ],
+                ],
+            ],
+
+        ]),
+        'view_file' => 'sections.the-edge',
+        'status' => 1,
+    ]
+);
+
+// --------- SDG Research Section ---------
+SectionMaster::updateOrCreate(
+    ['section_key' => 'research_sdg'],
+    [
+        'section_name' => 'SDG Research Section',
+        'form_schema' => json_encode([
+
+            // ===== BASIC =====
+            [
+                'group' => 'basic',
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'heading',
+                        'label' => 'Heading',
+                    ],
+                    [
+                        'type' => 'image',
+                        'name' => 'image',
+                        'label' => 'Section Image',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'cta_label',
+                        'label' => 'CTA Label',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'cta_url',
+                        'label' => 'CTA URL',
+                    ],
+                ],
+            ],
+
+            // ===== TITLE LINES (Repeatable) =====
+            [
+                'group' => 'title_lines',
+                'repeatable' => true,
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'line',
+                        'label' => 'Title Line',
+                    ],
+                ],
+            ],
+
+        ]),
+        'view_file' => 'sections.sdg-research',
+        'status' => 1,
+    ]
+);
+// --------- Research Opportunities Section ---------
+SectionMaster::updateOrCreate(
+    ['section_key' => 'research_opportunities'],
+    [
+        'section_name' => 'Research Opportunities Section',
+        'form_schema' => json_encode([
+
+            // ===== BASIC =====
+            [
+                'group' => 'basic',
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'heading',
+                        'label' => 'Heading',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'subheading',
+                        'label' => 'Subheading',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'contact_email',
+                        'label' => 'Contact Email',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'cta_name',
+                        'label' => 'CTA name',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'cta_url',
+                        'label' => 'CTA URL',
+                    ],
+                ],
+            ],
+
+            // ===== TABS =====
+            [
+                'group' => 'tabs',
+                'repeatable' => true,
+                'fields' => [
+                    // [
+                    //     'type' => 'text',
+                    //     'name' => 'key',
+                    //     'label' => 'Tab Key',
+                    // ],
+                    [
+                        'type' => 'text',
+                        'name' => 'label',
+                        'label' => 'Tab Heading',
+                    ], 
+                    [
+                                "type" => "editor", 
+                                "name" => "desc",
+                                "label" => "Card Description"
+                            ],
+                    [
+                        'type' => 'image',
+                        'name' => 'image',
+                        'label' => 'Tab Image',
+                    ],
+                    
+                ],
+            ],
+
+            // ===== TAB ITEMS =====
+            // [
+            //     'group' => 'tab_items',
+            //     'repeatable' => true,
+            //     'fields' => [
+            //         [
+            //             'type' => 'text',
+            //             'name' => 'tab_key',
+            //             'label' => 'Parent Tab Key',
+            //         ],
+            //         [
+            //             'type' => 'text',
+            //             'name' => 'item',
+            //             'label' => 'Item',
+            //         ],
+            //     ],
+            // ],
+
+        ]),
+        'view_file' => 'sections.research-opportunities',
+        'status' => 1,
+    ]
+);
+
+// --------- Funded Projects Section ---------
+SectionMaster::updateOrCreate(
+    ['section_key' => 'funded_projects'],
+    [
+        'section_name' => 'Funded Research Projects Section',
+        'form_schema' => json_encode([
+
+            // ===== BASIC =====
+            [
+                'group' => 'basic',
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'heading',
+                        'label' => 'Heading',
+                    ],
+                    [
+                        'type' => 'textarea',
+                        'name' => 'description',
+                        'label' => 'Description',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'thematic',
+                        'label' => 'Thematic Text',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'projectline',
+                        'label' => 'Project Headline',
+                    ],
+                ],
+            ],
+
+            // ===== PROJECTS =====
+            [
+                'group' => 'projects',
+                'repeatable' => true,
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'name' => 'amount',
+                        'label' => 'Amount',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'label',
+                        'label' => 'Amount Label (Lakhs, Cr, etc.)',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'title',
+                        'label' => 'Project Title',
+                    ],
+                    [
+                        'type' => 'text',
+                        'name' => 'subtitle',
+                        'label' => 'Project Subtitle',
+                    ],
+                    [
+                        'type' => 'image',
+                        'name' => 'icon',
+                        'label' => 'Project Icon',
+                    ],
+                      [
+                                "type" => "color",
+                                "name" => "bg_color",
+                                "label" => "Theam Color"
+                            ]
+                ],
+            ],
+
+        ]),
+        'view_file' => 'sections.funded-projects',
+        'status' => 1,
+    ]
+);
+
+
+
     }
 }
