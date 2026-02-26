@@ -126,6 +126,14 @@ class ProgramTabs extends Component
     session()->flash('success', 'Programs Section Saved Successfully');
 }
 
+public function removeRepeatableItem($group, $index)
+{
+    if (isset($this->content[$group][$index])) {
+        unset($this->content[$group][$index]);
+        $this->content[$group] = array_values($this->content[$group]);
+    }
+}
+
     public function render()
     {
         return view('livewire.programs.program-tabs')

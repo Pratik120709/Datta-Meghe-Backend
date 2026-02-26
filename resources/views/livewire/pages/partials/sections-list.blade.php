@@ -64,11 +64,11 @@
                                     <i class="mdi mdi-delete fs-14 text-danger"></i>
                                 </button>
 
-                                <a href="{{ route('super.micro.pages', $section->ps_id) }}"
+                                {{-- <a href="{{ route('super.micro.pages', $section->ps_id) }}"
                                     class="btn btn-sm btn-outline-info">
                                     <i class="mdi mdi-file-multiple-outline fs-14"></i>
                                     <small>Micro Pages</small>
-                                </a>
+                                </a> --}}
 
                             </div>
                         </div>

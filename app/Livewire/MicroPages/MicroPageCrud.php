@@ -19,11 +19,12 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class MicroPageCrud extends Component
     {
+        use WithFileUploads;
         public $page_section_id;
         public $page_slug;
         public $section_key;
-        public $schema = [];      // form_schema
-        public $content = [];     // final JSON
+        public $schema = [];      
+        public $content = [];    
 
         public $title;
         public $slug;
@@ -36,8 +37,6 @@ class MicroPageCrud extends Component
         public $editId = null;
         public $ctaButtons = [];
         public $editingPageId = null;
-
-        use WithFileUploads;
 
         public function loadMicroPages()
         {
@@ -97,8 +96,6 @@ class MicroPageCrud extends Component
 
             $this->showForm = true;
         }
-
-
         
         public function addRepeatableItem($group)
         {
@@ -124,7 +121,6 @@ class MicroPageCrud extends Component
             ];
         }
 
-
         public function removeContentFlow($group, $index, $field, $cfIndex)
         {
             if (isset($this->content[$group][$index][$field][$cfIndex])) {
@@ -133,7 +129,6 @@ class MicroPageCrud extends Component
                     array_values($this->content[$group][$index][$field]);
             }
         }
-
 
         public function addNested($path)
         {
@@ -149,56 +144,7 @@ class MicroPageCrud extends Component
             unset($data[$index]);
             data_set($this->content, $path, array_values($data));
         }
-
-
-        // manage img Uploding
-// private function handleImagesRecursively(array &$data, $folder = 'micropages')
-// {
-//     $manager = new ImageManager(new Driver());
-
-//     foreach ($data as $key => &$value) {
-
-//         if ($value instanceof TemporaryUploadedFile) {
-
-//             // 🔹 EXCEL FILE
-//             if ($key === 'excel-file') {
-
-//                 $excelData = Excel::toArray([], $value);
-
-//                 $value = [
-//                     'file_name' => $value->getClientOriginalName(),
-//                     'rows'      => $excelData[0] ?? []
-//                 ];
-
-//             } else {
-
-//                 // 🔹 IMAGE COMPRESS
-//                 $extension = $value->getClientOriginalExtension();
-//                 $fileName  = Str::uuid() . '.' . $extension;
-//                 $path      = $folder . '/' . $fileName;
-
-//                 $image = $manager->read($value->getRealPath());
-
-//                 // resize (optional)
-//                 $image->resize(1200, null, function ($constraint) {
-//                     $constraint->aspectRatio();
-//                     $constraint->upsize();
-//                 });
-
-//                 // compress & save
-//                 Storage::disk('public')->put(
-//                     $path,
-//                     (string) $image->encodeByExtension($extension, 70)
-//                 );
-
-//                 $value = $path;
-//             }
-
-//         } elseif (is_array($value)) {
-//             $this->handleImagesRecursively($value, $folder);
-//         }
-//     }
-// }
+        
         private function handleImagesRecursively(array &$data, $folder = 'micropages')
         {
             $manager = new ImageManager(new Driver());
@@ -273,7 +219,6 @@ class MicroPageCrud extends Component
             }
         }
 
-
         public function save()
         {
             // STEP 2: tab menu
@@ -338,7 +283,6 @@ class MicroPageCrud extends Component
             ];
         }
 
-
         // multi button and single button manage
         private function extractCtaButtons($cta)
         {
@@ -393,9 +337,6 @@ class MicroPageCrud extends Component
 
             $this->showForm = true;
         }
-
-
-
 
         public function deletePage($id)
         {

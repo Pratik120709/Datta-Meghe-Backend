@@ -15,7 +15,6 @@
 
     <link rel="stylesheet" href="{{ asset('assets/css/sweetalert2.min.css') }}">
 
-    <link rel="stylesheet" href="{{ asset('assets/css/newmin.css') }}">
 
 
     <!-- Head CSS -->
@@ -175,8 +174,8 @@
                                     <!-- item-->
                                     <div
                                         class="dropdown-header noti-title border-bottom border-dashed d-flex align-items-center">
-                                        <img src="assets/images/users/avatar/avatar-07.svg" alt="user-image"
-                                            class="avatar avatar-xs rounded-circle me-2" />
+                                        {{-- <img src="assets/images/users/avatar/avatar-07.svg" alt="user-image"
+                                            class="avatar avatar-xs rounded-circle me-2" /> --}}
                                         <h6 class="text-overflow m-0">Welcome !</h6>
                                     </div>
 

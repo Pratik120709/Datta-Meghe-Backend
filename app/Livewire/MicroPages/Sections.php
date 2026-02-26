@@ -8,7 +8,7 @@ use Livewire\Component;
 use App\Models\SectionMaster;
 use App\Support\SectionMap;
 use App\Models\PageSection;
-use Illuminate\Support\Str;
+use Illuminate\Support\Str; 
 use Intervention\Image\Facades\Image;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Storage;
@@ -23,8 +23,8 @@ class Sections extends Component
 
     use WithFileUploads;
     public $section_key;      
-    public $schema = [];      // form_schema
-    public $content = [];     // final JSON
+    public $schema = [];      
+    public $content = [];     
     
     public $pageSection;
     public $page;
@@ -91,75 +91,55 @@ class Sections extends Component
     }
         
     public function addRepeatableItem($group)
-        {
-            $this->content[$group][] = [];
-        }
+    {
+        $this->content[$group][] = [];
+    }
 
     public function removeRepeatableItem($group, $index)
-        {
-            unset($this->content[$group][$index]);
-            $this->content[$group] = array_values($this->content[$group]);
-        }
+    {
+        unset($this->content[$group][$index]);
+        $this->content[$group] = array_values($this->content[$group]);
+    }
 
-        // Manage Univarsal filds
+    // Manage Univarsal filds
     public function addContentFlow($group, $index, $field)
-        {
-            if (!isset($this->content[$group][$index][$field])) {
-                $this->content[$group][$index][$field] = [];
-            }
-
-            $this->content[$group][$index][$field][] = [
-                'type'  => '',
-                'value' => []
-            ];
+    {
+        if (!isset($this->content[$group][$index][$field])) {
+            $this->content[$group][$index][$field] = [];
         }
 
+        $this->content[$group][$index][$field][] = [
+            'type'  => '',
+            'value' => []
+        ];
+    }
 
     public function removeContentFlow($group, $index, $field, $cfIndex)
-        {
-            if (isset($this->content[$group][$index][$field][$cfIndex])) {
-                unset($this->content[$group][$index][$field][$cfIndex]);
-                $this->content[$group][$index][$field] =
-                    array_values($this->content[$group][$index][$field]);
-            }
+    {
+        if (isset($this->content[$group][$index][$field][$cfIndex])) {
+            unset($this->content[$group][$index][$field][$cfIndex]);
+            $this->content[$group][$index][$field] =
+                array_values($this->content[$group][$index][$field]);
         }
-
+    }
 
     public function addNested($path)
-        {
-            data_set($this->content, $path, array_merge(
-                data_get($this->content, $path, []),
-                [[]]
-            ));
-        }
+    {
+        data_set($this->content, $path, array_merge(
+            data_get($this->content, $path, []),
+            [[]]
+        ));
+    }
 
     public function removeNested($path, $index)
-        {
-            $data = data_get($this->content, $path, []);
-            unset($data[$index]);
-            data_set($this->content, $path, array_values($data));
-        }
-
-
-        // manage img Uploding
-    // private function handleImagesRecursively(array &$data, $folder = 'micropages')
-    //     {
-    //         foreach ($data as $key => &$value) {
-
-    //             // IMAGE FILE
-    //             if ($value instanceof TemporaryUploadedFile) {
-    //                 $value = $value->store($folder, 'public');
-    //             }
-
-    //             // NESTED ARRAY (group / repeatable)
-    //             elseif (is_array($value)) {
-    //                 $this->handleImagesRecursively($value, $folder);
-    //             }
-    //         }
-    //     }
-
-     private function handleImagesRecursively(array &$data, $folder = 'micropages')
-        {
+    {
+        $data = data_get($this->content, $path, []);
+        unset($data[$index]);
+        data_set($this->content, $path, array_values($data));
+    }
+        
+    private function handleImagesRecursively(array &$data, $folder = 'micropages')
+    {
             $manager = new ImageManager(new Driver());
 
             foreach ($data as $key => &$value) {
@@ -230,10 +210,10 @@ class Sections extends Component
                     $this->handleImagesRecursively($value, $folder);
                 }
             }
-        }
+    }
 
     public function save()
-        {
+    {
             // STEP 2: tab menu
             if (isset($this->content['tabs'])) {
                 foreach ($this->content['tabs'] as &$tab) {
@@ -275,7 +255,7 @@ class Sections extends Component
 
 
                 session()->flash('success', 'Section added successfully');
-        }
+    }
 
         // tab menu
     public function addTab()
