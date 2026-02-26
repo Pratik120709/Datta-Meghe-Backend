@@ -53,7 +53,7 @@ class PageSectionsSeeder extends Seeder
             ]
         );
 
-        // INSTITUTE INFO SECTION
+       // INSTITUTE INFO SECTION
         SectionMaster::updateOrCreate(
             ['section_key' => 'institute_info'],
             [
