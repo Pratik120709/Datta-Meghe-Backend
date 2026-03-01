@@ -235,9 +235,8 @@
                     </div>
 
                     <!-- Link Type Section -->
-                    <div class="col-12 mb-3">
-                        <label class="form-label">Link Type <span class="text-danger">*</span></label>
-                        <select class="form-select" wire:model="link_type">
+                    <div class="col-md-12 mb-3">
+                        <select class="form-select mb-3" wire:model.live="link_type">
                             <option value="none">None</option>
                             <option value="page">Page</option>
                             <option value="section">Section</option>
@@ -245,86 +244,62 @@
                             <option value="micro_page">Micro Page</option>
                             <option value="subpages">Programs</option>
                         </select>
-                        @error('link_type')
-                            <span class="text-danger">{{ $message }}</span>
-                        @enderror
                     </div>
 
-                    @if ($link_type == 'page')
-                        <div class="col-12 mb-3">
-                            <label class="form-label">Select Page <span class="text-danger">*</span></label>
+                    {{-- PAGE --}}
+                    @if ($link_type === 'page')
+                        <div class="col-12 mb-3" wire:key="page-field">
+                            <label>Select Page</label>
                             <select class="form-select" wire:model="page_id">
                                 <option value="">Select Page</option>
                                 @foreach ($pages as $page)
                                     <option value="{{ $page->id }}">{{ $page->page_title }}</option>
                                 @endforeach
                             </select>
-                            @error('page_id')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
                         </div>
                     @endif
 
-                    @if ($link_type == 'section')
-                        <div class="col-12 mb-3">
-                            <label class="form-label">Section ID <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" wire:model="section_id"
-                                placeholder="e.g., announcements">
-                            @error('section_id')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
+                    {{-- SECTION --}}
+                    @if ($link_type === 'section')
+                        <div class="col-12 mb-3" wire:key="section-field">
+                            <label>Section ID</label>
+                            <input type="text" class="form-control" wire:model="section_id">
                         </div>
                     @endif
 
-                    @if ($link_type == 'custom')
-                        <div class="col-12 mb-3">
-                            <label class="form-label">Custom URL <span class="text-danger">*</span></label>
-                            <input type="url" class="form-control" wire:model="custom_url"
-                                placeholder="https://example.com">
-                            @error('custom_url')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
+                    {{-- CUSTOM --}}
+                    @if ($link_type === 'custom')
+                        <div class="col-12 mb-3" wire:key="custom-field">
+                            <label>Custom URL</label>
+                            <input type="url" class="form-control" wire:model="custom_url">
                         </div>
                     @endif
 
+                    {{-- MICRO PAGE --}}
                     @if ($link_type === 'micro_page')
-                        <div class="col-12 mb-3">
-                            <label class="form-label">Select Micro Page <span class="text-danger">*</span></label>
-
-                            <select class="form-select" wire:model.live="micro_page_id">
+                        <div class="col-12 mb-3" wire:key="micro-field">
+                            <label>Select Micro Page</label>
+                            <select class="form-select" wire:model="micro_page_id">
                                 <option value="">Select Micro Page</option>
                                 @foreach ($microPages as $page)
-                                    <option value="{{ $page->id }}">
-                                        {{ $page->page_title }}
-                                    </option>
+                                    <option value="{{ $page->id }}">{{ $page->page_title }}</option>
                                 @endforeach
                             </select>
-
-                            @error('micro_page_id')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
                         </div>
                     @endif
 
+                    {{-- SUBPAGES --}}
                     @if ($link_type === 'subpages')
-                        <div class="col-12 mb-3">
-                            <label class="form-label">Select Sub Page <span class="text-danger">*</span></label>
-
-                            <select class="form-select" wire:model.live="page_id">
-                                <option value="">Select programs Page</option>
+                        <div class="col-12 mb-3" wire:key="subpages-field">
+                            <label>Select Programs Page</label>
+                            <select class="form-select" wire:model="page_id">
+                                <option value="">Select Page</option>
                                 @foreach ($subPages as $page)
-                                    <option value="{{ $page->id }}">
-                                        {{ $page->page_title }}
-                                    </option>
+                                    <option value="{{ $page->id }}">{{ $page->page_title }}</option>
                                 @endforeach
                             </select>
-
-                            @error('subpages_id')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
                         </div>
                     @endif
-
 
                     <!-- Media Uploads -->
                     <div class="col-md-6 mb-3">

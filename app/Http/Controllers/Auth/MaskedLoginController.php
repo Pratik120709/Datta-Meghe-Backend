@@ -23,11 +23,11 @@ class MaskedLoginController extends Controller
         }
 
         // 👇 MASK PASSWORD
-        // $maskedInput = pwd_mask_php($request->password);
+        $maskedInput = pwd_mask_php($request->password);
 
-        // if ($maskedInput !== $user->password) {
-        //     return back()->withErrors(['password' => 'Invalid password']);
-        // }
+        if ($maskedInput !== $user->password) {
+            return back()->withErrors(['password' => 'Invalid password']);
+        }
 
         Auth::login($user);
 
